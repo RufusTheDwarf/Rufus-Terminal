@@ -8,7 +8,8 @@
   border: 1px solid var(--line);
   background: var(--surface);
   min-height: 35rem;
-  border-radius: 5px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
   overflow: hidden;
   font: .9rem/1.5 var(--mono);
 }
@@ -50,7 +51,8 @@
 }
 .work-dock button span {
   display: inline-block;
-  width: 3ch;
+  width: 5ch;
+  white-space: nowrap;
   margin-right: .35rem;
 }
 .work-area {

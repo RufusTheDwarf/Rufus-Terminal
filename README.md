@@ -10,7 +10,7 @@
 
 [**Explore the website**](https://terminal.rutsumello.workers.dev/) · [**Project catalogue**](https://terminal.rutsumello.workers.dev/projets/) · [**Developer profile**](https://github.com/RufusTheDwarf)
 
-<img src="https://img.shields.io/badge/Version-0.7.0-238636?style=flat&logoColor=white" alt="Version: 0.7.0"/>
+<img src="https://img.shields.io/badge/Version-0.8.0-238636?style=flat&logoColor=white" alt="Version: 0.8.0"/>
 <img src="https://img.shields.io/badge/Status-Active%20development-238636?style=flat&logoColor=white" alt="Status: Active development"/>
 <img src="https://img.shields.io/badge/License-MIT-2563eb?style=flat&logoColor=white" alt="License: MIT"/>
 <img src="https://img.shields.io/badge/Hosting-Cloudflare%20Workers-f38020?style=flat&logoColor=white&logo=cloudflare" alt="Hosting: Cloudflare Workers"/>
@@ -53,7 +53,7 @@ The website is written in French (`fr-CH`); the repository documentation is in E
 | Catalogue | Search, category filters and dedicated project pages |
 | Terminal | Simulated commands, navigation, session history and clear command |
 | Knowledge | Guides, game-development resources and development logs |
-| Design | Forest CRT Glass and Sage Day themes, wide editorial layout, aligned project directory, glass reserved for the terminal and one optional homepage animation |
+| Design | Night forest and daylight paper themes, Fraunces + IBM Plex typography (self-hosted), per-domain colours, readable status pills, a dark CRT terminal and one optional homepage animation |
 | Delivery | Pre-generated HTML, shared local CSS/JS and Cloudflare static assets |
 | Discoverability | Per-page metadata, sitemap, canonical URLs and internal navigation |
 
@@ -87,7 +87,7 @@ The 18 entries below are a curated snapshot, not a live GitHub API feed. Status 
 | [Mission SQL Cinéma](https://terminal.rutsumello.workers.dev/projets/sql-server-project/) | Cinema-themed relational database exercises and Flask interface | Educational project | [Source](https://github.com/RufusTheDwarf/SQL_Server_project) |
 | [Couteau Suisse](https://terminal.rutsumello.workers.dev/projets/couteau-suisse/) | Windows console toolkit for Morse, base conversion and Unicode steganography | Console utility | [Source](https://github.com/RufusTheDwarf/CouteauSuisse) |
 | [Chococoa Web](https://terminal.rutsumello.workers.dev/projets/chococoa-web/) | French multi-page chocolate-themed website | Web project | [Source](https://github.com/RufusTheDwarf/chococoa-web) |
-| [Rufus Terminal](https://terminal.rutsumello.workers.dev/projets/rufus-terminal/) | Static developer portfolio and technical project catalogue | v0.7.0 | [Source](https://github.com/RufusTheDwarf/Rufus-Terminal) |
+| [Rufus Terminal](https://terminal.rutsumello.workers.dev/projets/rufus-terminal/) | Static developer portfolio and technical project catalogue | v0.8.0 | [Source](https://github.com/RufusTheDwarf/Rufus-Terminal) |
 | [Parfum Empire](https://terminal.rutsumello.workers.dev/projets/parfum-empire/) | 2D perfume tycoon with crafting, automation and progression | Evolving game | [Source](https://github.com/RufusTheDwarf/parfum-empire) |
 | [Code Quest](https://terminal.rutsumello.workers.dev/projets/code-quest/) | Educational terminal RPG with technical questions and progression | Game project | [Source](https://github.com/RufusTheDwarf/Code_Quest) |
 | [Flash Archive](https://terminal.rutsumello.workers.dev/projets/flash-archive/) | Flash preservation project using archived SWF files and Ruffle | Archive | [Source](https://github.com/RufusTheDwarf/Play-old-Flash-games) |
@@ -222,7 +222,7 @@ Rufus-Terminal/
 └── README.md
 ```
 
-This tree shows the main files in v0.7.0. The source and published copies of CSS/JS must remain synchronized through the generator.
+This tree shows the main files in v0.8.0. The source and published copies of CSS/JS must remain synchronized through the generator.
 
 <a id="08--getting-started"></a>
 <h2 align="center">Getting started // Run the site locally</h2>
@@ -445,7 +445,9 @@ Thanks to the open-source communities behind Python, Git, Playwright, Chromium a
 
 <h2 align="center">Personal space // Journal and browser workspace</h2>
 
-Version 0.7.0 adds a personal journal at `/journal/` separate from the technical changelog. Edit `src/journal.json` to publish entries and run the generator. The daylight theme uses warm paper, olive ink and a dark CRT panel rather than a direct inversion of the night theme.
+Version 0.8.0 reworks the interface to feel hand-made rather than templated: editorial typography, first-person copy, an "on the workbench" block driven by project statuses and previous / next navigation between project pages. See [UPDATE-0.8.0](docs/UPDATE-0.8.0.md).
+
+Version 0.7.0 added a personal journal at `/journal/` separate from the technical changelog. Edit `src/journal.json` to publish entries and run the generator. The daylight theme uses warm paper, olive ink and a dark CRT panel rather than a direct inversion of the night theme.
 
 The experimental `/lab/` desktop has a virtual shell, shared in-memory text files, folders, trash, notepad, lightweight code editor, JavaScript workers and an optional Python runtime. It is not a complete Linux OS or VS Code. Python uses Pyodide 0.27.5 and micropip for compatible packages. Web searches open actual websites in a new tab; Wikipedia search results can appear within the desktop. See [Workspace documentation](docs/WORKSPACE.md) for limits, security and test instructions.
 

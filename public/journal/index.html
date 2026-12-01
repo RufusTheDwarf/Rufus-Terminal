@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#19241c">
+  <meta name="theme-color" content="#131915">
   <meta name="color-scheme" content="dark light">
   <meta name="author" content="RufusTheDwarf">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -28,6 +28,8 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/style.css">
   <script src="/assets/site.js" defer></script>
@@ -66,7 +68,7 @@
   <header class="topbar">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Terminal, accueil"><b>/&gt;</b>Terminal<span class="brand-cursor" aria-hidden="true">_</span></a>
-      <nav aria-label="Navigation principale">
+      <nav class="mainnav" aria-label="Navigation principale">
         <ul>
           <li><a href="/">Accueil</a></li>
           <li><a href="/a-propos/">À propos</a></li>
@@ -76,28 +78,29 @@
           <li><a href="/guides/">Guides</a></li>
           <li><a href="/journal/" aria-current="page">Journal</a></li>
           <li><a href="/lab/">Atelier</a></li>
-          <li><a href="https://github.com/RufusTheDwarf">GitHub ↗</a></li>
+          <li><a class="nav-external" href="https://github.com/RufusTheDwarf">GitHub</a></li>
         </ul>
       </nav>
       <div class="theme-control" hidden>
-        <label for="theme-select">Thème</label>
+        <label class="visually-hidden" for="theme-select">Thème</label>
         <select id="theme-select" aria-label="Thème du site">
           <option value="auto">Auto</option>
-          <option value="dark">Sombre</option>
-          <option value="light">Clair</option>
+          <option value="dark">Nuit</option>
+          <option value="light">Jour</option>
         </select>
         <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false" hidden>Pause décor</button>
       </div>
     </div>
   </header>
   <main id="contenu" class="wrap">
-    <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a> <span aria-hidden="true">/</span> <span aria-current="page">Journal</span></nav>
+    <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Journal</span></nav>
     <header class="page-heading">
+      <p class="hand-note">carnet ouvert</p>
       <h1>Journal</h1>
-      <p class="lead">Un espace pour mes notes, activités et découvertes, au-delà de l’informatique.</p>
+      <p class="lead">Mes notes, mes activités et mes découvertes, y compris en dehors de l’informatique.</p>
     </header>
     <article class="prose journal-entry">
-      <p class="location-line">À propos du site</p>
+      <p class="journal-cat">À propos du site</p>
       <h2>Un espace à moi</h2>
       <p>
         Terminal n&#x27;est pas seulement un portfolio informatique. Je veux y réunir ce que je
@@ -109,12 +112,22 @@
         publie.
       </p>
     </article>
-    <p><a href="/devlog/">Historique technique des versions du site ↗</a></p>
+    <p class="journal-more">D’autres notes arrivent. En attendant, l’<a href="/devlog/">historique technique du site</a> est à jour.</p>
   </main>
   <footer class="footer">
     <div class="wrap">
-      <p>© 2026 RufusTheDwarf · <a href="https://github.com/RufusTheDwarf/Rufus-Terminal/blob/main/LICENSE">Licence du code</a></p>
-      <p>v0.7.0 · <a href="/journal/">Journal</a> · <a href="/devlog/">Versions du site</a> · <a href="https://github.com/RufusTheDwarf/Rufus-Terminal">Code source ↗</a> · <a href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues">Signaler un problème ↗</a></p>
+      <div class="footer-sign">
+        <p class="footer-brand"><b>/&gt;</b>Terminal</p>
+        <p>Fait main par Rufus. Du HTML statique, un peu de Python pour le générer, aucun framework.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/journal/">Journal</a></li>
+        <li><a href="/devlog/">Versions du site</a></li>
+        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal">Code source</a></li>
+        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues">Signaler un problème</a></li>
+        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/blob/main/LICENSE">Licence</a></li>
+      </ul>
+      <p class="footer-meta">© 2026 RufusTheDwarf · v0.8.0</p>
     </div>
   </footer>
 </body>

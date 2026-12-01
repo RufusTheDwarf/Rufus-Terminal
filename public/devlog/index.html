@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#19241c">
+  <meta name="theme-color" content="#131915">
   <meta name="color-scheme" content="dark light">
   <meta name="author" content="RufusTheDwarf">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -28,6 +28,8 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/style.css">
   <script src="/assets/site.js" defer></script>
@@ -66,7 +68,7 @@
   <header class="topbar">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Terminal, accueil"><b>/&gt;</b>Terminal<span class="brand-cursor" aria-hidden="true">_</span></a>
-      <nav aria-label="Navigation principale">
+      <nav class="mainnav" aria-label="Navigation principale">
         <ul>
           <li><a href="/">Accueil</a></li>
           <li><a href="/a-propos/">À propos</a></li>
@@ -76,86 +78,128 @@
           <li><a href="/guides/">Guides</a></li>
           <li><a href="/journal/">Journal</a></li>
           <li><a href="/lab/">Atelier</a></li>
-          <li><a href="https://github.com/RufusTheDwarf">GitHub ↗</a></li>
+          <li><a class="nav-external" href="https://github.com/RufusTheDwarf">GitHub</a></li>
         </ul>
       </nav>
       <div class="theme-control" hidden>
-        <label for="theme-select">Thème</label>
+        <label class="visually-hidden" for="theme-select">Thème</label>
         <select id="theme-select" aria-label="Thème du site">
           <option value="auto">Auto</option>
-          <option value="dark">Sombre</option>
-          <option value="light">Clair</option>
+          <option value="dark">Nuit</option>
+          <option value="light">Jour</option>
         </select>
         <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false" hidden>Pause décor</button>
       </div>
     </div>
   </header>
   <main id="contenu" class="wrap">
-    <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a> <span aria-hidden="true">/</span> <span aria-current="page">DevLog</span></nav>
+    <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">DevLog</span></nav>
     <header class="page-heading">
+      <p class="hand-note">git log, en plus lisible</p>
       <h1>Journal de développement</h1>
       <p class="lead">
-        Les décisions techniques et évolutions du portfolio Terminal, ainsi que les historiques de
-        mes projets.
+        Comment ce site a évolué, version après version. Les vrais détails sont dans l’historique
+        Git.
       </p>
     </header>
-    <div class="prose">
-      <h2>v0.7.0 : Espace personnel et atelier</h2>
-      <p>
-        Nouvelle ambiance de jour, accueil plus personnel et bureau expérimental avec fichiers
-        temporaires, éditeur, shell virtuel et exécution de code dans le navigateur.
-      </p>
-      <h2>v0.6.0 : Répertoire personnel</h2>
-      <p>
-        Catalogue en liste, accueil condensé, verre réservé au terminal, décor réduit à une seule
-        animation et textes plus directs. Le contenu et les adresses des projets restent les mêmes.
-      </p>
-      <h2>v0.5.0 : Terminal / Workstation</h2>
-      <p>
-        Nouvelle interface large, décor animé désactivable, surfaces vitrées, identité Terminal et
-        espace Applications. RUX dispose de sa propre adresse et de liens de téléchargement.
-      </p>
-      <h2>v0.4.1 : Catalogue et qualité</h2>
-      <p>Ajout de RUX NetMap et SkyConnect-DB, téléchargement de RUX depuis GitHub Releases,
-        contrôle des dépôts publics et restauration des outils de qualité et de formatage.</p>
-      <h2>v0.4.0 : Retro Glass / Sage Day</h2>
-      <p>
-        Deux thèmes inspirés des terminaux rétro : forêt et verre fumé en mode sombre, crème et vert
-        sauge en mode clair. Le thème suit les préférences système ou un choix manuel mémorisé
-        localement.
-      </p>
-      <h2>v0.3.0 : Architecture statique multipage</h2>
-      <p>
-        Cette version sépare les fiches de projets, le catalogue, le profil et les ressources en
-        pages HTML individuelles. Le contenu est généré à partir d’un catalogue JSON et d’un modèle
-        partagé, pour éviter la duplication de maintenance.
-      </p>
-      <ul>
-        <li>Ajout de métadonnées spécifiques, liens canoniques, sitemap XML et fil d’Ariane.</li>
-        <li>CSS et JavaScript communs, terminal et filtres sans bibliothèque front-end.</li>
-        <li>Page 404, favicon, carte de partage et configuration des en-têtes HTTP.</li>
-        <li>Validation locale des liens et des métadonnées, puis contrôles en intégration continue.</li>
-      </ul>
-      <p>Le déploiement public et les mesures de performance réelles sont à confirmer après publication.</p>
-      <h2>v0.2.0 : Catalogue de projets</h2>
-      <p>
-        La version précédente a regroupé les seize projets et ressources dans une page unique, avec
-        recherche, filtres, terminal interactif et présentation des domaines techniques.
-      </p>
-      <h2>v0.1.0 : Première interface</h2>
-      <p>
-        Le prototype initial a introduit l’identité visuelle sombre et verte, les premières cartes
-        de projets et une navigation inspirée d’un terminal.
-      </p>
-      <h2>Historique des dépôts</h2>
-      <p>Les commits et issues sur <a href="https://github.com/RufusTheDwarf">GitHub</a> restent la référence pour suivre les changements réels dans chaque dépôt. Les pages du site sont des synthèses éditoriales. Un contrôle périodique signale les écarts avec les dépôts publics, sans publier automatiquement de contenu non relu.</p>
-      <p><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/commits/main/">Historique du portfolio ↗</a> · <a href="/projets/">Catalogue des projets</a></p>
+    <ol class="timeline">
+      <li class="current">
+        <p class="version">v0.8.0</p>
+        <h2>Une interface plus humaine</h2>
+        <p>
+          Nouvelle typographie (Fraunces, IBM Plex) hébergée localement, couleurs par domaine,
+          statuts lisibles d’un coup d’œil et textes réécrits à la première personne. L’accueil met
+          en avant les projets en cours, les fiches ont une navigation précédent / suivant. Les
+          adresses et le contenu des projets ne changent pas.
+        </p>
+      </li>
+      <li class="">
+        <p class="version">v0.7.0</p>
+        <h2>Espace personnel et atelier</h2>
+        <p>
+          Nouvelle ambiance de jour, accueil plus personnel et bureau expérimental avec fichiers
+          temporaires, éditeur, shell virtuel et exécution de code dans le navigateur.
+        </p>
+      </li>
+      <li class="">
+        <p class="version">v0.6.0</p>
+        <h2>Répertoire personnel</h2>
+        <p>
+          Catalogue en liste, accueil condensé, verre réservé au terminal, décor réduit à une seule
+          animation et textes plus directs. Le contenu et les adresses des projets restent les
+          mêmes.
+        </p>
+      </li>
+      <li class="">
+        <p class="version">v0.5.0</p>
+        <h2>Terminal / Workstation</h2>
+        <p>
+          Nouvelle interface large, décor animé désactivable, surfaces vitrées, identité Terminal et
+          espace Applications. RUX dispose de sa propre adresse et de liens de téléchargement.
+        </p>
+      </li>
+      <li class="">
+        <p class="version">v0.4.1</p>
+        <h2>Catalogue et qualité</h2>
+        <p>
+          Ajout de RUX NetMap et SkyConnect-DB, téléchargement de RUX depuis GitHub Releases,
+          contrôle des dépôts publics et restauration des outils de qualité et de formatage.
+        </p>
+      </li>
+      <li class="">
+        <p class="version">v0.4.0</p>
+        <h2>Retro Glass / Sage Day</h2>
+        <p>
+          Deux thèmes inspirés des terminaux rétro : forêt et verre fumé en mode sombre, crème et
+          vert sauge en mode clair. Le thème suit les préférences système ou un choix manuel
+          mémorisé localement.
+        </p>
+      </li>
+      <li class="">
+        <p class="version">v0.3.0</p>
+        <h2>Architecture statique multipage</h2>
+        <p>
+          Les fiches de projets, le catalogue, le profil et les ressources deviennent des pages HTML
+          individuelles, générées à partir d’un catalogue JSON et d’un modèle partagé. Métadonnées,
+          liens canoniques, sitemap, fil d’Ariane, page 404 et contrôles automatiques arrivent avec.
+        </p>
+      </li>
+      <li class="">
+        <p class="version">v0.2.0</p>
+        <h2>Catalogue de projets</h2>
+        <p>
+          Les seize projets et ressources sont regroupés sur une page unique, avec recherche,
+          filtres, terminal interactif et domaines techniques.
+        </p>
+      </li>
+      <li class="">
+        <p class="version">v0.1.0</p>
+        <h2>Première interface</h2>
+        <p>
+          Le tout premier prototype : identité sombre et verte, premières cartes de projets et
+          navigation inspirée d’un terminal.
+        </p>
+      </li>
+    </ol>
+    <div class="prose devlog-foot">
+      <p>Les commits et les issues sur <a href="https://github.com/RufusTheDwarf">GitHub</a> restent la référence pour suivre les changements réels de chaque dépôt. Les pages du site en sont des résumés relus à la main.</p>
+      <p><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/commits/main/">Historique du portfolio</a> · <a href="/projets/">Catalogue des projets</a></p>
     </div>
   </main>
   <footer class="footer">
     <div class="wrap">
-      <p>© 2026 RufusTheDwarf · <a href="https://github.com/RufusTheDwarf/Rufus-Terminal/blob/main/LICENSE">Licence du code</a></p>
-      <p>v0.7.0 · <a href="/journal/">Journal</a> · <a href="/devlog/">Versions du site</a> · <a href="https://github.com/RufusTheDwarf/Rufus-Terminal">Code source ↗</a> · <a href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues">Signaler un problème ↗</a></p>
+      <div class="footer-sign">
+        <p class="footer-brand"><b>/&gt;</b>Terminal</p>
+        <p>Fait main par Rufus. Du HTML statique, un peu de Python pour le générer, aucun framework.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/journal/">Journal</a></li>
+        <li><a href="/devlog/">Versions du site</a></li>
+        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal">Code source</a></li>
+        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues">Signaler un problème</a></li>
+        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/blob/main/LICENSE">Licence</a></li>
+      </ul>
+      <p class="footer-meta">© 2026 RufusTheDwarf · v0.8.0</p>
     </div>
   </footer>
 </body>

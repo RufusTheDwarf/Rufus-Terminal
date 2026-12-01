@@ -273,7 +273,7 @@
     "name": "Terminal",
     "repo": "Rufus-Terminal",
     "category": "dev",
-    "status": "v0.7.0",
+    "status": "v0.8.0",
     "stack": [
       "HTML",
       "CSS",
