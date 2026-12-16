@@ -232,3 +232,6 @@
     display: block;
   }
 }
+
+/* Classic frame; the workspace itself remains unchanged. */
+.workspace { border-radius: 2px; box-shadow: none; }

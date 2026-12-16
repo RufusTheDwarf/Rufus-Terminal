@@ -10,6 +10,6 @@
       document.documentElement.dataset.theme = theme;
     }
   } catch (_) {
-    // Private browsing / blocked storage: keep the system preference.
+    // Private browsing / blocked storage: keep the Classic default.
   }
 })();

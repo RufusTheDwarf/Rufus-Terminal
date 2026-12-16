@@ -216,8 +216,8 @@
     const systemTheme = window.matchMedia("(prefers-color-scheme: light)");
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const syncThemeColor = () => {
-      const light = root.dataset.theme === "light" || (!root.dataset.theme && systemTheme.matches);
-      if (themeMeta) themeMeta.content = light ? "#f1ebdc" : "#131915";
+      const light = root.dataset.theme === "light";
+      if (themeMeta) themeMeta.content = light ? "#f1ebdc" : root.dataset.theme === "dark" ? "#131915" : "#e9e9e9";
     };
     themeSelect.value = root.dataset.theme || "auto";
     themeSelect.closest(".theme-control").hidden = false;
