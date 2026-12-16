@@ -1,251 +1,97 @@
 <!doctype html>
 <html lang="fr-CH">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9e9e9">
-  <meta name="color-scheme" content="dark light">
-  <meta name="author" content="RufusTheDwarf">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <title>Flash Archive | Terminal</title>
-  <meta name="description" content="Launcher Windows pour retrouver, télécharger et lancer les jeux Flash historiques compatibles avec Ruffle.">
-  <link rel="canonical" href="https://terminal.rutsumello.workers.dev/projets/flash-archive/">
-  <meta property="og:url" content="https://terminal.rutsumello.workers.dev/projets/flash-archive/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="fr_CH">
-  <meta property="og:site_name" content="Terminal">
-  <meta property="og:title" content="Flash Archive | Terminal">
-  <meta property="og:description" content="Launcher Windows pour retrouver, télécharger et lancer les jeux Flash historiques compatibles avec Ruffle.">
-  <meta property="og:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Terminal : portfolio informatique de RufusTheDwarf">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Flash Archive | Terminal">
-  <meta name="twitter:description" content="Launcher Windows pour retrouver, télécharger et lancer les jeux Flash historiques compatibles avec Ruffle.">
-  <meta name="twitter:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
-  <meta name="twitter:image:alt" content="Identité visuelle Terminal">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" href="/assets/classic-computer.svg" type="image/svg+xml" sizes="any">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/theme.js"></script>
-  <link rel="stylesheet" href="/assets/style.css">
-  <script src="/assets/site.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9e9e9">
+<title>Flash Archive | Terminal</title>
+<meta name="description" content="Launcher Windows pour retrouver, télécharger et lancer les jeux Flash historiques compatibles avec Ruffle.">
+<meta name="author" content="RufusTheDwarf">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://terminal.rutsumello.workers.dev/projets/flash-archive/">
+<meta property="og:url" content="https://terminal.rutsumello.workers.dev/projets/flash-archive/">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:site_name" content="Terminal">
+<meta property="og:title" content="Flash Archive | Terminal">
+<meta property="og:description" content="Launcher Windows pour retrouver, télécharger et lancer les jeux Flash historiques compatibles avec Ruffle.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Terminal, le site personnel de Rufus">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Flash Archive | Terminal">
+<meta name="twitter:description" content="Launcher Windows pour retrouver, télécharger et lancer les jeux Flash historiques compatibles avec Ruffle.">
+<meta name="twitter:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
+<meta name="twitter:image:alt" content="Terminal, le site personnel de Rufus">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://terminal.rutsumello.workers.dev/#website", "url": "https://terminal.rutsumello.workers.dev/", "name": "Terminal", "inLanguage": "fr-CH"}, {"@type": "WebPage", "url": "https://terminal.rutsumello.workers.dev/projets/flash-archive/", "name": "Flash Archive | Terminal", "description": "Launcher Windows pour retrouver, télécharger et lancer les jeux Flash historiques compatibles avec Ruffle.", "isPartOf": {"@id": "https://terminal.rutsumello.workers.dev/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": "https://terminal.rutsumello.workers.dev/", "name": "Accueil"}, {"@type": "ListItem", "position": 2, "item": "https://terminal.rutsumello.workers.dev/telechargements/", "name": "Téléchargements"}, {"@type": "ListItem", "position": 3, "item": "https://terminal.rutsumello.workers.dev/projets/flash-archive/", "name": "Flash Archive"}]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="Terminal, actualités et journal" href="/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="Versions des logiciels" href="/logiciels.xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/site.js" defer></script>
 
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Accueil",
-          "item": "https://terminal.rutsumello.workers.dev/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Projets",
-          "item": "https://terminal.rutsumello.workers.dev/projets/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Flash Archive",
-          "item": "https://terminal.rutsumello.workers.dev/projets/flash-archive/"
-        }
-      ]
-    },
-    {
-      "@type": "WebPage",
-      "name": "Flash Archive",
-      "url": "https://terminal.rutsumello.workers.dev/projets/flash-archive/",
-      "description": "Launcher Windows pour retrouver, télécharger et lancer les jeux Flash historiques compatibles avec Ruffle.",
-      "inLanguage": "fr-CH",
-      "isPartOf": {
-        "@id": "https://terminal.rutsumello.workers.dev/#website"
-      }
-    }
-  ]
-}
-  </script>
 </head>
-<body class="inner-page">
-  <a class="skip" href="#contenu">Aller au contenu</a>
-  <div class="ambient" aria-hidden="true">
-    <div class="ambient-map"></div>
-    <div class="ambient-grain"></div>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="site" id="haut">
+<header class="mast">
+  <a class="brand" href="/"><img src="/assets/classic-computer.svg" alt="" width="64" height="60">
+    <span>Terminal<small>Le site personnel de Rufus</small></span></a>
+  <div class="utilities">
+    <div><a class="jump" href="#rubriques">Rubriques</a> <a href="/a-propos/">Webmaster</a> · <a href="/plan-du-site/">Plan du site</a> · <a href="/aide/">Aide</a> · <a href="/rss.xml" class="feed">RSS</a></div>
+    <form action="/recherche/" role="search"><label for="portal-search">Recherche</label>
+      <input type="search" id="portal-search" name="q" maxlength="100" size="17" required>
+      <button type="submit">OK</button></form>
   </div>
-  <header class="topbar">
-    <div class="wrap">
-      <a class="brand" href="/" aria-label="Terminal, accueil"><b>/&gt;</b>Terminal<span class="brand-cursor" aria-hidden="true">_</span></a>
-      <nav class="mainnav" aria-label="Navigation principale">
-        <ul>
-          <li><a href="/">Accueil</a></li>
-          <li><a href="/a-propos/">À propos</a></li>
-          <li><a href="/projets/" aria-current="page">Projets</a></li>
-          <li><a href="/apps/">Apps</a></li>
-          <li><a href="/jeux/">Jeux</a></li>
-          <li><a href="/guides/">Guides</a></li>
-          <li><a href="/journal/">Journal</a></li>
-          <li><a href="/lab/">Atelier</a></li>
-          <li><a class="nav-external" href="https://github.com/RufusTheDwarf">GitHub</a></li>
-        </ul>
-      </nav>
-      <div class="theme-control" hidden>
-        <label class="visually-hidden" for="theme-select">Thème</label>
-        <select id="theme-select" aria-label="Thème du site">
-          <option value="auto">Classique</option>
-          <option value="dark">Night Forest</option>
-          <option value="light">Daylight Paper</option>
-        </select>
-        <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false" hidden>Pause décor</button>
-      </div>
-    </div>
-  </header>
-  <main id="contenu" class="wrap">
-    <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <a href="/projets/">Projets</a> <span aria-hidden="true">›</span> <span aria-current="page">Flash Archive</span></nav>
-    <header class="page-heading project-hero cat-games">
-      <p class="project-kicker"><span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Jeux &amp; préservation</span><span class="status status-live">Logiciel Windows publié</span></p>
-      <h1>Flash Archive</h1>
-      <p class="lead">
-        Launcher Windows pour retrouver, télécharger et lancer les jeux Flash historiques
-        compatibles avec Ruffle.
-      </p>
-      <div class="actions">
-          <a class="btn" href="https://github.com/RufusTheDwarf/Play-old-Flash-games"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4 1.3-4-2-5.5-2.5M14.5 21v-3.2a2.8 2.8 0 0 0-.8-2.2c2.6-.3 5.3-1.3 5.3-5.8a4.5 4.5 0 0 0-1.2-3.1 4.2 4.2 0 0 0-.1-3.1s-1-.3-3.2 1.2a11 11 0 0 0-5.8 0C6.5 3.3 5.5 3.6 5.5 3.6a4.2 4.2 0 0 0-.1 3.1 4.5 4.5 0 0 0-1.2 3.1c0 4.5 2.7 5.5 5.3 5.8a2.8 2.8 0 0 0-.8 2.2V21"/></svg> Voir le code sur GitHub</a>
-      </div>
-    </header>
-    <section class="classic-panel classic-downloads">
-      <h2>Version et téléchargements</h2>
-      <div class="classic-panel-body">
-        <img src="/assets/flash-header.svg" alt="Flash Archive" loading="lazy">
-        <p><strong>v0.1.0</strong> · <time datetime="2026-12-16">2026-12-16</time> · Windows 10/11 x64 · GPL-3.0-or-later</p>
-        <p><a href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/tag/v0.1.0">Notes de version officielles</a> · <a href="https://github.com/RufusTheDwarf/Play-old-Flash-games/blob/v0.1.0/docs/INSTALLATION_FR.md">Documentation</a></p>
-        <div class="actions">
-          <a class="btn primary" href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/download/v0.1.0/FlashArchive-Setup.exe">Installateur Windows (37,24 MB)</a>
-          <a class="btn" href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/download/v0.1.0/FlashArchive-Portable.zip">Version portable (52,98 MB)</a>
-          <a class="btn" href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/download/v0.1.0/SHA256SUMS.txt">Empreintes SHA-256</a>
-          <a class="btn" href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/download/v0.1.0/BUILD_REPORT.txt">Rapport de build</a>
-        </div>
-        <p class="note">
-          Exécutables non signés Authenticode. Internet nécessaire au premier rafraîchissement du
-          catalogue. La compatibilité varie selon les jeux et n’a pas été vérifiée individuellement
-          pour tous les titres. La licence GPL du launcher ne couvre pas les jeux tiers ; leurs
-          droits de redistribution restent à vérifier.
-        </p>
-        <figure><img src="/assets/flash-launcher.png" alt="Interface de Flash Archive sous Windows 11" loading="lazy"><figcaption>Interface de Flash Archive sous Windows 11</figcaption></figure><figure><img src="/assets/flash-setup.png" alt="Écran d’accueil de l’installateur Flash Archive" loading="lazy"><figcaption>Écran d’accueil de l’installateur Flash Archive</figcaption></figure>
-      </div>
-    </section>
-    <article class="detail-layout">
-      <div class="prose">
-        <h2>Pourquoi ce projet</h2>
-        <p>
-          Flash Archive préserve la mémoire des jeux Flash après la fin d’Adobe Flash Player. La
-          version publique v0.1.0 propose un catalogue de 298 titres et 312 versions, avec
-          téléchargement à la demande.
-        </p>
-        <h2>Ce qu’il y a dedans</h2>
-        <ul class="checklist">
-          <li>
-            Catalogue GitHub actualisé automatiquement, miniatures, captures et prise en charge des
-            jeux multifichiers.
-          </li>
-          <li>
-            Téléchargements individuels vérifiés par SHA-256 et cache hors ligne pour les jeux
-            installés compatibles.
-          </li>
-          <li>
-            Ruffle intégré, sauvegardes persistantes, export et restauration de progression,
-            interface française et anglaise.
-          </li>
-          <li>
-            Installateur et archive portable Windows 10/11 x64. La release annonce 107 tests
-            automatisés réussis.
-          </li>
-        </ul>
-        <h2>Ce que j’y apprends</h2>
-        <blockquote class="learning"><p>Comprendre les enjeux de compatibilité, de provenance, d’émulation et de préservation de logiciels historiques.</p></blockquote>
-        <h2>Où ça en est</h2>
-        <p class="note">
-          Exécutables non signés Authenticode. Internet nécessaire au premier rafraîchissement du
-          catalogue. La compatibilité varie selon les jeux et n’a pas été vérifiée individuellement
-          pour tous les titres. La licence GPL du launcher ne couvre pas les jeux tiers ; leurs
-          droits de redistribution restent à vérifier.
-        </p>
-        <p class="repo-hint">La doc, les versions et la licence propres au projet sont dans <a href="https://github.com/RufusTheDwarf/Play-old-Flash-games">le dépôt GitHub de Flash Archive</a>.</p>
-      </div>
-      <aside class="sidebar" aria-label="Fiche technique">
-        <h2>En bref</h2>
-        <dl>
-          <dt>Domaine</dt><dd>Jeux &amp; préservation</dd>
-          <dt>Statut</dt><dd><span class="status status-live">Logiciel Windows publié</span></dd>
-          <dt>Technologies</dt>
-          <dd class="chips">
-            <span class="chip">Windows x64</span>
-            <span class="chip">Ruffle 0.8.0</span>
-            <span class="chip">SWF</span>
-            <span class="chip">SHA-256</span>
-          </dd>
-          <dt>Source</dt><dd><a href="https://github.com/RufusTheDwarf/Play-old-Flash-games">Play-old-Flash-games</a></dd>
-        </dl>
-        <a class="text-link back-link" href="/projets/">Retour au catalogue</a>
-      </aside>
-    </article>
-    <nav class="pager" aria-label="Autres projets">
-      <a class="pager-prev" href="/projets/code-quest/"><small>Précédent</small><span>Code Quest</span></a>
-      <a class="pager-next" href="/projets/roblox-tycoon-blueprint/"><small>Suivant</small><span>Roblox Tycoon Blueprint</span></a>
-    </nav>
-    <section class="related">
-      <h2>Dans la même veine</h2>
-    <div class="feature-grid">
-      <article class="feature cat-games">
-        <div class="feature-top">
-          <span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Jeux &amp; préservation</span>
-          <span class="status status-live">Jeu Windows publié</span>
-        </div>
-        <h3><a href="/projets/code-quest/">Code Quest</a></h3>
-        <p class="feature-summary">
-          RPG en terminal où les connaissances informatiques deviennent une mécanique de combat et
-          de progression.
-        </p>
-        <p class="stack">C# · Terminal · ASCII</p>
-      </article>
-      <article class="feature cat-games">
-        <div class="feature-top">
-          <span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Jeux &amp; préservation</span>
-          <span class="status status-wip">Jeu web en évolution</span>
-        </div>
-        <h3><a href="/projets/parfum-empire/">Parfum Empire</a></h3>
-        <p class="feature-summary">
-          Tycoon de parfumerie en 2D : récolte botanique, recettes, machines de production, ventes
-          et progression.
-        </p>
-        <p class="stack">TypeScript · Vite · Vitest</p>
-      </article>
-    </div>
-    </section>
-  </main>
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-sign">
-        <p class="footer-brand"><b>/&gt;</b>Terminal</p>
-        <p>Fait main par Rufus. Du HTML statique, un peu de Python pour le générer, aucun framework.</p>
-      </div>
-      <ul class="footer-links">
-        <li><a href="/journal/">Journal</a></li>
-        <li><a href="/devlog/">Versions du site</a></li>
-        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal">Code source</a></li>
-        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues">Signaler un problème</a></li>
-        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/blob/main/LICENSE">Licence</a></li>
-      </ul>
-      <p class="footer-meta">© 2026 RufusTheDwarf · v0.9.0-dev</p>
-    </div>
-  </footer>
+</header>
+<nav class="bar" aria-label="Navigation principale"><a href="/">Accueil</a><a href="/actualites/">Actualités</a><a href="/telechargements/" aria-current="location">Téléchargements</a><a href="/projets/">Projets</a><a href="/guides/">Guides</a><a href="/jeux/">Jeux</a><a href="/journal/">Journal</a><a href="/archives/">Archives</a><a href="/lab/">Atelier</a></nav>
+<nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> &gt; <a href="/telechargements/">Téléchargements</a> &gt; Flash Archive</nav>
+<div class="columns">
+  <main id="contenu" tabindex="-1"><img class="program" src="/assets/flash-logo.svg" width="48" height="48" alt=""><h1 id="flash-archive-v0.1.0">Flash Archive <small>v0.1.0</small></h1>
+<p class="meta">16.12.2026 · Windows 10/11 x64 · Anglais, français · GPL-3.0-or-later · Logiciel Windows publié</p>
+<p>Launcher Windows pour retrouver, télécharger et lancer les jeux Flash historiques compatibles avec Ruffle.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Fichiers publiés">
+<table><thead><tr><th scope="col">Édition</th><th scope="col">Télécharger sur GitHub</th><th scope="col">Taille</th></tr></thead><tbody><tr><th scope="row">Installateur Windows</th>
+<td><a href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/download/v0.1.0/FlashArchive-Setup.exe"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>FlashArchive-Setup.exe</a></td><td>37,24 Mo</td></tr><tr><th scope="row">Version portable</th>
+<td><a href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/download/v0.1.0/FlashArchive-Portable.zip"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>FlashArchive-Portable.zip</a></td><td>52,98 Mo</td></tr><tr><th scope="row">Empreintes SHA-256</th>
+<td><a href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/download/v0.1.0/SHA256SUMS.txt"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>SHA256SUMS.txt</a></td><td>280 o</td></tr><tr><th scope="row">Rapport de build</th>
+<td><a href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/download/v0.1.0/BUILD_REPORT.txt"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BUILD_REPORT.txt</a></td><td>1,13 ko</td></tr></tbody></table></div>
+<p><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#warning"></use></svg> L’installateur et le lanceur ne sont pas signés avec Authenticode.</p>
+<details><summary>Empreintes SHA-256 publiées par GitHub</summary><dl class="hashes"><dt>FlashArchive-Setup.exe</dt><dd><code>af03188a6f8c821820e121c8aed84f0973c4c1c5f23c7ac85ef17a5eb22b897b</code></dd><dt>FlashArchive-Portable.zip</dt><dd><code>48ed719973ad6e94dde3d001395d5b11a0b8514f722bb0254eece7b42157d8d0</code></dd><dt>SHA256SUMS.txt</dt><dd><code>a0df9fdc9dc12a25036350f28bb2d4981d16af786545673a0b417f64ffe52c38</code></dd><dt>BUILD_REPORT.txt</dt><dd><code>494df383709f1470f1732389cc4ebf1b2ed8bb05ce5db73553c7d2352e80f6d7</code></dd></dl></details>
+<p><a href="/guides/verifier-un-fichier/">Vérifier un fichier</a> · <a href="https://github.com/RufusTheDwarf/Play-old-Flash-games/blob/v0.1.0/docs/INSTALLATION_FR.md">Documentation</a> · <a href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/tag/v0.1.0">Notes de version</a> · <a href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases">Historique</a></p>
+<h2>Fonctionnalités</h2><p>Flash Archive permet de rejouer à des jeux Flash sans installer de module dans le navigateur. La bibliothèque GitHub de la version v0.1.0 regroupe 312 versions sous 298 titres selon la note de publication. Le catalogue distinct des jeux dont la diffusion est approuvée est vide à cette version.</p><ul><li>Recherche par titre, créateur ou année, filtres par catégorie et favoris.</li><li>Téléchargement à la demande avec contrôle de la taille et de l’empreinte SHA-256 de chaque fichier. Aucun jeu dans l’installateur ou le ZIP.</li><li>Ruffle 0.8.0 intégré, import de fichiers SWF et lancement hors ligne des jeux installés qui fonctionnent sans services externes.</li></ul>
+<h2>Installer et jouer</h2>
+<ol><li>Après vérification, ouvrez l’installateur pour votre compte Windows ou extrayez le ZIP entier dans un nouveau dossier. Dans ce dernier cas, ouvrez <code>FlashArchive.exe</code> dans ce dossier.</li>
+<li>Connectez-vous à Internet pour la première synchronisation. Dans <b>Settings</b>, choisissez <b>Français</b> puis redémarrez le lanceur.</li>
+<li>Dans <b>Disponibles</b>, choisissez un jeu que vous avez le droit d’utiliser puis <b>Télécharger</b>. Retrouvez-le dans <b>Installés</b> et choisissez <b>Jouer</b>. La touche F5 actualise la liste.</li></ol>
+<h2>Où sont les sauvegardes ?</h2>
+<p>Les deux éditions utilisent <code>%LOCALAPPDATA%\FlashArchive</code> sur le même compte Windows.
+Fermez le jeu, puis ouvrez <b>Bibliothèque → Progression sauvegardée</b> pour exporter ou restaurer une sauvegarde ZIP.</p>
+<p><a href="https://github.com/RufusTheDwarf/Play-old-Flash-games/blob/v0.1.0/docs/SAVES.md">Gestion des sauvegardes</a> · <a href="https://github.com/RufusTheDwarf/Play-old-Flash-games/blob/v0.1.0/docs/CATALOG_SYNC.md">Sources du catalogue</a> · <a href="https://github.com/RufusTheDwarf/Play-old-Flash-games/blob/v0.1.0/THIRD_PARTY_NOTICES.md">Droits des tiers</a></p>
+<h2>Captures à agrandir</h2><div class="shots"><figure><a href="/assets/flash-launcher.png"><img src="/assets/flash-launcher.png" loading="lazy" alt="Interface de Flash Archive sous Windows 11"></a>
+<figcaption>Interface de Flash Archive sous Windows 11</figcaption></figure><figure><a href="/assets/flash-setup.png"><img src="/assets/flash-setup.png" loading="lazy" alt="Écran d’accueil de l’installateur Flash Archive"></a>
+<figcaption>Écran d’accueil de l’installateur Flash Archive</figcaption></figure></div><h2>Limites</h2><p>Certains titres sont provisoires. La compatibilité avec Ruffle, le jeu hors ligne et la prise en charge des sauvegardes varient d’un jeu à l’autre. La licence du lanceur ne couvre ni les jeux ni leurs images. Leur présence dans la bibliothèque ne garantit aucun droit de redistribution.</p>
+<h2>Ce que j’apprends</h2><p>Comprendre les enjeux de compatibilité, de provenance, d’émulation et de préservation de logiciels historiques.</p>
+<p class="meta">Dernière mise à jour relevée sur GitHub le 16.12.2026 · <a href="https://github.com/RufusTheDwarf/Play-old-Flash-games">Play-old-Flash-games</a></p>
+<h2>À voir aussi</h2><p><a href="/projets/code-quest/">Code Quest</a> · <a href="/projets/parfum-empire/">Parfum Empire</a></p>
+<nav class="pager" aria-label="Fiches du catalogue"><a href="/projets/code-quest/">‹ Code Quest</a> <a href="/projets/roblox-tycoon-blueprint/">Roblox Tycoon Blueprint ›</a></nav></main>
+<nav id="rubriques" aria-label="Répertoire"><div class="menu"><strong>Rubriques</strong><ul><li><a href="/telechargements/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>Logiciels</a></li><li><a href="/projets/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#folder"></use></svg>Tous les projets</a></li><li><a href="/laboratoires/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#pc"></use></svg>Laboratoires</a></li><li><a href="/guides/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#book"></use></svg>Guides pratiques</a></li><li><a href="/jeux/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#game"></use></svg>Jeux et prototypes</a></li><li><a href="/ressources/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#file"></use></svg>Ressources</a></li><li><a href="/liens/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg>Mes liens</a></li></ul></div>
+<div class="menu"><strong>Par sujet</strong><ul><li><a href="/projets/?category=network"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#network"></use></svg>Réseaux</a></li><li><a href="/projets/?category=infra"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#pc"></use></svg>Infrastructure</a></li><li><a href="/projets/?category=security"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#lock"></use></svg>Cybersécurité</a></li><li><a href="/projets/?category=dev"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#disk"></use></svg>Développement</a></li><li><a href="/projets/?category=android"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#phone"></use></svg>Android</a></li></ul></div>
+<div class="menu"><strong>Chez Rufus</strong><ul><li><a href="/a-propos/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#info"></use></svg>Le webmaster</a></li><li><a href="/journal/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#book"></use></svg>Journal personnel</a></li><li><a href="/devlog/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#file"></use></svg>Historique du site</a></li><li><a href="/#terminal"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#pc"></use></svg>Terminal interactif</a></li><li><a href="https://github.com/RufusTheDwarf"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg>Profil GitHub</a></li></ul></div></nav>
+</div>
+<footer id="streams">
+  <div class="footlinks"><a href="/technique/">Fiche technique</a> · <a href="/credits/">Crédits</a> · <a href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues">Signaler un problème</a> · <a href="#haut">Haut de page</a></div>
+  <div class="footline"><span>RufusTheDwarf · Terminal 0.9.0-dev · <a href="https://github.com/RufusTheDwarf/Rufus-Terminal/blob/main/LICENSE">Licence MIT</a></span>
+    <label class="theme-control" hidden>Thème <select id="theme-select">
+      <option value="auto">Classic</option><option value="dark">Night Forest</option><option value="light">Daylight Paper</option>
+    </select></label>
+    <div class="badges"><a href="/liens/#bouton"><img src="/assets/button-terminal.png" width="88" height="31" alt="Bouton de Terminal"></a> <a href="https://github.com/RufusTheDwarf/Rufus-Terminal"><img src="/assets/button-source.png" width="88" height="31" alt="Code source sur GitHub"></a> <a href="/rss.xml"><img src="/assets/button-rss.png" width="88" height="31" alt="Flux RSS 2.0"></a></div>
+  </div>
+</footer>
+</div>
 </body>
 </html>

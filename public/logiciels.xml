@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Terminal | Logiciels</title>
+    <link>https://terminal.rutsumello.workers.dev/telechargements/</link>
+    <description>Téléchargements de RufusTheDwarf</description>
+    <language>fr-CH</language>
+    <item>
+      <title>Flash Archive v0.1.0</title>
+      <link>https://terminal.rutsumello.workers.dev/projets/flash-archive/#flash-archive-v0.1.0</link>
+      <guid isPermaLink="false">terminal:release/flash-archive-v0.1.0</guid>
+      <description>Première édition Windows avec Ruffle intégré. Les jeux se téléchargent à la demande. Le lanceur est disponible en version portable et avec installateur.</description>
+      <pubDate>Wed, 16 Dec 2026 09:48:26 GMT</pubDate>
+    </item>
+    <item>
+      <title>RUX NetMap v1.1.0</title>
+      <link>https://terminal.rutsumello.workers.dev/apps/rux-netmap/#rux-netmap-v1.1.0</link>
+      <guid isPermaLink="false">terminal:release/rux-netmap-v1.1.0</guid>
+      <description>La nouvelle carte de RUX permet de retrouver un appareil dans l’inventaire. Les observations restent disponibles après l’arrêt du relevé.</description>
+      <pubDate>Wed, 25 Nov 2026 12:07:33 GMT</pubDate>
+    </item>
+    <item>
+      <title>RUX NetMap v1.0.0</title>
+      <link>https://terminal.rutsumello.workers.dev/archives/#rux-netmap-v1.0.0</link>
+      <guid isPermaLink="false">terminal:release/rux-netmap-v1.0.0</guid>
+      <description>Première version de RUX NetMap pour Windows x64, avec inventaire local et export CSV ou JSON.</description>
+      <pubDate>Wed, 25 Nov 2026 11:47:21 GMT</pubDate>
+    </item>
+    <item>
+      <title>Couteau Suisse v1.0.0</title>
+      <link>https://terminal.rutsumello.workers.dev/projets/couteau-suisse/#couteau-suisse-v1.0.0</link>
+      <guid isPermaLink="false">terminal:release/couteau-suisse-v1.0.0</guid>
+      <description>Une boîte à outils console regroupant conversion Morse, conversions numériques et stéganographie textuelle Unicode.</description>
+      <pubDate>Mon, 26 Oct 2026 09:15:08 GMT</pubDate>
+    </item>
+    <item>
+      <title>Mission SQL Cinéma alpha</title>
+      <link>https://terminal.rutsumello.workers.dev/projets/sql-server-project/#sql-server-project-alpha</link>
+      <guid isPermaLink="false">terminal:release/sql-server-project-alpha</guid>
+      <description>Application pédagogique et modèle relationnel de cinéma pour pratiquer les jointures, agrégations et analyses de données.</description>
+      <pubDate>Fri, 02 Oct 2026 09:38:48 GMT</pubDate>
+    </item>
+    <item>
+      <title>Code Quest v1.0</title>
+      <link>https://terminal.rutsumello.workers.dev/projets/code-quest/#code-quest-v1.0</link>
+      <guid isPermaLink="false">terminal:release/code-quest-v1.0</guid>
+      <description>RPG en terminal où les connaissances informatiques deviennent une mécanique de combat et de progression.</description>
+      <pubDate>Tue, 29 Sep 2026 09:05:59 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

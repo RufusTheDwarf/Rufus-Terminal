@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+ <symbol id="folder" viewBox="0 0 16 16"><path fill="#83571c" d="M1 2h6l2 2h6v10H1z"/><path fill="#fac342" d="M2 3h4l2 2h6v8H2z"/><path fill="#fff0a0" d="M2 6h12v2H2z"/></symbol>
+ <symbol id="file" viewBox="0 0 16 16"><path fill="#364960" d="M2 1h8l4 4v10H2z"/><path fill="#fff" d="M3 2h6v4h4v8H3z"/><path fill="#6388be" d="M4 7h8v1H4zm0 2h8v1H4zm0 2h5v1H4z"/></symbol>
+ <symbol id="download" viewBox="0 0 16 16"><path fill="#14447c" d="M5 1h6v5h4l-7 7-7-7h4zM1 12h2v1h10v-1h2v3H1z"/><path fill="#5ba5e3" d="M6 2h3v5h3l-4 4-4-4h2z"/></symbol>
+ <symbol id="external" viewBox="0 0 16 16"><path fill="#617595" d="M1 4h6v2H3v7h7V9h2v6H1z"/><path fill="#2d60af" d="M8 1h7v7h-2V5l-6 6-2-2 6-6H8z"/></symbol>
+ <symbol id="info" viewBox="0 0 16 16"><path fill="#184a9e" d="M4 1h8v2h2v2h1v6h-1v2h-2v2H4v-2H2v-2H1V5h1V3h2z"/><path fill="white" d="M7 3h2v2H7zm-1 4h3v5h1v1H6v-1h1V8H6z"/></symbol>
+ <symbol id="warning" viewBox="0 0 16 16"><path fill="#704100" d="M8 0l8 15H0z"/><path fill="#ffcc31" d="M8 2l6 12H2z"/><path d="M7 6h2v4H7zm0 5h2v2H7z"/></symbol>
+ <symbol id="pc" viewBox="0 0 16 16"><path fill="#3d4c5e" d="M1 1h14v11H9v1h4v2H3v-2h4v-1H1z"/><path fill="#e6e0cf" d="M2 2h12v9H2z"/><path fill="#3766ad" d="M3 3h10v6H3z"/><path fill="#84c8f6" d="M4 4h7L4 8z"/></symbol>
+ <symbol id="network" viewBox="0 0 16 16"><path fill="#2e4467" d="M5 0h6v6H9v1h4v3h3v6H9v-6h3V8H4v2h3v6H0v-6h3V7h4V6H5z"/><path fill="#74c1eb" d="M6 1h4v3H6zM1 11h5v3H1zm9 0h5v3h-5z"/></symbol>
+ <symbol id="lock" viewBox="0 0 16 16"><path fill="#525d69" d="M3 8V3l2-2h6l2 2v5h-2V4l-1-1H6L5 4v4z"/><path fill="#895213" d="M2 6h12v9H2z"/><path fill="#ffca3c" d="M3 7h10v7H3z"/><path d="M7 9h2v4H7z"/></symbol>
+ <symbol id="game" viewBox="0 0 16 16"><path fill="#38405c" d="M2 3h12v2h1v4h1v5h-4l-2-3H6l-2 3H0V9h1V5h1z"/><path fill="#cbd2db" d="M3 4h10v2h1v5l-3-2H5l-3 2V6h1z"/><path d="M4 5h2v4H4zM3 6h4v2H3z"/><path fill="#b12119" d="M11 5h2v2h-2zM9 7h2v2H9z"/></symbol>
+ <symbol id="book" viewBox="0 0 16 16"><path fill="#59351b" d="M2 3l2-2h10v13H4l-2 1z"/><path fill="#c95229" d="M3 4h2v9H3zM6 2h7v9H6z"/><path fill="#fff2ca" d="M5 12h8v1H5zM7 4h5v3H7z"/></symbol>
+ <symbol id="phone" viewBox="0 0 16 16"><path fill="#3e4450" d="M4 1h9v14H4z"/><path fill="#9cd37e" d="M5 3h7v8H5z"/><path fill="white" d="M7 12h3v1H7z"/></symbol>
+ <symbol id="disk" viewBox="0 0 16 16"><path fill="#233e70" d="M1 1h12l2 2v12H1z"/><path fill="#5271aa" d="M2 2h11v12H2z"/><path fill="#eee" d="M4 2h7v4H4zM4 8h8v6H4z"/><path fill="#333" d="M8 2h2v3H8z"/><path fill="#d15430" d="M4 8h8v2H4z"/></symbol>
+</svg>

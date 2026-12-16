@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="Ordinateur CRT rétro"><path fill="#77766c" d="M7 5h50v3h3v38h-4v4H8v-3H4V8h3z"/><path fill="#d7d3c4" d="M8 8h48v35H8z"/><path fill="#f0eddd" d="M9 9h45v3H9zM9 12h3v29H9z"/><path fill="#a6a395" d="M13 12h40v28H13z"/><path fill="#182a20" d="M16 15h34v22H16z"/><path fill="#314536" d="M17 16h32v2H17z"/><path stroke="#a4cf83" stroke-width="2" fill="none" d="m22 22 6 5-6 5m10 0h10"/><path fill="#b4b0a0" d="M11 43h45v4H11zM25 50h15v6H25zM17 56h31v4H17z"/><path fill="#77766c" d="M16 60h34v2H16z"/><path fill="#5c943c" d="M49 43h4v3h-4z"/><path fill="#eae7d9" d="M19 56h27v2H19z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 60" shape-rendering="crispEdges">
+  <title>Terminal</title>
+  <path fill="#b1bac7" d="M8 41h51v8h-8v6h-7v3H2v-5h6z"/>
+  <path fill="#353644" d="M8 4h4V2h33v2h5v3h3v25h-3v3h-5v3h11v10H7V38h9v-3H8z"/>
+  <path fill="#8c8779" d="M41 6h9v3h1v22h-4v2h-6zM18 34h25v6H18zM9 40h45v6H9z"/>
+  <path fill="#b4ad98" d="M11 4h33v2h5v2H11zM10 6h33v27H10zM18 35h19v3H18zM9 40h39v6H9z"/>
+  <path fill="#eee8d2" d="M10 6h31v25H10zM9 40h39v4H9z"/>
+  <path fill="#fffef3" d="M10 6h31v2H12v23h-2zM9 40h39v1H9z"/>
+  <path fill="#777264" d="M14 9h24v18H14zM45 12h4v1h-4zm0 3h4v1h-4zm0 3h4v1h-4zm0 3h4v1h-4zM14 29h5v1h-5z"/>
+  <path fill="#101d31" d="M16 11h21v15H16zM33 42h12v2H33zM32 29h5v2h-5z"/>
+  <path fill="#174d83" d="M17 12h19v12H17z"/>
+  <path fill="#2469a6" d="M17 12h17v2h-4v2h-4v2h-5v2h-4z"/>
+  <path fill="#fff" d="M19 14h2v2h2v2h2v2h-2v2h-2v1h-2v-2h2v-2h1v-1h-1v-2h-2zM26 21h6v2h-6z"/>
+  <path fill="#83ee54" d="M33 29h3v1h-3z"/>
+  <path fill="#343643" d="M8 45h32v2h2v3h2v3h2v4H1v-5h2v-2h2v-3h3zM51 51h7v2h2v4H49v-4h2z"/>
+  <path fill="#e7e1ca" d="M9 46h30v2h2v3h2v2h1v2H3v-3h2v-2h2v-2h2zM52 52h5v2h2v2h-8v-2h1z"/>
+  <path fill="#8e897b" d="M9 48h29v1H9zM7 50h33v1H7zM6 52h34v1H6zM3 54h41v1H3zM54 52h1v2h-1z"/>
+  <path fill="#3b4361" d="M14 48h1v2h-1zm6 0h1v2h-1zm7 0h1v2h-1zm6 0h1v2h-1zM11 51h1v2h-1zm23 0h1v2h-1z"/>
+  <path fill="#30384d" d="M43 28h16v2h2v16H43z"/>
+  <path fill="#4565ae" d="M45 29h13v2h2v14H45z"/>
+  <path fill="#cdd6de" d="M48 29h8v6h-8z"/>
+  <path fill="#293556" d="M53 30h2v4h-2z"/>
+  <path fill="#fffef2" d="M47 37h11v8H47z"/>
+  <path fill="#db6521" d="M47 37h11v2H47z"/>
+  <path fill="#7c84a1" d="M49 41h7v1h-7zm0 2h5v1h-5z"/>
+</svg>

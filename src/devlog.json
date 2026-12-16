@@ -1,0 +1,58 @@
+[
+  {
+    "version": "v0.9.0-dev",
+    "title": "Terminal Classic en chantier",
+    "text": "Le répertoire des logiciels rejoint l’accueil. Les guides, les archives et le journal ont chacun leur index. La recherche couvre aussi les notes et les ressources. Cette version est en préparation sur la branche terminal-classic.",
+    "date": "2026-12-16"
+  },
+  {
+    "version": "v0.8.0",
+    "title": "Une interface plus humaine",
+    "text": "Nouvelle typographie (Fraunces, IBM Plex) hébergée localement, couleurs par domaine, statuts lisibles d’un coup d’œil et textes réécrits à la première personne. L’accueil met en avant les projets en cours, les fiches ont une navigation précédent / suivant. Les adresses et le contenu des projets ne changent pas.",
+    "date": "2026-12-01"
+  },
+  {
+    "version": "v0.7.0",
+    "title": "Espace personnel et atelier",
+    "text": "Nouvelle ambiance de jour, accueil plus personnel et bureau expérimental avec fichiers temporaires, éditeur, shell virtuel et exécution de code dans le navigateur.",
+    "date": "2026-11-25"
+  },
+  {
+    "version": "v0.6.0",
+    "title": "Répertoire personnel",
+    "text": "Catalogue en liste, accueil condensé, verre réservé au terminal, décor réduit à une seule animation et textes plus directs. Le contenu et les adresses des projets restent les mêmes."
+  },
+  {
+    "version": "v0.5.0",
+    "title": "Terminal / Workstation",
+    "text": "Nouvelle interface large, décor animé désactivable, surfaces vitrées, identité Terminal et espace Applications. RUX dispose de sa propre adresse et de liens de téléchargement.",
+    "date": "2026-11-25"
+  },
+  {
+    "version": "v0.4.1",
+    "title": "Catalogue et qualité",
+    "text": "Ajout de RUX NetMap et SkyConnect-DB, téléchargement de RUX depuis GitHub Releases, contrôle des dépôts publics et restauration des outils de qualité et de formatage.",
+    "date": "2026-11-25"
+  },
+  {
+    "version": "v0.4.0",
+    "title": "Retro Glass / Sage Day",
+    "text": "Deux thèmes inspirés des terminaux rétro : forêt et verre fumé en mode sombre, crème et vert sauge en mode clair. Le thème suit les préférences système ou un choix manuel mémorisé localement."
+  },
+  {
+    "version": "v0.3.0",
+    "title": "Architecture statique multipage",
+    "text": "Les fiches de projets, le catalogue, le profil et les ressources deviennent des pages HTML individuelles, générées à partir d’un catalogue JSON et d’un modèle partagé. Métadonnées, liens canoniques, sitemap, fil d’Ariane, page 404 et contrôles automatiques arrivent avec.",
+    "date": "2026-11-24"
+  },
+  {
+    "version": "v0.2.0",
+    "title": "Catalogue de projets",
+    "text": "Les seize projets et ressources sont regroupés sur une page unique, avec recherche, filtres, terminal interactif et domaines techniques."
+  },
+  {
+    "version": "v0.1.0",
+    "title": "Première interface",
+    "text": "Le tout premier prototype : identité sombre et verte, premières cartes de projets et navigation inspirée d’un terminal."
+  }
+]

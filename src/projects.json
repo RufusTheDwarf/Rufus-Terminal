@@ -25,7 +25,10 @@
       "docker-network-toolkit",
       "sql-server-project",
       "openssh-security-lab"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-11-16T12:17:14Z",
+    "topic": "network"
   },
   {
     "slug": "docker-network-toolkit",
@@ -57,7 +60,10 @@
       "cloud-project-k3s",
       "netrecon-lab",
       "openssh-security-lab"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-11-18T15:29:10Z",
+    "topic": "network"
   },
   {
     "slug": "openssh-security-lab",
@@ -85,7 +91,10 @@
       "git-signed-commits-windows",
       "verified-by-default",
       "netrecon-lab"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-11-25T11:49:44Z",
+    "topic": "network"
   },
   {
     "slug": "rux-netmap",
@@ -120,23 +129,43 @@
     ],
     "downloads": [
       {
-        "label": "Télécharger RUX.exe (Windows x64)",
+        "label": "RUX.exe",
         "asset": "RUX.exe",
-        "primary": true
+        "primary": true,
+        "size": 42854506,
+        "sha256": "51f1763b2cac5e77cf8665a78ae4e827d17ec7e6df9d200ecfbf5f9e2d0acf06"
       },
       {
         "label": "SHA-256 du téléchargement",
-        "asset": "RUX.exe.sha256"
+        "asset": "RUX.exe.sha256",
+        "size": 75,
+        "sha256": "6134382b611f215b638c2bae863c64aaa66d4aed166120389c082b4a605510a1"
       }
     ],
     "section": "apps",
     "release": {
       "tag": "v1.1.0",
-      "date": "2026-11-25",
       "platform": "Windows 10/11 x64",
       "license": "MIT",
-      "documentation": "docs/TECHNIQUE.md"
-    }
+      "documentation": "docs/TECHNIQUE.md",
+      "published": "2026-11-25T12:07:33Z",
+      "install": "Après vérification de RUX.exe, ouvrez le fichier sous Windows x64. Python est inclus.",
+      "note": "La nouvelle carte de RUX permet de retrouver un appareil dans l’inventaire. Les observations restent disponibles après l’arrêt du relevé."
+    },
+    "public": true,
+    "pushed": "2026-12-01T09:25:30Z",
+    "topic": "network",
+    "previous": [
+      {
+        "tag": "v1.0.0",
+        "published": "2026-11-25T11:47:21Z",
+        "assets": [
+          "RUX.exe",
+          "RUX.exe.sha256"
+        ],
+        "note": "Première version de RUX NetMap pour Windows x64, avec inventaire local et export CSV ou JSON."
+      }
+    ]
   },
   {
     "slug": "netrecon-lab",
@@ -163,7 +192,10 @@
       "docker-network-toolkit",
       "openssh-security-lab",
       "rux-netmap"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-11-13T15:12:51Z",
+    "topic": "network"
   },
   {
     "slug": "sql-server-project",
@@ -197,18 +229,23 @@
     ],
     "release": {
       "tag": "alpha",
-      "date": "2026-10-02",
-      "platform": "Python / ZIP",
+      "platform": "SQL Server",
       "license": "MIT",
-      "prerelease": true
+      "prerelease": true,
+      "published": "2026-10-02T09:38:48Z",
+      "install": "Décompressez le ZIP dans un dossier de travail. Consultez le fichier README de la version alpha avant de préparer la base d’exercice."
     },
     "downloads": [
       {
-        "label": "Télécharger l’archive alpha",
+        "label": "l’archive alpha",
         "asset": "SQL_Server_project-main.zip",
-        "primary": true
+        "primary": true,
+        "size": 2013175,
+        "sha256": "4e4056f6e5fdd3b60c4a4fce81e7950aa9dfb3698a33cbf14b41dee75b592658"
       }
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-10-30T10:19:00Z"
   },
   {
     "slug": "skyconnect-db",
@@ -237,7 +274,9 @@
     "related": [
       "sql-server-project",
       "cloud-project-k3s"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-11-24T15:44:07Z"
   },
   {
     "slug": "couteau-suisse",
@@ -265,17 +304,23 @@
     ],
     "release": {
       "tag": "v1.0.0",
-      "date": "2026-10-26",
       "platform": "Windows",
-      "license": "MIT"
+      "license": "MIT",
+      "published": "2026-10-26T09:15:08Z",
+      "languages": "Français",
+      "install": "Conservez le fichier exécutable dans le dossier de votre choix. Après vérification, ouvrez-le pour afficher le menu de la console."
     },
     "downloads": [
       {
-        "label": "Télécharger couteausuisse.exe",
+        "label": "couteausuisse.exe",
         "asset": "couteausuisse.exe",
-        "primary": true
+        "primary": true,
+        "size": 20960,
+        "sha256": "c76e04b674422d6be093d355a4d3e573d104bad10b3eab79506439a1a8aa107b"
       }
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-11-07T18:55:23Z"
   },
   {
     "slug": "chococoa-web",
@@ -300,14 +345,16 @@
     "related": [
       "rufus-terminal",
       "parfum-empire"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-11-07T18:49:08Z"
   },
   {
     "slug": "rufus-terminal",
     "name": "Terminal",
     "repo": "Rufus-Terminal",
     "category": "dev",
-    "status": "v0.9.0 (Terminal Classic en préparation)",
+    "status": "v0.9.0-dev",
     "stack": [
       "HTML",
       "CSS",
@@ -315,23 +362,25 @@
       "Python",
       "Cloudflare Workers"
     ],
-    "summary": "Mon espace personnel : projets, journal, jeux, applications et atelier de programmation dans le navigateur.",
+    "summary": "Mon site personnel, son catalogue de logiciels, mes notes et un atelier dans le navigateur.",
     "context": "Terminal rassemble mes projets, mes activités et mes découvertes. Le site propose un journal personnel distinct du journal technique, ainsi qu’un atelier expérimental.",
     "details": [
       "Pages HTML statiques accessibles sans JavaScript.",
       "Terminal de navigation et filtres de catalogue côté navigateur.",
       "Métadonnées spécifiques à chaque page, sitemap et liens internes.",
       "Publication statique avec Cloudflare Workers et génération reproductible des pages.",
-      "Thèmes Retro Glass et Sage Day avec préférence locale.",
-      "Contrôle périodique des écarts entre le catalogue et les dépôts publics GitHub.",
-      "Atelier expérimental avec fichiers texte temporaires, éditeur et exécution JavaScript; Python via Pyodide à vérifier en production."
+      "Thème Classic par défaut, avec Night Forest et Daylight Paper au choix.",
+      "Actualités, journal et flux RSS générés à partir des publications.",
+      "Atelier avec fichiers en mémoire et exécution JavaScript isolée. Python via Pyodide reste à vérifier en production."
     ],
     "learning": "Concilier une identité visuelle originale avec la maintenabilité, l’accessibilité, les performances et la découvrabilité du contenu.",
-    "limits": "Le catalogue est éditorial. La détection automatique signale les nouveaux dépôts et les écarts. Les mises à jour publiques sont relues et signées avant publication.",
+    "limits": "La mise à jour du catalogue passe par une relecture des dépôts publics. Les fichiers de l’atelier restent en mémoire jusqu’à la fermeture ou au rechargement de la page.",
     "related": [
       "chococoa-web",
       "verified-by-default"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-12-16T13:50:53Z"
   },
   {
     "slug": "parfum-empire",
@@ -359,7 +408,9 @@
       "roblox-tycoon-blueprint",
       "code-quest",
       "chococoa-web"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-11-07T19:54:22Z"
   },
   {
     "slug": "code-quest",
@@ -388,17 +439,22 @@
     ],
     "release": {
       "tag": "v1.0",
-      "date": "2026-09-29",
-      "platform": "Windows",
-      "license": "MIT"
+      "platform": "Windows 10/11 x64",
+      "license": "MIT",
+      "published": "2026-09-29T09:05:59Z",
+      "install": "Ouvrez CodeQuest.exe après vérification. L’installation séparée de .NET n’est pas nécessaire."
     },
     "downloads": [
       {
-        "label": "Télécharger CodeQuest.exe",
+        "label": "CodeQuest.exe",
         "asset": "CodeQuest.exe",
-        "primary": true
+        "primary": true,
+        "size": 67581480,
+        "sha256": "e304265f616aae0e440627e860e515673775b1909be83c0aada640c77457749d"
       }
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-11-07T19:00:43Z"
   },
   {
     "slug": "flash-archive",
@@ -413,15 +469,14 @@
       "SHA-256"
     ],
     "summary": "Launcher Windows pour retrouver, télécharger et lancer les jeux Flash historiques compatibles avec Ruffle.",
-    "context": "Flash Archive préserve la mémoire des jeux Flash après la fin d’Adobe Flash Player. La version publique v0.1.0 propose un catalogue de 298 titres et 312 versions, avec téléchargement à la demande.",
+    "context": "Flash Archive permet de rejouer à des jeux Flash sans installer de module dans le navigateur. La bibliothèque GitHub de la version v0.1.0 regroupe 312 versions sous 298 titres selon la note de publication. Le catalogue distinct des jeux dont la diffusion est approuvée est vide à cette version.",
     "details": [
-      "Catalogue GitHub actualisé automatiquement, miniatures, captures et prise en charge des jeux multifichiers.",
-      "Téléchargements individuels vérifiés par SHA-256 et cache hors ligne pour les jeux installés compatibles.",
-      "Ruffle intégré, sauvegardes persistantes, export et restauration de progression, interface française et anglaise.",
-      "Installateur et archive portable Windows 10/11 x64. La release annonce 107 tests automatisés réussis."
+      "Recherche par titre, créateur ou année, filtres par catégorie et favoris.",
+      "Téléchargement à la demande avec contrôle de la taille et de l’empreinte SHA-256 de chaque fichier. Aucun jeu dans l’installateur ou le ZIP.",
+      "Ruffle 0.8.0 intégré, import de fichiers SWF et lancement hors ligne des jeux installés qui fonctionnent sans services externes."
     ],
     "learning": "Comprendre les enjeux de compatibilité, de provenance, d’émulation et de préservation de logiciels historiques.",
-    "limits": "Exécutables non signés Authenticode. Internet nécessaire au premier rafraîchissement du catalogue. La compatibilité varie selon les jeux et n’a pas été vérifiée individuellement pour tous les titres. La licence GPL du launcher ne couvre pas les jeux tiers ; leurs droits de redistribution restent à vérifier.",
+    "limits": "Certains titres sont provisoires. La compatibilité avec Ruffle, le jeu hors ligne et la prise en charge des sauvegardes varient d’un jeu à l’autre. La licence du lanceur ne couvre ni les jeux ni leurs images. Leur présence dans la bibliothèque ne garantit aucun droit de redistribution.",
     "related": [
       "code-quest",
       "parfum-empire"
@@ -429,7 +484,6 @@
     "featured": true,
     "release": {
       "tag": "v0.1.0",
-      "date": "2026-12-16",
       "platform": "Windows 10/11 x64",
       "license": "GPL-3.0-or-later",
       "documentation": "docs/INSTALLATION_FR.md",
@@ -443,27 +497,40 @@
           "alt": "Écran d’accueil de l’installateur Flash Archive"
         }
       ],
-      "logo": "flash-header.svg"
+      "published": "2026-12-16T09:48:26Z",
+      "languages": "Anglais, français",
+      "signature": "L’installateur et le lanceur ne sont pas signés avec Authenticode.",
+      "note": "Première édition Windows avec Ruffle intégré. Les jeux se téléchargent à la demande. Le lanceur est disponible en version portable et avec installateur."
     },
     "downloads": [
       {
-        "label": "Installateur Windows (37,24 MB)",
+        "label": "Installateur Windows",
         "asset": "FlashArchive-Setup.exe",
-        "primary": true
+        "primary": true,
+        "size": 37240518,
+        "sha256": "af03188a6f8c821820e121c8aed84f0973c4c1c5f23c7ac85ef17a5eb22b897b"
       },
       {
-        "label": "Version portable (52,98 MB)",
-        "asset": "FlashArchive-Portable.zip"
+        "label": "Version portable",
+        "asset": "FlashArchive-Portable.zip",
+        "size": 52984508,
+        "sha256": "48ed719973ad6e94dde3d001395d5b11a0b8514f722bb0254eece7b42157d8d0"
       },
       {
         "label": "Empreintes SHA-256",
-        "asset": "SHA256SUMS.txt"
+        "asset": "SHA256SUMS.txt",
+        "size": 280,
+        "sha256": "a0df9fdc9dc12a25036350f28bb2d4981d16af786545673a0b417f64ffe52c38"
       },
       {
         "label": "Rapport de build",
-        "asset": "BUILD_REPORT.txt"
+        "asset": "BUILD_REPORT.txt",
+        "size": 1133,
+        "sha256": "494df383709f1470f1732389cc4ebf1b2ed8bb05ce5db73553c7d2352e80f6d7"
       }
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-12-16T14:46:22Z"
   },
   {
     "slug": "roblox-tycoon-blueprint",
@@ -490,7 +557,9 @@
     "related": [
       "parfum-empire",
       "code-quest"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-11-24T09:50:20Z"
   },
   {
     "slug": "minecraft-server-template",
@@ -517,7 +586,9 @@
     "related": [
       "minecraft-server",
       "docker-network-toolkit"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-11-07T19:14:41Z"
   },
   {
     "slug": "minecraft-server",
@@ -544,7 +615,9 @@
     "related": [
       "minecraft-server-template",
       "docker-network-toolkit"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-11-07T18:34:20Z"
   },
   {
     "slug": "git-signed-commits-windows",
@@ -571,7 +644,9 @@
     "related": [
       "verified-by-default",
       "openssh-security-lab"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-11-09T14:43:35Z"
   },
   {
     "slug": "verified-by-default",
@@ -601,7 +676,9 @@
       "git-signed-commits-windows",
       "openssh-security-lab",
       "rufus-terminal"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-11-07T19:42:54Z"
   },
   {
     "slug": "obsidian-ai-setup",
@@ -625,7 +702,9 @@
     "limits": "Ce dépôt est un guide, pas un logiciel autonome ni un plugin Obsidian.",
     "related": [
       "verified-by-default"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-11-25T17:53:27Z"
   },
   {
     "slug": "outside-the-store",
@@ -650,7 +729,10 @@
       "unknown-sources",
       "google-detox",
       "first-apk"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-12-01T10:10:46Z",
+    "topic": "android"
   },
   {
     "slug": "unknown-sources",
@@ -672,7 +754,10 @@
     "related": [
       "outside-the-store",
       "google-detox"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-12-01T10:12:29Z",
+    "topic": "android"
   },
   {
     "slug": "google-detox",
@@ -697,7 +782,10 @@
     "related": [
       "outside-the-store",
       "first-apk"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-12-07T14:13:00Z",
+    "topic": "android"
   },
   {
     "slug": "first-apk",
@@ -720,7 +808,10 @@
       "outside-the-store",
       "unknown-sources",
       "google-detox"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-12-02T10:20:04Z",
+    "topic": "android"
   },
   {
     "slug": "vagrant-learning",
@@ -742,6 +833,8 @@
     "related": [
       "cloud-project-k3s",
       "docker-network-toolkit"
-    ]
+    ],
+    "public": true,
+    "pushed": "2026-12-02T14:33:32Z"
   }
 ]

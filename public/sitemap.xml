@@ -4,10 +4,22 @@
     <loc>https://terminal.rutsumello.workers.dev/</loc>
   </url>
   <url>
-    <loc>https://terminal.rutsumello.workers.dev/projets/</loc>
+    <loc>https://terminal.rutsumello.workers.dev/actualites/</loc>
   </url>
   <url>
-    <loc>https://terminal.rutsumello.workers.dev/apps/</loc>
+    <loc>https://terminal.rutsumello.workers.dev/journal/</loc>
+  </url>
+  <url>
+    <loc>https://terminal.rutsumello.workers.dev/devlog/</loc>
+  </url>
+  <url>
+    <loc>https://terminal.rutsumello.workers.dev/archives/</loc>
+  </url>
+  <url>
+    <loc>https://terminal.rutsumello.workers.dev/telechargements/</loc>
+  </url>
+  <url>
+    <loc>https://terminal.rutsumello.workers.dev/projets/</loc>
   </url>
   <url>
     <loc>https://terminal.rutsumello.workers.dev/projets/cloud-project-k3s/</loc>
@@ -82,21 +94,42 @@
     <loc>https://terminal.rutsumello.workers.dev/projets/vagrant-learning/</loc>
   </url>
   <url>
-    <loc>https://terminal.rutsumello.workers.dev/a-propos/</loc>
+    <loc>https://terminal.rutsumello.workers.dev/guides/</loc>
   </url>
   <url>
-    <loc>https://terminal.rutsumello.workers.dev/lab/</loc>
+    <loc>https://terminal.rutsumello.workers.dev/guides/verifier-un-fichier/</loc>
   </url>
   <url>
-    <loc>https://terminal.rutsumello.workers.dev/journal/</loc>
+    <loc>https://terminal.rutsumello.workers.dev/laboratoires/</loc>
   </url>
   <url>
     <loc>https://terminal.rutsumello.workers.dev/jeux/</loc>
   </url>
   <url>
-    <loc>https://terminal.rutsumello.workers.dev/guides/</loc>
+    <loc>https://terminal.rutsumello.workers.dev/ressources/</loc>
   </url>
   <url>
-    <loc>https://terminal.rutsumello.workers.dev/devlog/</loc>
+    <loc>https://terminal.rutsumello.workers.dev/liens/</loc>
+  </url>
+  <url>
+    <loc>https://terminal.rutsumello.workers.dev/a-propos/</loc>
+  </url>
+  <url>
+    <loc>https://terminal.rutsumello.workers.dev/aide/</loc>
+  </url>
+  <url>
+    <loc>https://terminal.rutsumello.workers.dev/technique/</loc>
+  </url>
+  <url>
+    <loc>https://terminal.rutsumello.workers.dev/credits/</loc>
+  </url>
+  <url>
+    <loc>https://terminal.rutsumello.workers.dev/lab/</loc>
+  </url>
+  <url>
+    <loc>https://terminal.rutsumello.workers.dev/plan-du-site/</loc>
+  </url>
+  <url>
+    <loc>https://terminal.rutsumello.workers.dev/recherche/</loc>
   </url>
 </urlset>

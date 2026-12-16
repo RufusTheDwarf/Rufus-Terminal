@@ -1,421 +1,108 @@
 <!doctype html>
 <html lang="fr-CH">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9e9e9">
-  <meta name="color-scheme" content="dark light">
-  <meta name="author" content="RufusTheDwarf">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <title>/&gt;Terminal</title>
-  <meta name="description" content="Espace personnel de RufusTheDwarf : projets, jeux, journal, applications et atelier expérimental dans le navigateur.">
-  <link rel="canonical" href="https://terminal.rutsumello.workers.dev/">
-  <meta property="og:url" content="https://terminal.rutsumello.workers.dev/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="fr_CH">
-  <meta property="og:site_name" content="Terminal">
-  <meta property="og:title" content="Terminal | Espace personnel de Rufus">
-  <meta property="og:description" content="Espace personnel de RufusTheDwarf : projets, jeux, journal, applications et atelier expérimental dans le navigateur.">
-  <meta property="og:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Terminal : portfolio informatique de RufusTheDwarf">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Terminal | Espace personnel de Rufus">
-  <meta name="twitter:description" content="Espace personnel de RufusTheDwarf : projets, jeux, journal, applications et atelier expérimental dans le navigateur.">
-  <meta name="twitter:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
-  <meta name="twitter:image:alt" content="Identité visuelle Terminal">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" href="/assets/classic-computer.svg" type="image/svg+xml" sizes="any">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/theme.js"></script>
-  <link rel="stylesheet" href="/assets/style.css">
-  <script src="/assets/site.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9e9e9">
+<title>Terminal | Le site personnel de Rufus</title>
+<meta name="description" content="Le site personnel de Rufus. Logiciels à télécharger, projets, notes et expériences en informatique.">
+<meta name="author" content="RufusTheDwarf">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://terminal.rutsumello.workers.dev/">
+<meta property="og:url" content="https://terminal.rutsumello.workers.dev/">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:site_name" content="Terminal">
+<meta property="og:title" content="Terminal | Le site personnel de Rufus">
+<meta property="og:description" content="Le site personnel de Rufus. Logiciels à télécharger, projets, notes et expériences en informatique.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Terminal, le site personnel de Rufus">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Terminal | Le site personnel de Rufus">
+<meta name="twitter:description" content="Le site personnel de Rufus. Logiciels à télécharger, projets, notes et expériences en informatique.">
+<meta name="twitter:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
+<meta name="twitter:image:alt" content="Terminal, le site personnel de Rufus">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://terminal.rutsumello.workers.dev/#website", "url": "https://terminal.rutsumello.workers.dev/", "name": "Terminal", "inLanguage": "fr-CH"}, {"@type": "WebPage", "url": "https://terminal.rutsumello.workers.dev/", "name": "Terminal | Le site personnel de Rufus", "description": "Le site personnel de Rufus. Logiciels à télécharger, projets, notes et expériences en informatique.", "isPartOf": {"@id": "https://terminal.rutsumello.workers.dev/#website"}}]}</script>
+<link rel="alternate" type="application/rss+xml" title="Terminal, actualités et journal" href="/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="Versions des logiciels" href="/logiciels.xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/site.js" defer></script>
 
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://terminal.rutsumello.workers.dev/#website",
-      "name": "Terminal",
-      "url": "https://terminal.rutsumello.workers.dev/",
-      "inLanguage": "fr-CH",
-      "publisher": {
-        "@id": "https://terminal.rutsumello.workers.dev/a-propos/#rufus"
-      }
-    },
-    {
-      "@type": "Person",
-      "@id": "https://terminal.rutsumello.workers.dev/a-propos/#rufus",
-      "name": "RufusTheDwarf",
-      "alternateName": "Rufus",
-      "url": "https://terminal.rutsumello.workers.dev/a-propos/",
-      "sameAs": [
-        "https://github.com/RufusTheDwarf"
-      ],
-      "description": "Étudiant en informatique et développeur indépendant.",
-      "knowsAbout": [
-        "Infrastructure",
-        "Linux",
-        "Networking",
-        "Cybersecurity",
-        "Databases",
-        "Software development",
-        "Game development"
-      ]
-    }
-  ]
-}
-  </script>
 </head>
-<body class="home-page">
-  <a class="skip" href="#contenu">Aller au contenu</a>
-  <div class="ambient" aria-hidden="true">
-    <div class="ambient-map"></div>
-    <div class="ambient-grain"></div>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="site" id="haut">
+<header class="mast">
+  <a class="brand" href="/"><img src="/assets/classic-computer.svg" alt="" width="64" height="60">
+    <span>Terminal<small>Le site personnel de Rufus</small></span></a>
+  <div class="utilities">
+    <div><a class="jump" href="#rubriques">Rubriques</a> <a href="/a-propos/">Webmaster</a> · <a href="/plan-du-site/">Plan du site</a> · <a href="/aide/">Aide</a> · <a href="/rss.xml" class="feed">RSS</a></div>
+    <form action="/recherche/" role="search"><label for="portal-search">Recherche</label>
+      <input type="search" id="portal-search" name="q" maxlength="100" size="17" required>
+      <button type="submit">OK</button></form>
   </div>
-  <header class="topbar">
-    <div class="wrap">
-      <a class="brand" href="/" aria-label="Terminal, accueil"><b>/&gt;</b>Terminal<span class="brand-cursor" aria-hidden="true">_</span></a>
-      <nav class="mainnav" aria-label="Navigation principale">
-        <ul>
-          <li><a href="/" aria-current="page">Accueil</a></li>
-          <li><a href="/a-propos/">À propos</a></li>
-          <li><a href="/projets/">Projets</a></li>
-          <li><a href="/apps/">Apps</a></li>
-          <li><a href="/jeux/">Jeux</a></li>
-          <li><a href="/guides/">Guides</a></li>
-          <li><a href="/journal/">Journal</a></li>
-          <li><a href="/lab/">Atelier</a></li>
-          <li><a class="nav-external" href="https://github.com/RufusTheDwarf">GitHub</a></li>
-        </ul>
-      </nav>
-      <div class="theme-control" hidden>
-        <label class="visually-hidden" for="theme-select">Thème</label>
-        <select id="theme-select" aria-label="Thème du site">
-          <option value="auto">Classique</option>
-          <option value="dark">Night Forest</option>
-          <option value="light">Daylight Paper</option>
-        </select>
-        <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false" hidden>Pause décor</button>
-      </div>
-    </div>
-  </header>
-  <main id="contenu" class="wrap">
-    <div class="classic-home" id="accueil">
-      <div class="classic-main">
-        <h1 id="hero-title">Terminal, le site personnel de Rufus</h1>
-        <p>
-          Étudiant en informatique et développeur indépendant. Logiciels, laboratoires, jeux, guides
-          et notes de développement.
-        </p>
-        <section class="classic-panel">
-          <h2>Dernières actualités</h2>
-          <div class="classic-panel-body classic-release">
-            <img src="/assets/flash-logo.svg" alt="" width="90" height="90">
-            <div>
-              <p class="classic-date"><time datetime="2026-12-16">16 décembre 2026</time> / Publication</p>
-              <h3><a href="/projets/flash-archive/">Flash Archive v0.1.0</a></h3>
-              <p>Première version Windows. 298 titres et 312 versions, Ruffle intégré.</p>
-              <p><a class="btn primary" href="/projets/flash-archive/">Télécharger</a> <a href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/tag/v0.1.0">Notes de version</a></p>
-            </div>
-          </div>
-        </section>
-        <section class="classic-panel">
-          <h2>Répertoire des logiciels</h2>
-          <div class="classic-panel-body"><div class="classic-table-wrap" role="region" aria-label="Répertoire des téléchargements" tabindex="0"><table class="classic-table"><caption class="visually-hidden">Versions publiques et téléchargements</caption><thead><tr><th scope="col">Logiciel</th><th scope="col">Version</th><th scope="col">Plateforme</th><th scope="col">État</th><th scope="col">Accès</th></tr></thead><tbody><tr><td><a href="/projets/flash-archive/">Flash Archive</a></td><td>v0.1.0</td><td>Windows 10/11 x64</td><td>Publié</td><td><a href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/download/v0.1.0/FlashArchive-Setup.exe">Télécharger</a></td></tr><tr><td><a href="/apps/rux-netmap/">RUX NetMap</a></td><td>v1.1.0</td><td>Windows 10/11 x64</td><td>Publié</td><td><a href="https://github.com/RufusTheDwarf/Rux-NetMap/releases/download/v1.1.0/RUX.exe">Télécharger</a></td></tr><tr><td><a href="/projets/couteau-suisse/">Couteau Suisse</a></td><td>v1.0.0</td><td>Windows</td><td>Publié</td><td><a href="https://github.com/RufusTheDwarf/CouteauSuisse/releases/download/v1.0.0/couteausuisse.exe">Télécharger</a></td></tr><tr><td><a href="/projets/sql-server-project/">Mission SQL Cinéma</a></td><td>alpha</td><td>Python / ZIP</td><td>Alpha</td><td><a href="https://github.com/RufusTheDwarf/SQL_Server_project/releases/download/alpha/SQL_Server_project-main.zip">Télécharger</a></td></tr><tr><td><a href="/projets/code-quest/">Code Quest</a></td><td>v1.0</td><td>Windows</td><td>Publié</td><td><a href="https://github.com/RufusTheDwarf/Code_Quest/releases/download/v1.0/CodeQuest.exe">Télécharger</a></td></tr></tbody></table></div><p><a href="/apps/">Toutes les applications</a> · <a href="/projets/">Catalogue complet</a></p></div>
-        </section>
-      </div>
-<aside aria-label="Répertoire personnel">
-  <section class="classic-panel">
-    <h2>Catégories</h2>
-    <div class="classic-panel-body">
-      <ul class="classic-index">
-        <li><a href="/apps/">Applications Windows</a></li>
-        <li><a href="/projets/?category=infra">Infrastructure</a></li>
-        <li><a href="/projets/?category=security">Réseaux et sécurité</a></li>
-        <li><a href="/jeux/">Jeux indépendants</a></li>
-        <li><a href="/guides/">Guides techniques</a></li>
-        <li><a href="/projets/outside-the-store/">Android</a></li>
-        <li><a href="/journal/">Journal</a></li>
-        <li><a href="/lab/">Laboratoire</a></li>
-      </ul>
-    </div>
-  </section>
-  <section class="classic-panel">
-    <h2>Webmaster</h2>
-    <div class="classic-panel-body">
-      <p><strong>Rufus</strong><br>Étudiant en informatique. Développeur indépendant.</p>
-      <p><a href="https://github.com/RufusTheDwarf">Profil GitHub</a> · <a href="/a-propos/">À propos</a></p>
-      <form class="classic-search" action="/projets/" method="get">
-        <label for="portal-search">Chercher un projet</label>
-        <input id="portal-search" name="q" type="search" maxlength="100" placeholder="Docker, Flash…">
-        <button class="btn" type="submit">Chercher</button>
-      </form>
-    </div>
-  </section>
-</aside>
+</header>
+<nav class="bar" aria-label="Navigation principale"><a href="/" aria-current="page">Accueil</a><a href="/actualites/">Actualités</a><a href="/telechargements/">Téléchargements</a><a href="/projets/">Projets</a><a href="/guides/">Guides</a><a href="/jeux/">Jeux</a><a href="/journal/">Journal</a><a href="/archives/">Archives</a><a href="/lab/">Atelier</a></nav>
 
-    </div>
-    <section class="desk" aria-label="En ce moment et terminal">
-      <div class="now" id="maintenant">
-        <h2>En ce moment sur l’établi</h2>
-        <p class="now-intro">
-          Les projets pas encore finis. Je les mets en avant exprès : c’est là que j’apprends le
-          plus.
-        </p>
-        <ul class="now-list">
-          <li class="cat-infra">
-            <a href="/projets/cloud-project-k3s/"><strong>Cloud Project K3s</strong><span class="status status-wip">En cours</span></a>
-            <p>
-              Conception d’un mini cloud privé à deux nœuds pour héberger une application de gestion
-              des demandes d’assistance.
-            </p>
-          </li>
-          <li class="cat-security">
-            <a href="/projets/netrecon-lab/"><strong>NetRecon Lab</strong><span class="status status-wip">En préparation</span></a>
-            <p>
-              Préparation d’un projet d’intégration, d’audit et de sécurisation de réseaux fictifs
-              dans un cadre autorisé.
-            </p>
-          </li>
-          <li class="cat-dev">
-            <a href="/projets/skyconnect-db/"><strong>SkyConnect-DB</strong><span class="status status-wip">En développement</span></a>
-            <p>
-              Conception et administration d’une base relationnelle pour un aéroport fictif, de la
-              modélisation à la sécurité et à l’optimisation SQL.
-            </p>
-          </li>
-          <li class="cat-dev">
-            <a href="/projets/rufus-terminal/"><strong>Terminal</strong><span class="status status-wip">v0.9.0 (Terminal Classic en préparation)</span></a>
-            <p>
-              Mon espace personnel : projets, journal, jeux, applications et atelier de
-              programmation dans le navigateur.
-            </p>
-          </li>
-          <li class="cat-games">
-            <a href="/projets/parfum-empire/"><strong>Parfum Empire</strong><span class="status status-wip">Jeu web en évolution</span></a>
-            <p>
-              Tycoon de parfumerie en 2D : récolte botanique, recettes, machines de production,
-              ventes et progression.
-            </p>
-          </li>
-          <li class="cat-guides">
-            <a href="/projets/outside-the-store/"><strong>Outside the Store</strong><span class="status status-wip">En préparation</span></a>
-            <p>Série éducative sur l’indépendance numérique et les applications Android.</p>
-          </li>
-          <li class="cat-guides">
-            <a href="/projets/unknown-sources/"><strong>UnknownSources</strong><span class="status status-wip">En préparation</span></a>
-            <p>Chapitre 01 : comprendre ce que signifie une source inconnue sur Android.</p>
-          </li>
-          <li class="cat-guides">
-            <a href="/projets/first-apk/"><strong>FirstAPK</strong><span class="status status-wip">En préparation</span></a>
-            <p>Chapitre 03 : apprendre à trouver, vérifier et installer un APK officiel.</p>
-          </li>
-          <li class="cat-infra">
-            <a href="/projets/vagrant-learning/"><strong>Vagrant Learning</strong><span class="status status-wip">En préparation</span></a>
-            <p>Dépôt d’apprentissage de Vagrant et de la virtualisation reproductible.</p>
-          </li>
-        </ul>
-      </div>
-      <div class="terminal" aria-label="Terminal interactif">
-        <div class="term-head" aria-hidden="true">
-          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="term-label">guest@rufus — ~</span>
-        </div>
-        <div class="term-body">
-          <p class="term-welcome" id="terminal-welcome">Pour ceux qui préfèrent le clavier.</p>
-          <p class="accent">guest:~$ ls</p>
-          <p class="directory-links"><a href="/projets/">projets/</a> <a href="/apps/">apps/</a> <a href="/jeux/">jeux/</a> <a href="/guides/">guides/</a> <a href="/journal/">journal/</a> <a href="/devlog/">devlog/</a> <a href="/lab/">atelier/</a></p>
-          <p class="muted">Tape <strong class="accent">help</strong>, <strong class="accent">whoami</strong> ou <strong class="accent">fortune</strong>.</p>
-          <div id="terminal-output" class="term-output" role="log" aria-label="Résultats du terminal" aria-live="polite"></div>
-          <form class="command" id="terminal-form" autocomplete="off" hidden>
-            <label for="terminal-input">guest:~$</label>
-            <input id="terminal-input" name="command" placeholder="help" maxlength="100" spellcheck="false" autocapitalize="off" aria-label="Commande du terminal">
-            <button type="submit" aria-label="Exécuter la commande">↵</button>
-          </form>
-          <noscript><p>Le terminal nécessite JavaScript. Toutes les pages restent accessibles par les liens.</p></noscript>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="projets" aria-labelledby="projets-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="projets-title">Ce que je construis</h2>
-          <p class="intro">Une sélection. Il y a 23 projets et ressources au total, des labos aux guides.</p>
-        </div>
-        <a class="text-link" href="/projets/">Tout le catalogue</a>
-      </div>
-    <div class="feature-grid">
-      <article class="feature cat-infra feature-large">
-        <div class="feature-top">
-          <span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Infrastructure</span>
-          <span class="status status-wip">En cours</span>
-        </div>
-        <h3><a href="/projets/cloud-project-k3s/">Cloud Project K3s</a></h3>
-        <p class="feature-summary">
-          Conception d’un mini cloud privé à deux nœuds pour héberger une application de gestion des
-          demandes d’assistance.
-        </p>
-        <p class="feature-learning"><span>Ce que j’y apprends</span>Comprendre la différence entre orchestration, réseau, stockage et exploitation : un Pod peut être remplacé sans que les données persistantes soient nécessairement perdues.</p>
-        <p class="stack">K3s · Ubuntu Server · PostgreSQL · Kubernetes</p>
-      </article>
-      <article class="feature cat-infra">
-        <div class="feature-top">
-          <span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Infrastructure</span>
-          <span class="status status-live">Laboratoire opérationnel</span>
-        </div>
-        <h3><a href="/projets/docker-network-toolkit/">Docker Network Toolkit</a></h3>
-        <p class="feature-summary">
-          Laboratoire réseau conteneurisé pour observer les communications, diagnostiquer les
-          services et mesurer les performances.
-        </p>
-        <p class="stack">Docker · Compose · Linux · Nmap · iperf3 · Nginx · Bash</p>
-      </article>
-      <article class="feature cat-dev">
-        <div class="feature-top">
-          <span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Développement</span>
-          <span class="status status-live">Projet pédagogique (alpha)</span>
-        </div>
-        <h3><a href="/projets/sql-server-project/">Mission SQL Cinéma</a></h3>
-        <p class="feature-summary">
-          Application pédagogique et modèle relationnel de cinéma pour pratiquer les jointures,
-          agrégations et analyses de données.
-        </p>
-        <p class="stack">SQL Server · Python · Flask · pyodbc · PowerShell</p>
-      </article>
-      <article class="feature cat-games">
-        <div class="feature-top">
-          <span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Jeux &amp; préservation</span>
-          <span class="status status-wip">Jeu web en évolution</span>
-        </div>
-        <h3><a href="/projets/parfum-empire/">Parfum Empire</a></h3>
-        <p class="feature-summary">
-          Tycoon de parfumerie en 2D : récolte botanique, recettes, machines de production, ventes
-          et progression.
-        </p>
-        <p class="stack">TypeScript · Vite · Vitest</p>
-      </article>
-      <article class="feature cat-games">
-        <div class="feature-top">
-          <span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Jeux &amp; préservation</span>
-          <span class="status status-live">Logiciel Windows publié</span>
-        </div>
-        <h3><a href="/projets/flash-archive/">Flash Archive</a></h3>
-        <p class="feature-summary">
-          Launcher Windows pour retrouver, télécharger et lancer les jeux Flash historiques
-          compatibles avec Ruffle.
-        </p>
-        <p class="stack">Windows x64 · Ruffle 0.8.0 · SWF · SHA-256</p>
-      </article>
-      <article class="feature cat-security">
-        <div class="feature-top">
-          <span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Sécurité &amp; réseau</span>
-          <span class="status status-live">Workflow documenté</span>
-        </div>
-        <h3><a href="/projets/verified-by-default/">Verified by Default</a></h3>
-        <p class="feature-summary">
-          Politique de signature et de vérification des commits dans les workflows de développement
-          assistés par IA.
-        </p>
-        <p class="stack">Git · SSH · GPG · GitHub · IA</p>
-      </article>
-    </div>
-    </section>
-    <section class="section app-section" id="applications" aria-labelledby="apps-title">
-      <div class="section-heading">
-        <h2 id="apps-title">Applications et téléchargements</h2>
-        <a class="text-link" href="/apps/">Toutes les applications</a>
-      </div>
-<div class="classic-table-wrap" role="region" aria-label="Répertoire des téléchargements" tabindex="0"><table class="classic-table"><caption class="visually-hidden">Versions publiques et téléchargements</caption><thead><tr><th scope="col">Logiciel</th><th scope="col">Version</th><th scope="col">Plateforme</th><th scope="col">État</th><th scope="col">Accès</th></tr></thead><tbody><tr><td><a href="/projets/flash-archive/">Flash Archive</a></td><td>v0.1.0</td><td>Windows 10/11 x64</td><td>Publié</td><td><a href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/download/v0.1.0/FlashArchive-Setup.exe">Télécharger</a></td></tr><tr><td><a href="/apps/rux-netmap/">RUX NetMap</a></td><td>v1.1.0</td><td>Windows 10/11 x64</td><td>Publié</td><td><a href="https://github.com/RufusTheDwarf/Rux-NetMap/releases/download/v1.1.0/RUX.exe">Télécharger</a></td></tr><tr><td><a href="/projets/couteau-suisse/">Couteau Suisse</a></td><td>v1.0.0</td><td>Windows</td><td>Publié</td><td><a href="https://github.com/RufusTheDwarf/CouteauSuisse/releases/download/v1.0.0/couteausuisse.exe">Télécharger</a></td></tr><tr><td><a href="/projets/sql-server-project/">Mission SQL Cinéma</a></td><td>alpha</td><td>Python / ZIP</td><td>Alpha</td><td><a href="https://github.com/RufusTheDwarf/SQL_Server_project/releases/download/alpha/SQL_Server_project-main.zip">Télécharger</a></td></tr><tr><td><a href="/projets/code-quest/">Code Quest</a></td><td>v1.0</td><td>Windows</td><td>Publié</td><td><a href="https://github.com/RufusTheDwarf/Code_Quest/releases/download/v1.0/CodeQuest.exe">Télécharger</a></td></tr></tbody></table></div>
-    </section>
-    <section class="section personal-index" aria-labelledby="personal-title">
-      <div class="personal-intro">
-        <h2 id="personal-title">Et à côté du code&nbsp;?</h2>
-        <p>
-          Ce site grandit avec moi. Les projets techniques y ont leur place, mais il y a aussi des
-          jeux, des notes et un petit bureau à explorer.
-        </p>
-      </div>
-      <div class="personal-links">
-        <a href="/journal/"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3.5h10.5a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6z"/><path d="M6 3.5v17M9.5 8h5M9.5 11.5h5"/></svg><strong>Journal</strong><small>Notes, découvertes, activités</small></a>
-        <a href="/jeux/"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 8.5h9a4.5 4.5 0 0 1 4.3 5.8l-.9 3a2 2 0 0 1-3.4.8L14.8 16H9.2l-1.7 2.1a2 2 0 0 1-3.4-.8l-.9-3A4.5 4.5 0 0 1 7.5 8.5z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg><strong>Jeux et univers</strong><small>Création et préservation</small></a>
-        <a href="/lab/"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="13" rx="2"/><path d="M3.5 8h17M7 12l2 1.5L7 15M11.5 15H15M9 20.5h6"/></svg><strong>Atelier</strong><small>Un bureau qui tourne dans ton navigateur</small></a>
-        <a href="/a-propos/"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><strong>À propos</strong><small>Ma démarche, en quelques lignes</small></a>
-      </div>
-    </section>
-    <section class="section interests" id="competences" aria-labelledby="interests-title">
-      <div class="interests-copy" id="apropos">
-        <h2 id="interests-title">Ce qui m’intéresse</h2>
-        <p class="big-question">
-          Comment deux machines se parlent. Pourquoi un service ne répond plus. Comment déployer
-          sans tout casser.
-        </p>
-        <p>
-          C’est ce qui se passe derrière l’interface qui m’attire. Je publie mes expériences sur
-          GitHub, et je préfère documenter une limite plutôt que faire passer un projet pour terminé
-          alors qu’il ne l’est pas.
-        </p>
-        <a class="text-link" href="/a-propos/">Ma démarche en détail</a>
-      </div>
-      <div class="bench" aria-label="Outils et technologies">
-          <div class="bench-row">
-            <h3>Infrastructure &amp; DevOps</h3>
-            <ul><li>Linux</li><li>Docker</li><li>Compose</li><li>K3s</li><li>Kubernetes</li><li>virtualisation</li><li>sauvegardes</li></ul>
-          </div>
-          <div class="bench-row">
-            <h3>Réseau &amp; sécurité</h3>
-            <ul><li>TCP/IP</li><li>DNS</li><li>Nmap</li><li>iperf3</li><li>OpenSSH</li><li>pfSense</li><li>OPNsense</li><li>audit autorisé</li></ul>
-          </div>
-          <div class="bench-row">
-            <h3>Développement</h3>
-            <ul><li>Python</li><li>C#</li><li>.NET</li><li>TypeScript</li><li>JavaScript</li><li>Bash</li><li>PowerShell</li><li>HTML</li><li>CSS</li></ul>
-          </div>
-          <div class="bench-row">
-            <h3>Bases de données</h3>
-            <ul><li>SQL Server</li><li>MySQL</li><li>PostgreSQL</li><li>modélisation relationnelle</li><li>données synthétiques</li></ul>
-          </div>
-          <div class="bench-row">
-            <h3>Création de jeux</h3>
-            <ul><li>RPG éducatifs</li><li>tycoons</li><li>économie de jeu</li><li>progression</li><li>préservation Flash</li></ul>
-          </div>
-          <div class="bench-row">
-            <h3>Open source &amp; qualité</h3>
-            <ul><li>Git</li><li>GitHub</li><li>documentation</li><li>automatisation</li><li>licences</li><li>commits signés</li></ul>
-          </div>
-      </div>
-    </section>
-    <section class="section contact" id="streams" aria-labelledby="contact-title">
-      <h2 id="contact-title">On se parle&nbsp;?</h2>
-      <p>
-        Le plus simple, c’est GitHub : le code, les issues, les contributions. Une erreur sur le
-        site, un lien cassé, une idée&nbsp;? Une issue suffit.
-      </p>
-      <div class="actions">
-        <a class="btn primary" href="https://github.com/RufusTheDwarf"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4 1.3-4-2-5.5-2.5M14.5 21v-3.2a2.8 2.8 0 0 0-.8-2.2c2.6-.3 5.3-1.3 5.3-5.8a4.5 4.5 0 0 0-1.2-3.1 4.2 4.2 0 0 0-.1-3.1s-1-.3-3.2 1.2a11 11 0 0 0-5.8 0C6.5 3.3 5.5 3.6 5.5 3.6a4.2 4.2 0 0 0-.1 3.1 4.5 4.5 0 0 0-1.2 3.1c0 4.5 2.7 5.5 5.3 5.8a2.8 2.8 0 0 0-.8 2.2V21"/></svg> Mon profil GitHub</a>
-        <a class="btn" href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 9a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0z"/><path d="M12 9v9M4 13h4M16 13h4M5 7.5l3 2M19 7.5l-3 2M5 19l3-2M19 19l-3-2"/></svg> Signaler un problème</a>
-      </div>
-    </section>
-  </main>
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-sign">
-        <p class="footer-brand"><b>/&gt;</b>Terminal</p>
-        <p>Fait main par Rufus. Du HTML statique, un peu de Python pour le générer, aucun framework.</p>
-      </div>
-      <ul class="footer-links">
-        <li><a href="/journal/">Journal</a></li>
-        <li><a href="/devlog/">Versions du site</a></li>
-        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal">Code source</a></li>
-        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues">Signaler un problème</a></li>
-        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/blob/main/LICENSE">Licence</a></li>
-      </ul>
-      <p class="footer-meta">© 2026 RufusTheDwarf · v0.9.0-dev</p>
-    </div>
-  </footer>
+<div class="columns">
+  <main id="contenu" tabindex="-1"><div id="accueil" class="home">
+<div class="news">
+<h1 id="hero-title">Bienvenue sur Terminal</h1>
+<p id="apropos">Je m’appelle Rufus. J’étudie l’informatique et je développe des logiciels et des jeux.
+Ici, je rassemble mes programmes, mes essais en réseau et les <a href="/guides/">guides</a> que j’écris au fil de mes projets.</p>
+<h2>Dernières nouvelles</h2>
+<ul class="dates"><li><img width="40" height="40" src="/assets/flash-logo.svg" alt=""><time datetime="2026-12-16T09:48:26Z">16.12.2026</time> <a href="/projets/flash-archive/#flash-archive-v0.1.0">Flash Archive v0.1.0</a><p>Première édition Windows avec Ruffle intégré. Les jeux se téléchargent à la demande. Le lanceur est disponible en version portable et avec installateur.</p></li><li><time datetime="2026-12-16">16.12.2026</time> <a href="/devlog/#v0.9.0-dev">Terminal Classic en chantier</a></li><li><time datetime="2026-12-01">01.12.2026</time> <a href="/devlog/#v0.8.0">Une interface plus humaine</a></li><li><time datetime="2026-11-25T12:07:33Z">25.11.2026</time> <a href="/apps/rux-netmap/#rux-netmap-v1.1.0">RUX NetMap v1.1.0</a></li></ul>
+<p class="more"><a href="/actualites/">Toutes les actualités</a> · <a href="/rss.xml">Flux RSS</a></p>
+<h2 id="applications">Logiciels à télécharger</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Versions proposées au téléchargement">
+<table><thead><tr><th scope="col">Logiciel</th><th scope="col">Version</th><th scope="col">Parution</th><th scope="col">Fichier</th></tr></thead><tbody><tr><th scope="row"><a href="/projets/flash-archive/">Flash Archive</a></th><td>v0.1.0</td>
+<td>16.12.2026</td><td><a href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/download/v0.1.0/FlashArchive-Setup.exe" aria-label="FlashArchive-Setup.exe, EXE (37,24 Mo)"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>EXE (37,24 Mo)</a></td></tr><tr><th scope="row"><a href="/apps/rux-netmap/">RUX NetMap</a></th><td>v1.1.0</td>
+<td>25.11.2026</td><td><a href="https://github.com/RufusTheDwarf/Rux-NetMap/releases/download/v1.1.0/RUX.exe" aria-label="RUX.exe, EXE (42,85 Mo)"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>EXE (42,85 Mo)</a></td></tr><tr><th scope="row"><a href="/projets/couteau-suisse/">Couteau Suisse</a></th><td>v1.0.0</td>
+<td>26.10.2026</td><td><a href="https://github.com/RufusTheDwarf/CouteauSuisse/releases/download/v1.0.0/couteausuisse.exe" aria-label="couteausuisse.exe, EXE (20,96 ko)"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>EXE (20,96 ko)</a></td></tr><tr><th scope="row"><a href="/projets/sql-server-project/">Mission SQL Cinéma</a></th><td>alpha</td>
+<td>02.10.2026</td><td><a href="https://github.com/RufusTheDwarf/SQL_Server_project/releases/download/alpha/SQL_Server_project-main.zip" aria-label="SQL_Server_project-main.zip, ZIP (2,01 Mo)"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>ZIP (2,01 Mo)</a></td></tr><tr><th scope="row"><a href="/projets/code-quest/">Code Quest</a></th><td>v1.0</td>
+<td>29.09.2026</td><td><a href="https://github.com/RufusTheDwarf/Code_Quest/releases/download/v1.0/CodeQuest.exe" aria-label="CodeQuest.exe, EXE (67,58 Mo)"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>EXE (67,58 Mo)</a></td></tr></tbody></table></div>
+<p class="more"><a href="/telechargements/">Centre de téléchargement</a></p>
+<h2 id="competences">À lire</h2>
+<ul class="reading">
+<li><a href="/guides/verifier-un-fichier/">Vérifier un téléchargement sous Windows</a><br>Comparer l’empreinte du fichier reçu à celle de la version publiée.</li>
+<li><a href="/laboratoires/">Du réseau Docker au cloud privé</a><br>Les montages, les logiciels utilisés et ce qui reste à tester.</li>
+<li><a href="/ressources/#http">Que signifie ce code HTTP ?</a> Les définitions de la RFC 9110.</li></ul>
+<h2 id="maintenant">Projets en cours</h2><ul class="now-list"><li><strong><a href="/projets/skyconnect-db/">SkyConnect-DB</a></strong> · <span class="status">En développement</span></li><li><strong><a href="/projets/cloud-project-k3s/">Cloud Project K3s</a></strong> · <span class="status">En cours</span></li><li><strong><a href="/projets/parfum-empire/">Parfum Empire</a></strong> · <span class="status">Jeu web en évolution</span></li></ul>
+<section id="terminal"><h2>Terminal interactif</h2>
+<div class="term-body">
+<p id="terminal-welcome">Tapez help pour afficher les commandes de navigation.</p>
+<div id="terminal-output" role="log" aria-label="Résultats du terminal" aria-live="polite"></div>
+<form id="terminal-form" autocomplete="off" hidden><label for="terminal-input">guest:~$</label>
+<input id="terminal-input" name="command" maxlength="100" spellcheck="false" autocapitalize="off" aria-label="Commande du terminal"></form>
+<noscript>Les commandes nécessitent JavaScript. Le <a href="/plan-du-site/">plan du site</a> donne accès aux mêmes rubriques.</noscript></div>
+<p class="meta">Pour manipuler des fichiers temporaires, ouvrez l’<a href="/lab/">atelier</a>.</p></section>
+</div>
+<aside class="side" aria-label="En bref">
+<section><h2>Journal</h2><ul><li><a href="/journal/#flash-archive-010">Flash Archive v0.1.0</a></li><li><a href="/journal/#un-espace-a-moi">Un espace à moi</a></li></ul><a href="/journal/">Lire le journal</a></section>
+<section id="projets"><h2>Dépôts mis à jour</h2><ul class="updates"><li><a href="/projets/rufus-terminal/">Terminal</a><br><small>16.12.2026 · v0.9.0-dev</small></li><li><a href="/projets/google-detox/">GoogleDetox</a><br><small>07.12.2026 · Guide technique</small></li><li><a href="/projets/vagrant-learning/">Vagrant Learning</a><br><small>02.12.2026 · En préparation</small></li><li><a href="/projets/first-apk/">FirstAPK</a><br><small>02.12.2026 · En préparation</small></li></ul><a href="/projets/">Catalogue des projets</a></section>
+<section><h2>Coin des jeux</h2><p><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#game"></use></svg><a href="/projets/code-quest/">Code Quest</a><br>Un jeu de rôle sous Windows où les questions d’informatique remplacent les coups d’épée.</p><a href="/jeux/">Tous les jeux</a></section>
+<section><h2>Sur le site</h2><p>Dernière modification annoncée le 16.12.2026.</p>
+<a href="/devlog/">Historique</a> · <a href="/technique/">Technique</a></section>
+</aside></div></main>
+<nav id="rubriques" aria-label="Répertoire"><div class="menu"><strong>Rubriques</strong><ul><li><a href="/telechargements/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>Logiciels</a></li><li><a href="/projets/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#folder"></use></svg>Tous les projets</a></li><li><a href="/laboratoires/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#pc"></use></svg>Laboratoires</a></li><li><a href="/guides/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#book"></use></svg>Guides pratiques</a></li><li><a href="/jeux/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#game"></use></svg>Jeux et prototypes</a></li><li><a href="/ressources/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#file"></use></svg>Ressources</a></li><li><a href="/liens/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg>Mes liens</a></li></ul></div>
+<div class="menu"><strong>Par sujet</strong><ul><li><a href="/projets/?category=network"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#network"></use></svg>Réseaux</a></li><li><a href="/projets/?category=infra"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#pc"></use></svg>Infrastructure</a></li><li><a href="/projets/?category=security"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#lock"></use></svg>Cybersécurité</a></li><li><a href="/projets/?category=dev"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#disk"></use></svg>Développement</a></li><li><a href="/projets/?category=android"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#phone"></use></svg>Android</a></li></ul></div>
+<div class="menu"><strong>Chez Rufus</strong><ul><li><a href="/a-propos/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#info"></use></svg>Le webmaster</a></li><li><a href="/journal/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#book"></use></svg>Journal personnel</a></li><li><a href="/devlog/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#file"></use></svg>Historique du site</a></li><li><a href="/#terminal"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#pc"></use></svg>Terminal interactif</a></li><li><a href="https://github.com/RufusTheDwarf"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg>Profil GitHub</a></li></ul></div></nav>
+</div>
+<footer id="streams">
+  <div class="footlinks"><a href="/technique/">Fiche technique</a> · <a href="/credits/">Crédits</a> · <a href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues">Signaler un problème</a> · <a href="#haut">Haut de page</a></div>
+  <div class="footline"><span>RufusTheDwarf · Terminal 0.9.0-dev · <a href="https://github.com/RufusTheDwarf/Rufus-Terminal/blob/main/LICENSE">Licence MIT</a></span>
+    <label class="theme-control" hidden>Thème <select id="theme-select">
+      <option value="auto">Classic</option><option value="dark">Night Forest</option><option value="light">Daylight Paper</option>
+    </select></label>
+    <div class="badges"><a href="/liens/#bouton"><img src="/assets/button-terminal.png" width="88" height="31" alt="Bouton de Terminal"></a> <a href="https://github.com/RufusTheDwarf/Rufus-Terminal"><img src="/assets/button-source.png" width="88" height="31" alt="Code source sur GitHub"></a> <a href="/rss.xml"><img src="/assets/button-rss.png" width="88" height="31" alt="Flux RSS 2.0"></a></div>
+  </div>
+</footer>
+</div>
 </body>
 </html>

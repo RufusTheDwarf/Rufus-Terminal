@@ -1,0 +1,33 @@
+{
+  "ressources": [
+    ["protocoles", "Web et protocoles", [
+      ["http", "RFC 9110", "https://www.rfc-editor.org/rfc/rfc9110.html", "Retrouver le sens précis d’une méthode HTTP ou d’un code de réponse. La section 15 classe les codes par famille."],
+      ["html", "MDN, référence HTML", "https://developer.mozilla.org/fr/docs/Web/HTML", "Vérifier les attributs d’un formulaire et les éléments disponibles pour structurer une page."]
+    ]],
+    ["systemes", "Systèmes et infrastructure", [
+      ["compose", "Docker Compose", "https://docs.docker.com/compose/", "Lire la définition d’un service, d’un volume ou d’un réseau dans un fichier Compose."],
+      ["k3s", "Documentation de K3s", "https://docs.k3s.io/", "Comparer la configuration d’un serveur et celle des agents du laboratoire Kubernetes."],
+      ["journalctl", "ArchWiki, journal de systemd", "https://wiki.archlinux.org/title/Systemd/Journal", "Retrouver les filtres de journalctl pour consulter les messages d’un service depuis le dernier démarrage."]
+    ]],
+    ["outils", "Outils de développement", [
+      ["git", "Pro Git en français", "https://git-scm.com/book/fr/v2", "Consulter les chapitres sur l’historique, les branches et les dépôts distants."],
+      ["sha256", "PowerShell, Get-FileHash", "https://learn.microsoft.com/fr-fr/powershell/module/microsoft.powershell.utility/get-filehash", "Vérifier les options de la commande utilisée dans le guide de contrôle des téléchargements."],
+      ["http-server", "Python, http.server", "https://docs.python.org/fr/3/library/http.server.html", "Comprendre comment le serveur local sert le répertoire public de Terminal."]
+    ]]
+  ],
+  "liens": [
+    ["perso", "Sites personnels", [
+      ["rufus", "RufusTheDwarf", "https://github.com/RufusTheDwarf", "Mon profil GitHub et les dépôts publics dont sont tirées les fiches du site."],
+      ["joel", "Joel on Software", "https://www.joelonsoftware.com/", "Les archives de Joel Spolsky sur le travail quotidien des développeurs et la conception des logiciels. En anglais."]
+    ]],
+    ["memoire", "Mémoire du Web", [
+      ["wayback", "Wayback Machine", "https://web.archive.org/", "Chercher une ancienne page à partir de son adresse, même si son site a changé."],
+      ["museum", "Web Design Museum", "https://www.webdesignmuseum.org/gallery", "Feuilleter des captures de sites classées par époque, sujet et style."],
+      ["geocities", "One Terabyte of Kilobyte Age", "https://oneterabyteofkilobyteage.tumblr.com/", "Parcourir les pages personnelles de GeoCities dans des navigateurs de leur époque."]
+    ]],
+    ["libre", "Logiciels libres", [
+      ["ruffle", "Ruffle", "https://ruffle.rs/", "Suivre l’émulateur utilisé par Flash Archive et consulter les informations de compatibilité."],
+      ["python", "Python", "https://www.python.org/", "Télécharger l’interpréteur utilisé pour générer Terminal."]
+    ]]
+  ]
+}

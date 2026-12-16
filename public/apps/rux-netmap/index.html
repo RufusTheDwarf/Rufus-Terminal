@@ -1,257 +1,86 @@
 <!doctype html>
 <html lang="fr-CH">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9e9e9">
-  <meta name="color-scheme" content="dark light">
-  <meta name="author" content="RufusTheDwarf">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <title>RUX NetMap | Terminal</title>
-  <meta name="description" content="Inventaire et cartographie des appareils IPv4 sur un réseau local, avec historique et exports CSV et JSON.">
-  <link rel="canonical" href="https://terminal.rutsumello.workers.dev/apps/rux-netmap/">
-  <meta property="og:url" content="https://terminal.rutsumello.workers.dev/apps/rux-netmap/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="fr_CH">
-  <meta property="og:site_name" content="Terminal">
-  <meta property="og:title" content="RUX NetMap | Terminal">
-  <meta property="og:description" content="Inventaire et cartographie des appareils IPv4 sur un réseau local, avec historique et exports CSV et JSON.">
-  <meta property="og:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Terminal : portfolio informatique de RufusTheDwarf">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RUX NetMap | Terminal">
-  <meta name="twitter:description" content="Inventaire et cartographie des appareils IPv4 sur un réseau local, avec historique et exports CSV et JSON.">
-  <meta name="twitter:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
-  <meta name="twitter:image:alt" content="Identité visuelle Terminal">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" href="/assets/classic-computer.svg" type="image/svg+xml" sizes="any">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/theme.js"></script>
-  <link rel="stylesheet" href="/assets/style.css">
-  <script src="/assets/site.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9e9e9">
+<title>RUX NetMap | Terminal</title>
+<meta name="description" content="Inventaire et cartographie des appareils IPv4 sur un réseau local, avec historique et exports CSV et JSON.">
+<meta name="author" content="RufusTheDwarf">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://terminal.rutsumello.workers.dev/apps/rux-netmap/">
+<meta property="og:url" content="https://terminal.rutsumello.workers.dev/apps/rux-netmap/">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:site_name" content="Terminal">
+<meta property="og:title" content="RUX NetMap | Terminal">
+<meta property="og:description" content="Inventaire et cartographie des appareils IPv4 sur un réseau local, avec historique et exports CSV et JSON.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Terminal, le site personnel de Rufus">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RUX NetMap | Terminal">
+<meta name="twitter:description" content="Inventaire et cartographie des appareils IPv4 sur un réseau local, avec historique et exports CSV et JSON.">
+<meta name="twitter:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
+<meta name="twitter:image:alt" content="Terminal, le site personnel de Rufus">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://terminal.rutsumello.workers.dev/#website", "url": "https://terminal.rutsumello.workers.dev/", "name": "Terminal", "inLanguage": "fr-CH"}, {"@type": "WebPage", "url": "https://terminal.rutsumello.workers.dev/apps/rux-netmap/", "name": "RUX NetMap | Terminal", "description": "Inventaire et cartographie des appareils IPv4 sur un réseau local, avec historique et exports CSV et JSON.", "isPartOf": {"@id": "https://terminal.rutsumello.workers.dev/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": "https://terminal.rutsumello.workers.dev/", "name": "Accueil"}, {"@type": "ListItem", "position": 2, "item": "https://terminal.rutsumello.workers.dev/telechargements/", "name": "Téléchargements"}, {"@type": "ListItem", "position": 3, "item": "https://terminal.rutsumello.workers.dev/apps/rux-netmap/", "name": "RUX NetMap"}]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="Terminal, actualités et journal" href="/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="Versions des logiciels" href="/logiciels.xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/site.js" defer></script>
 
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Accueil",
-          "item": "https://terminal.rutsumello.workers.dev/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Applications",
-          "item": "https://terminal.rutsumello.workers.dev/apps/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "RUX NetMap",
-          "item": "https://terminal.rutsumello.workers.dev/apps/rux-netmap/"
-        }
-      ]
-    },
-    {
-      "@type": "WebPage",
-      "name": "RUX NetMap",
-      "url": "https://terminal.rutsumello.workers.dev/apps/rux-netmap/",
-      "description": "Inventaire et cartographie des appareils IPv4 sur un réseau local, avec historique et exports CSV et JSON.",
-      "inLanguage": "fr-CH",
-      "isPartOf": {
-        "@id": "https://terminal.rutsumello.workers.dev/#website"
-      }
-    }
-  ]
-}
-  </script>
 </head>
-<body class="inner-page">
-  <a class="skip" href="#contenu">Aller au contenu</a>
-  <div class="ambient" aria-hidden="true">
-    <div class="ambient-map"></div>
-    <div class="ambient-grain"></div>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="site" id="haut">
+<header class="mast">
+  <a class="brand" href="/"><img src="/assets/classic-computer.svg" alt="" width="64" height="60">
+    <span>Terminal<small>Le site personnel de Rufus</small></span></a>
+  <div class="utilities">
+    <div><a class="jump" href="#rubriques">Rubriques</a> <a href="/a-propos/">Webmaster</a> · <a href="/plan-du-site/">Plan du site</a> · <a href="/aide/">Aide</a> · <a href="/rss.xml" class="feed">RSS</a></div>
+    <form action="/recherche/" role="search"><label for="portal-search">Recherche</label>
+      <input type="search" id="portal-search" name="q" maxlength="100" size="17" required>
+      <button type="submit">OK</button></form>
   </div>
-  <header class="topbar">
-    <div class="wrap">
-      <a class="brand" href="/" aria-label="Terminal, accueil"><b>/&gt;</b>Terminal<span class="brand-cursor" aria-hidden="true">_</span></a>
-      <nav class="mainnav" aria-label="Navigation principale">
-        <ul>
-          <li><a href="/">Accueil</a></li>
-          <li><a href="/a-propos/">À propos</a></li>
-          <li><a href="/projets/">Projets</a></li>
-          <li><a href="/apps/" aria-current="page">Apps</a></li>
-          <li><a href="/jeux/">Jeux</a></li>
-          <li><a href="/guides/">Guides</a></li>
-          <li><a href="/journal/">Journal</a></li>
-          <li><a href="/lab/">Atelier</a></li>
-          <li><a class="nav-external" href="https://github.com/RufusTheDwarf">GitHub</a></li>
-        </ul>
-      </nav>
-      <div class="theme-control" hidden>
-        <label class="visually-hidden" for="theme-select">Thème</label>
-        <select id="theme-select" aria-label="Thème du site">
-          <option value="auto">Classique</option>
-          <option value="dark">Night Forest</option>
-          <option value="light">Daylight Paper</option>
-        </select>
-        <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false" hidden>Pause décor</button>
-      </div>
-    </div>
-  </header>
-  <main id="contenu" class="wrap">
-    <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <a href="/apps/">Applications</a> <span aria-hidden="true">›</span> <span aria-current="page">RUX NetMap</span></nav>
-    <header class="page-heading project-hero cat-security">
-      <p class="project-kicker"><span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Sécurité &amp; réseau</span><span class="status status-live">Application Windows publiée</span></p>
-      <h1>RUX NetMap</h1>
-      <p class="lead">
-        Inventaire et cartographie des appareils IPv4 sur un réseau local, avec historique et
-        exports CSV et JSON.
-      </p>
-      <div class="actions">
-          <a class="btn" href="https://github.com/RufusTheDwarf/Rux-NetMap"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4 1.3-4-2-5.5-2.5M14.5 21v-3.2a2.8 2.8 0 0 0-.8-2.2c2.6-.3 5.3-1.3 5.3-5.8a4.5 4.5 0 0 0-1.2-3.1 4.2 4.2 0 0 0-.1-3.1s-1-.3-3.2 1.2a11 11 0 0 0-5.8 0C6.5 3.3 5.5 3.6 5.5 3.6a4.2 4.2 0 0 0-.1 3.1 4.5 4.5 0 0 0-1.2 3.1c0 4.5 2.7 5.5 5.3 5.8a2.8 2.8 0 0 0-.8 2.2V21"/></svg> Voir le code sur GitHub</a>
-      </div>
-    </header>
-    <section class="classic-panel classic-downloads">
-      <h2>Version et téléchargements</h2>
-      <div class="classic-panel-body">
-        
-        <p><strong>v1.1.0</strong> · <time datetime="2026-11-25">2026-11-25</time> · Windows 10/11 x64 · MIT</p>
-        <p><a href="https://github.com/RufusTheDwarf/Rux-NetMap/releases/tag/v1.1.0">Notes de version officielles</a> · <a href="https://github.com/RufusTheDwarf/Rux-NetMap/blob/v1.1.0/docs/TECHNIQUE.md">Documentation</a></p>
-        <div class="actions">
-          <a class="btn primary" href="https://github.com/RufusTheDwarf/Rux-NetMap/releases/download/v1.1.0/RUX.exe">Télécharger RUX.exe (Windows x64)</a>
-          <a class="btn" href="https://github.com/RufusTheDwarf/Rux-NetMap/releases/download/v1.1.0/RUX.exe.sha256">SHA-256 du téléchargement</a>
-        </div>
-        <p class="note">
-          Utilisation limitée aux réseaux autorisés et directement connectés. Une absence de réponse
-          ne prouve pas qu’un appareil est absent. Le SHA-256 vérifie l’intégrité du fichier, pas
-          l’identité de son éditeur. La release v1.1.0 ne dispose pas de signature Authenticode
-          confirmée. Un problème de détection d’autres appareils a été signalé ; sa résolution n’est
-          pas confirmée.
-        </p>
-        
-      </div>
-    </section>
-    <article class="detail-layout">
-      <div class="prose">
-        <h2>Pourquoi ce projet</h2>
-        <p>
-          RUX NetMap est une application Windows x64 qui permet de sélectionner une interface
-          réseau, confirmer une plage IPv4 et consulter les appareils observés dans une carte ou une
-          table. La version publique v1.1.0 est disponible sous forme d’exécutable autonome.
-        </p>
-        <h2>Ce qu’il y a dedans</h2>
-        <ul class="checklist">
-          <li>
-            Inventaire des appareils observés par ARP ou ICMP et présentation des informations
-            disponibles : IP, MAC, fabricant présumé et nom DNS.
-          </li>
-          <li>Carte interactive des adresses IPv4, recherche dans la table et export CSV ou JSON.</li>
-          <li>Historique local dans SQLite, journal et option de vérification TCP désactivée par défaut.</li>
-          <li>Distribution Windows x64 avec fichier SHA-256 pour vérifier l’intégrité du téléchargement.</li>
-        </ul>
-        <h2>Ce que j’y apprends</h2>
-        <blockquote class="learning"><p>Concevoir un outil de diagnostic local avec une interface graphique, des observations reproductibles et une distinction entre présence observée et topologie physique.</p></blockquote>
-        <h2>Où ça en est</h2>
-        <p class="note">
-          Utilisation limitée aux réseaux autorisés et directement connectés. Une absence de réponse
-          ne prouve pas qu’un appareil est absent. Le SHA-256 vérifie l’intégrité du fichier, pas
-          l’identité de son éditeur. La release v1.1.0 ne dispose pas de signature Authenticode
-          confirmée. Un problème de détection d’autres appareils a été signalé ; sa résolution n’est
-          pas confirmée.
-        </p>
-        <p class="repo-hint">La doc, les versions et la licence propres au projet sont dans <a href="https://github.com/RufusTheDwarf/Rux-NetMap">le dépôt GitHub de RUX NetMap</a>.</p>
-      </div>
-      <aside class="sidebar" aria-label="Fiche technique">
-        <h2>En bref</h2>
-        <dl>
-          <dt>Domaine</dt><dd>Sécurité &amp; réseau</dd>
-          <dt>Statut</dt><dd><span class="status status-live">Application Windows publiée</span></dd>
-          <dt>Technologies</dt>
-          <dd class="chips">
-            <span class="chip">Python</span>
-            <span class="chip">Qt</span>
-            <span class="chip">SQLite</span>
-            <span class="chip">Windows</span>
-            <span class="chip">IPv4</span>
-            <span class="chip">ARP</span>
-            <span class="chip">ICMP</span>
-          </dd>
-          <dt>Source</dt><dd><a href="https://github.com/RufusTheDwarf/Rux-NetMap">Rux-NetMap</a></dd>
-        </dl>
-        <a class="text-link back-link" href="/apps/">Retour aux applications</a>
-      </aside>
-    </article>
-    <nav class="pager" aria-label="Autres projets">
-      <a class="pager-prev" href="/projets/vagrant-learning/"><small>Précédent</small><span>Vagrant Learning</span></a>
-      <a class="pager-next" href="/projets/cloud-project-k3s/"><small>Suivant</small><span>Cloud Project K3s</span></a>
-    </nav>
-    <section class="related">
-      <h2>Dans la même veine</h2>
-    <div class="feature-grid">
-      <article class="feature cat-security">
-        <div class="feature-top">
-          <span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Sécurité &amp; réseau</span>
-          <span class="status status-wip">En préparation</span>
-        </div>
-        <h3><a href="/projets/netrecon-lab/">NetRecon Lab</a></h3>
-        <p class="feature-summary">
-          Préparation d’un projet d’intégration, d’audit et de sécurisation de réseaux fictifs dans
-          un cadre autorisé.
-        </p>
-        <p class="stack">Nmap · Proxmox VE · OPNsense · Linux</p>
-      </article>
-      <article class="feature cat-infra">
-        <div class="feature-top">
-          <span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Infrastructure</span>
-          <span class="status status-live">Laboratoire opérationnel</span>
-        </div>
-        <h3><a href="/projets/docker-network-toolkit/">Docker Network Toolkit</a></h3>
-        <p class="feature-summary">
-          Laboratoire réseau conteneurisé pour observer les communications, diagnostiquer les
-          services et mesurer les performances.
-        </p>
-        <p class="stack">Docker · Compose · Linux · Nmap · iperf3 · Nginx · Bash</p>
-      </article>
-      <article class="feature cat-security">
-        <div class="feature-top">
-          <span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Sécurité &amp; réseau</span>
-          <span class="status status-live">Laboratoire documenté</span>
-        </div>
-        <h3><a href="/projets/openssh-security-lab/">OpenSSH Security Lab</a></h3>
-        <p class="feature-summary">
-          Administration distante de machines Linux avec authentification par clé et principe du
-          moindre privilège.
-        </p>
-        <p class="stack">OpenSSH · Ubuntu · pfSense · SSH</p>
-      </article>
-    </div>
-    </section>
-  </main>
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-sign">
-        <p class="footer-brand"><b>/&gt;</b>Terminal</p>
-        <p>Fait main par Rufus. Du HTML statique, un peu de Python pour le générer, aucun framework.</p>
-      </div>
-      <ul class="footer-links">
-        <li><a href="/journal/">Journal</a></li>
-        <li><a href="/devlog/">Versions du site</a></li>
-        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal">Code source</a></li>
-        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues">Signaler un problème</a></li>
-        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/blob/main/LICENSE">Licence</a></li>
-      </ul>
-      <p class="footer-meta">© 2026 RufusTheDwarf · v0.9.0-dev</p>
-    </div>
-  </footer>
+</header>
+<nav class="bar" aria-label="Navigation principale"><a href="/">Accueil</a><a href="/actualites/">Actualités</a><a href="/telechargements/" aria-current="location">Téléchargements</a><a href="/projets/">Projets</a><a href="/guides/">Guides</a><a href="/jeux/">Jeux</a><a href="/journal/">Journal</a><a href="/archives/">Archives</a><a href="/lab/">Atelier</a></nav>
+<nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> &gt; <a href="/telechargements/">Téléchargements</a> &gt; RUX NetMap</nav>
+<div class="columns">
+  <main id="contenu" tabindex="-1"><h1 id="rux-netmap-v1.1.0">RUX NetMap <small>v1.1.0</small></h1>
+<p class="meta">25.11.2026 · Windows 10/11 x64 · MIT · Application Windows publiée</p>
+<p>Inventaire et cartographie des appareils IPv4 sur un réseau local, avec historique et exports CSV et JSON.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Fichiers publiés">
+<table><thead><tr><th scope="col">Édition</th><th scope="col">Télécharger sur GitHub</th><th scope="col">Taille</th></tr></thead><tbody><tr><th scope="row">RUX.exe</th>
+<td><a href="https://github.com/RufusTheDwarf/Rux-NetMap/releases/download/v1.1.0/RUX.exe"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>RUX.exe</a></td><td>42,85 Mo</td></tr><tr><th scope="row">SHA-256 du téléchargement</th>
+<td><a href="https://github.com/RufusTheDwarf/Rux-NetMap/releases/download/v1.1.0/RUX.exe.sha256"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>RUX.exe.sha256</a></td><td>75 o</td></tr></tbody></table></div>
+<p><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#warning"></use></svg> Signature Authenticode non vérifiée.</p>
+<details><summary>Empreintes SHA-256 publiées par GitHub</summary><dl class="hashes"><dt>RUX.exe</dt><dd><code>51f1763b2cac5e77cf8665a78ae4e827d17ec7e6df9d200ecfbf5f9e2d0acf06</code></dd><dt>RUX.exe.sha256</dt><dd><code>6134382b611f215b638c2bae863c64aaa66d4aed166120389c082b4a605510a1</code></dd></dl></details>
+<p><a href="/guides/verifier-un-fichier/">Vérifier un fichier</a> · <a href="https://github.com/RufusTheDwarf/Rux-NetMap/blob/v1.1.0/docs/TECHNIQUE.md">Documentation</a> · <a href="https://github.com/RufusTheDwarf/Rux-NetMap/releases/tag/v1.1.0">Notes de version</a> · <a href="https://github.com/RufusTheDwarf/Rux-NetMap/releases">Historique</a></p>
+<h2>Fonctionnalités</h2><p>RUX NetMap est une application Windows x64 qui permet de sélectionner une interface réseau, confirmer une plage IPv4 et consulter les appareils observés dans une carte ou une table. La version publique v1.1.0 est disponible sous forme d’exécutable autonome.</p><ul><li>Inventaire des appareils observés par ARP ou ICMP et présentation des informations disponibles : IP, MAC, fabricant présumé et nom DNS.</li><li>Carte interactive des adresses IPv4, recherche dans la table et export CSV ou JSON.</li><li>Historique local dans SQLite, journal et option de vérification TCP désactivée par défaut.</li><li>Distribution Windows x64 avec fichier SHA-256 pour vérifier l’intégrité du téléchargement.</li></ul>
+<h2>Installation</h2><p>Après vérification de RUX.exe, ouvrez le fichier sous Windows x64. Python est inclus.</p>
+<h2>Limites</h2><p>Utilisation limitée aux réseaux autorisés et directement connectés. Une absence de réponse ne prouve pas qu’un appareil est absent. Le SHA-256 vérifie l’intégrité du fichier, pas l’identité de son éditeur. La release v1.1.0 ne dispose pas de signature Authenticode confirmée. Un problème de détection d’autres appareils a été signalé ; sa résolution n’est pas confirmée.</p>
+<h2>Ce que j’apprends</h2><p>Concevoir un outil de diagnostic local avec une interface graphique, des observations reproductibles et une distinction entre présence observée et topologie physique.</p>
+<p class="meta">Dernière mise à jour relevée sur GitHub le 01.12.2026 · <a href="https://github.com/RufusTheDwarf/Rux-NetMap">Rux-NetMap</a></p>
+<h2>À voir aussi</h2><p><a href="/projets/netrecon-lab/">NetRecon Lab</a> · <a href="/projets/docker-network-toolkit/">Docker Network Toolkit</a> · <a href="/projets/openssh-security-lab/">OpenSSH Security Lab</a></p>
+<nav class="pager" aria-label="Fiches du catalogue"><a href="/projets/openssh-security-lab/">‹ OpenSSH Security Lab</a> <a href="/projets/netrecon-lab/">NetRecon Lab ›</a></nav></main>
+<nav id="rubriques" aria-label="Répertoire"><div class="menu"><strong>Rubriques</strong><ul><li><a href="/telechargements/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>Logiciels</a></li><li><a href="/projets/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#folder"></use></svg>Tous les projets</a></li><li><a href="/laboratoires/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#pc"></use></svg>Laboratoires</a></li><li><a href="/guides/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#book"></use></svg>Guides pratiques</a></li><li><a href="/jeux/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#game"></use></svg>Jeux et prototypes</a></li><li><a href="/ressources/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#file"></use></svg>Ressources</a></li><li><a href="/liens/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg>Mes liens</a></li></ul></div>
+<div class="menu"><strong>Par sujet</strong><ul><li><a href="/projets/?category=network"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#network"></use></svg>Réseaux</a></li><li><a href="/projets/?category=infra"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#pc"></use></svg>Infrastructure</a></li><li><a href="/projets/?category=security"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#lock"></use></svg>Cybersécurité</a></li><li><a href="/projets/?category=dev"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#disk"></use></svg>Développement</a></li><li><a href="/projets/?category=android"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#phone"></use></svg>Android</a></li></ul></div>
+<div class="menu"><strong>Chez Rufus</strong><ul><li><a href="/a-propos/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#info"></use></svg>Le webmaster</a></li><li><a href="/journal/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#book"></use></svg>Journal personnel</a></li><li><a href="/devlog/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#file"></use></svg>Historique du site</a></li><li><a href="/#terminal"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#pc"></use></svg>Terminal interactif</a></li><li><a href="https://github.com/RufusTheDwarf"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg>Profil GitHub</a></li></ul></div></nav>
+</div>
+<footer id="streams">
+  <div class="footlinks"><a href="/technique/">Fiche technique</a> · <a href="/credits/">Crédits</a> · <a href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues">Signaler un problème</a> · <a href="#haut">Haut de page</a></div>
+  <div class="footline"><span>RufusTheDwarf · Terminal 0.9.0-dev · <a href="https://github.com/RufusTheDwarf/Rufus-Terminal/blob/main/LICENSE">Licence MIT</a></span>
+    <label class="theme-control" hidden>Thème <select id="theme-select">
+      <option value="auto">Classic</option><option value="dark">Night Forest</option><option value="light">Daylight Paper</option>
+    </select></label>
+    <div class="badges"><a href="/liens/#bouton"><img src="/assets/button-terminal.png" width="88" height="31" alt="Bouton de Terminal"></a> <a href="https://github.com/RufusTheDwarf/Rufus-Terminal"><img src="/assets/button-source.png" width="88" height="31" alt="Code source sur GitHub"></a> <a href="/rss.xml"><img src="/assets/button-rss.png" width="88" height="31" alt="Flux RSS 2.0"></a></div>
+  </div>
+</footer>
+</div>
 </body>
 </html>
