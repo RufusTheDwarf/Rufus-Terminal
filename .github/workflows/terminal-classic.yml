@@ -33,6 +33,7 @@ jobs:
           python tools/build.py
           python tools/check.py
           python tools/test_sync_github.py
+          python tools/test_portal.py
       - name: Check generated files are up to date
         run: git diff --exit-code -- public
       - name: Install browser test tooling
