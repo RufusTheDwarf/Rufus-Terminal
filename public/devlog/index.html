@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#131915">
+  <meta name="theme-color" content="#e9e9e9">
   <meta name="color-scheme" content="dark light">
   <meta name="author" content="RufusTheDwarf">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
   <meta name="twitter:image:alt" content="Identité visuelle Terminal">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/assets/classic-computer.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -84,9 +84,9 @@
       <div class="theme-control" hidden>
         <label class="visually-hidden" for="theme-select">Thème</label>
         <select id="theme-select" aria-label="Thème du site">
-          <option value="auto">Auto</option>
-          <option value="dark">Nuit</option>
-          <option value="light">Jour</option>
+          <option value="auto">Classique</option>
+          <option value="dark">Night Forest</option>
+          <option value="light">Daylight Paper</option>
         </select>
         <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false" hidden>Pause décor</button>
       </div>
@@ -104,6 +104,15 @@
     </header>
     <ol class="timeline">
       <li class="current">
+        <p class="version">v0.9.0-dev</p>
+        <h2>Terminal Classic (branche de travail)</h2>
+        <p>
+          Portail personnel blanc, navigation compacte, annuaire logiciel et fiches de
+          téléchargement. Night Forest et Daylight Paper restent disponibles. Cette version n’est
+          pas déployée.
+        </p>
+      </li>
+      <li class="">
         <p class="version">v0.8.0</p>
         <h2>Une interface plus humaine</h2>
         <p>
@@ -199,7 +208,7 @@
         <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues">Signaler un problème</a></li>
         <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/blob/main/LICENSE">Licence</a></li>
       </ul>
-      <p class="footer-meta">© 2026 RufusTheDwarf · v0.8.0</p>
+      <p class="footer-meta">© 2026 RufusTheDwarf · v0.9.0-dev</p>
     </div>
   </footer>
 </body>

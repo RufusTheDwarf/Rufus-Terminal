@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#131915">
+  <meta name="theme-color" content="#e9e9e9">
   <meta name="color-scheme" content="dark light">
   <meta name="author" content="RufusTheDwarf">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
   <meta name="twitter:image:alt" content="Identité visuelle Terminal">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/assets/classic-computer.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -84,9 +84,9 @@
       <div class="theme-control" hidden>
         <label class="visually-hidden" for="theme-select">Thème</label>
         <select id="theme-select" aria-label="Thème du site">
-          <option value="auto">Auto</option>
-          <option value="dark">Nuit</option>
-          <option value="light">Jour</option>
+          <option value="auto">Classique</option>
+          <option value="dark">Night Forest</option>
+          <option value="light">Daylight Paper</option>
         </select>
         <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false" hidden>Pause décor</button>
       </div>
@@ -155,6 +155,76 @@
           <a class="card-link" href="https://github.com/RufusTheDwarf/git-signed-commits-windows" aria-label="Code source de Git Signed Commits Windows sur GitHub">Code source</a>
         </div>
       </article>
+      <article class="project cat-guides" data-category="guides">
+        <div class="project-name">
+          <h2><a href="/projets/obsidian-ai-setup/">Obsidian AI Setup</a></h2>
+          <p class="project-category"><span class="cat-dot" aria-hidden="true"></span>Guides</p>
+        </div>
+        <div class="project-description">
+          <p>Guide de configuration d’une base de connaissances locale assistée par IA.</p>
+          <p class="stack">Obsidian · Ollama · RAG</p>
+        </div>
+        <div class="project-meta">
+          <span class="status status-doc">Guide technique</span>
+          <a class="card-link" href="https://github.com/RufusTheDwarf/obsidian-ai-setup" aria-label="Code source de Obsidian AI Setup sur GitHub">Code source</a>
+        </div>
+      </article>
+      <article class="project cat-guides" data-category="guides">
+        <div class="project-name">
+          <h2><a href="/projets/outside-the-store/">Outside the Store</a></h2>
+          <p class="project-category"><span class="cat-dot" aria-hidden="true"></span>Guides</p>
+        </div>
+        <div class="project-description">
+          <p>Série éducative sur l’indépendance numérique et les applications Android.</p>
+          <p class="stack">Android · Documentation</p>
+        </div>
+        <div class="project-meta">
+          <span class="status status-wip">En préparation</span>
+          <a class="card-link" href="https://github.com/RufusTheDwarf/OutsideTheStore" aria-label="Code source de Outside the Store sur GitHub">Code source</a>
+        </div>
+      </article>
+      <article class="project cat-guides" data-category="guides">
+        <div class="project-name">
+          <h2><a href="/projets/unknown-sources/">UnknownSources</a></h2>
+          <p class="project-category"><span class="cat-dot" aria-hidden="true"></span>Guides</p>
+        </div>
+        <div class="project-description">
+          <p>Chapitre 01 : comprendre ce que signifie une source inconnue sur Android.</p>
+          <p class="stack">Android · Documentation</p>
+        </div>
+        <div class="project-meta">
+          <span class="status status-wip">En préparation</span>
+          <a class="card-link" href="https://github.com/RufusTheDwarf/UnknownSources" aria-label="Code source de UnknownSources sur GitHub">Code source</a>
+        </div>
+      </article>
+      <article class="project cat-guides" data-category="guides">
+        <div class="project-name">
+          <h2><a href="/projets/google-detox/">GoogleDetox</a></h2>
+          <p class="project-category"><span class="cat-dot" aria-hidden="true"></span>Guides</p>
+        </div>
+        <div class="project-description">
+          <p>Chapitre 02 : comprendre les réglages de confidentialité Android sans root.</p>
+          <p class="stack">Android · Python · ADB</p>
+        </div>
+        <div class="project-meta">
+          <span class="status status-doc">Guide technique</span>
+          <a class="card-link" href="https://github.com/RufusTheDwarf/GoogleDetox" aria-label="Code source de GoogleDetox sur GitHub">Code source</a>
+        </div>
+      </article>
+      <article class="project cat-guides" data-category="guides">
+        <div class="project-name">
+          <h2><a href="/projets/first-apk/">FirstAPK</a></h2>
+          <p class="project-category"><span class="cat-dot" aria-hidden="true"></span>Guides</p>
+        </div>
+        <div class="project-description">
+          <p>Chapitre 03 : apprendre à trouver, vérifier et installer un APK officiel.</p>
+          <p class="stack">Android · APK</p>
+        </div>
+        <div class="project-meta">
+          <span class="status status-wip">En préparation</span>
+          <a class="card-link" href="https://github.com/RufusTheDwarf/FirstAPK" aria-label="Code source de FirstAPK sur GitHub">Code source</a>
+        </div>
+      </article>
       <article class="project cat-security" data-category="security">
         <div class="project-name">
           <h2><a href="/projets/verified-by-default/">Verified by Default</a></h2>
@@ -187,7 +257,7 @@
         <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues">Signaler un problème</a></li>
         <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/blob/main/LICENSE">Licence</a></li>
       </ul>
-      <p class="footer-meta">© 2026 RufusTheDwarf · v0.8.0</p>
+      <p class="footer-meta">© 2026 RufusTheDwarf · v0.9.0-dev</p>
     </div>
   </footer>
 </body>

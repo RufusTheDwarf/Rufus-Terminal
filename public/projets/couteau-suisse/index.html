@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#131915">
+  <meta name="theme-color" content="#e9e9e9">
   <meta name="color-scheme" content="dark light">
   <meta name="author" content="RufusTheDwarf">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
   <meta name="twitter:image:alt" content="Identité visuelle Terminal">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/assets/classic-computer.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -100,9 +100,9 @@
       <div class="theme-control" hidden>
         <label class="visually-hidden" for="theme-select">Thème</label>
         <select id="theme-select" aria-label="Thème du site">
-          <option value="auto">Auto</option>
-          <option value="dark">Nuit</option>
-          <option value="light">Jour</option>
+          <option value="auto">Classique</option>
+          <option value="dark">Night Forest</option>
+          <option value="light">Daylight Paper</option>
         </select>
         <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false" hidden>Pause décor</button>
       </div>
@@ -111,16 +111,33 @@
   <main id="contenu" class="wrap">
     <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <a href="/projets/">Projets</a> <span aria-hidden="true">›</span> <span aria-current="page">Couteau Suisse</span></nav>
     <header class="page-heading project-hero cat-dev">
-      <p class="project-kicker"><span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Développement</span><span class="status status-live">Utilitaire console</span></p>
+      <p class="project-kicker"><span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Développement</span><span class="status status-live">Utilitaire Windows publié</span></p>
       <h1>Couteau Suisse</h1>
       <p class="lead">
         Une boîte à outils console regroupant conversion Morse, conversions numériques et
         stéganographie textuelle Unicode.
       </p>
       <div class="actions">
-          <a class="btn primary" href="https://github.com/RufusTheDwarf/CouteauSuisse"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4 1.3-4-2-5.5-2.5M14.5 21v-3.2a2.8 2.8 0 0 0-.8-2.2c2.6-.3 5.3-1.3 5.3-5.8a4.5 4.5 0 0 0-1.2-3.1 4.2 4.2 0 0 0-.1-3.1s-1-.3-3.2 1.2a11 11 0 0 0-5.8 0C6.5 3.3 5.5 3.6 5.5 3.6a4.2 4.2 0 0 0-.1 3.1 4.5 4.5 0 0 0-1.2 3.1c0 4.5 2.7 5.5 5.3 5.8a2.8 2.8 0 0 0-.8 2.2V21"/></svg> Voir le code sur GitHub</a>
+          <a class="btn" href="https://github.com/RufusTheDwarf/CouteauSuisse"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4 1.3-4-2-5.5-2.5M14.5 21v-3.2a2.8 2.8 0 0 0-.8-2.2c2.6-.3 5.3-1.3 5.3-5.8a4.5 4.5 0 0 0-1.2-3.1 4.2 4.2 0 0 0-.1-3.1s-1-.3-3.2 1.2a11 11 0 0 0-5.8 0C6.5 3.3 5.5 3.6 5.5 3.6a4.2 4.2 0 0 0-.1 3.1 4.5 4.5 0 0 0-1.2 3.1c0 4.5 2.7 5.5 5.3 5.8a2.8 2.8 0 0 0-.8 2.2V21"/></svg> Voir le code sur GitHub</a>
       </div>
     </header>
+    <section class="classic-panel classic-downloads">
+      <h2>Version et téléchargements</h2>
+      <div class="classic-panel-body">
+        
+        <p><strong>v1.0.0</strong> · <time datetime="2026-10-26">2026-10-26</time> · Windows · MIT</p>
+        <p><a href="https://github.com/RufusTheDwarf/CouteauSuisse/releases/tag/v1.0.0">Notes de version officielles</a></p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/RufusTheDwarf/CouteauSuisse/releases/download/v1.0.0/couteausuisse.exe">Télécharger couteausuisse.exe</a>
+        </div>
+        <p class="note">
+          La dissimulation de caractères n’est pas un chiffrement et peut être détruite par les
+          normalisations ou filtres de texte. Le Morse ne prend pas en charge tous les caractères
+          accentués.
+        </p>
+        
+      </div>
+    </section>
     <article class="detail-layout">
       <div class="prose">
         <h2>Pourquoi ce projet</h2>
@@ -149,7 +166,7 @@
         <h2>En bref</h2>
         <dl>
           <dt>Domaine</dt><dd>Développement</dd>
-          <dt>Statut</dt><dd><span class="status status-live">Utilitaire console</span></dd>
+          <dt>Statut</dt><dd><span class="status status-live">Utilitaire Windows publié</span></dd>
           <dt>Technologies</dt>
           <dd class="chips">
             <span class="chip">C#</span>
@@ -171,19 +188,19 @@
       <article class="feature cat-games">
         <div class="feature-top">
           <span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Jeux &amp; préservation</span>
-          <span class="status status-live">RPG éducatif</span>
+          <span class="status status-live">Jeu Windows publié</span>
         </div>
         <h3><a href="/projets/code-quest/">Code Quest</a></h3>
         <p class="feature-summary">
           RPG en terminal où les connaissances informatiques deviennent une mécanique de combat et
           de progression.
         </p>
-        <p class="stack">Terminal · ASCII · Game design</p>
+        <p class="stack">C# · Terminal · ASCII</p>
       </article>
       <article class="feature cat-dev">
         <div class="feature-top">
           <span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Développement</span>
-          <span class="status status-live">Projet pédagogique</span>
+          <span class="status status-live">Projet pédagogique (alpha)</span>
         </div>
         <h3><a href="/projets/sql-server-project/">Mission SQL Cinéma</a></h3>
         <p class="feature-summary">
@@ -208,7 +225,7 @@
         <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues">Signaler un problème</a></li>
         <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/blob/main/LICENSE">Licence</a></li>
       </ul>
-      <p class="footer-meta">© 2026 RufusTheDwarf · v0.8.0</p>
+      <p class="footer-meta">© 2026 RufusTheDwarf · v0.9.0-dev</p>
     </div>
   </footer>
 </body>

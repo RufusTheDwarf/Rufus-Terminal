@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#131915">
+  <meta name="theme-color" content="#e9e9e9">
   <meta name="color-scheme" content="dark light">
   <meta name="author" content="RufusTheDwarf">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
   <meta name="twitter:image:alt" content="Identité visuelle Terminal">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/assets/classic-computer.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -84,9 +84,9 @@
       <div class="theme-control" hidden>
         <label class="visually-hidden" for="theme-select">Thème</label>
         <select id="theme-select" aria-label="Thème du site">
-          <option value="auto">Auto</option>
-          <option value="dark">Nuit</option>
-          <option value="light">Jour</option>
+          <option value="auto">Classique</option>
+          <option value="dark">Night Forest</option>
+          <option value="light">Daylight Paper</option>
         </select>
         <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false" hidden>Pause décor</button>
       </div>
@@ -108,15 +108,15 @@
         <input class="search" type="search" id="project-search" maxlength="100" placeholder="Docker, SSH, TypeScript…">
       </div>
       <div class="filters" role="group" aria-label="Filtrer les projets">
-          <button type="button" class="filter" data-filter="all" aria-pressed="true">Tous <span class="filter-count">17</span></button>
-          <button type="button" class="filter cat-infra" data-filter="infra" aria-pressed="false"><span class="cat-dot" aria-hidden="true"></span>Infrastructure <span class="filter-count">3</span></button>
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">Tous <span class="filter-count">23</span></button>
+          <button type="button" class="filter cat-infra" data-filter="infra" aria-pressed="false"><span class="cat-dot" aria-hidden="true"></span>Infrastructure <span class="filter-count">4</span></button>
           <button type="button" class="filter cat-security" data-filter="security" aria-pressed="false"><span class="cat-dot" aria-hidden="true"></span>Sécurité &amp; réseau <span class="filter-count">3</span></button>
           <button type="button" class="filter cat-dev" data-filter="dev" aria-pressed="false"><span class="cat-dot" aria-hidden="true"></span>Développement <span class="filter-count">5</span></button>
           <button type="button" class="filter cat-games" data-filter="games" aria-pressed="false"><span class="cat-dot" aria-hidden="true"></span>Jeux &amp; préservation <span class="filter-count">3</span></button>
-          <button type="button" class="filter cat-guides" data-filter="guides" aria-pressed="false"><span class="cat-dot" aria-hidden="true"></span>Guides <span class="filter-count">3</span></button>
+          <button type="button" class="filter cat-guides" data-filter="guides" aria-pressed="false"><span class="cat-dot" aria-hidden="true"></span>Guides <span class="filter-count">8</span></button>
       </div>
     </div>
-    <p class="result-count" id="result-count" role="status">17 projets et ressources</p>
+    <p class="result-count" id="result-count" role="status">23 projets et ressources</p>
     <p class="empty" id="empty" hidden>Rien trouvé. Essaie un autre mot, ou retire le filtre.</p>
     <div class="project-grid">
       <article class="project cat-infra" data-category="infra">
@@ -200,8 +200,11 @@
           <p class="stack">SQL Server · Python · Flask · pyodbc · PowerShell</p>
         </div>
         <div class="project-meta">
-          <span class="status status-live">Projet pédagogique</span>
+          <span class="status status-live">Projet pédagogique (alpha)</span>
           <a class="card-link" href="https://github.com/RufusTheDwarf/SQL_Server_project" aria-label="Code source de Mission SQL Cinéma sur GitHub">Code source</a>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/RufusTheDwarf/SQL_Server_project/releases/download/alpha/SQL_Server_project-main.zip">Télécharger l’archive alpha</a>
+        </div>
         </div>
       </article>
       <article class="project cat-dev" data-category="dev">
@@ -234,8 +237,11 @@
           <p class="stack">C# · .NET 9 · Windows</p>
         </div>
         <div class="project-meta">
-          <span class="status status-live">Utilitaire console</span>
+          <span class="status status-live">Utilitaire Windows publié</span>
           <a class="card-link" href="https://github.com/RufusTheDwarf/CouteauSuisse" aria-label="Code source de Couteau Suisse sur GitHub">Code source</a>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/RufusTheDwarf/CouteauSuisse/releases/download/v1.0.0/couteausuisse.exe">Télécharger couteausuisse.exe</a>
+        </div>
         </div>
       </article>
       <article class="project cat-dev" data-category="dev">
@@ -268,7 +274,7 @@
           <p class="stack">HTML · CSS · JavaScript · Python · Cloudflare Workers</p>
         </div>
         <div class="project-meta">
-          <span class="status status-live">v0.8.0</span>
+          <span class="status status-wip">v0.9.0 (Terminal Classic en préparation)</span>
           <a class="card-link" href="https://github.com/RufusTheDwarf/Rufus-Terminal" aria-label="Code source de Terminal sur GitHub">Code source</a>
         </div>
       </article>
@@ -299,11 +305,14 @@
             RPG en terminal où les connaissances informatiques deviennent une mécanique de combat et
             de progression.
           </p>
-          <p class="stack">Terminal · ASCII · Game design</p>
+          <p class="stack">C# · Terminal · ASCII</p>
         </div>
         <div class="project-meta">
-          <span class="status status-live">RPG éducatif</span>
+          <span class="status status-live">Jeu Windows publié</span>
           <a class="card-link" href="https://github.com/RufusTheDwarf/Code_Quest" aria-label="Code source de Code Quest sur GitHub">Code source</a>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/RufusTheDwarf/Code_Quest/releases/download/v1.0/CodeQuest.exe">Télécharger CodeQuest.exe</a>
+        </div>
         </div>
       </article>
       <article class="project cat-games" data-category="games">
@@ -312,12 +321,21 @@
           <p class="project-category"><span class="cat-dot" aria-hidden="true"></span>Jeux &amp; préservation</p>
         </div>
         <div class="project-description">
-          <p>Préservation de jeux Flash historiques et découverte de l’émulation avec Ruffle.</p>
-          <p class="stack">SWF · Ruffle · Archives</p>
+          <p>
+            Launcher Windows pour retrouver, télécharger et lancer les jeux Flash historiques
+            compatibles avec Ruffle.
+          </p>
+          <p class="stack">Windows x64 · Ruffle 0.8.0 · SWF · SHA-256</p>
         </div>
         <div class="project-meta">
-          <span class="status status-live">Préservation numérique</span>
+          <span class="status status-live">Logiciel Windows publié</span>
           <a class="card-link" href="https://github.com/RufusTheDwarf/Play-old-Flash-games" aria-label="Code source de Flash Archive sur GitHub">Code source</a>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/download/v0.1.0/FlashArchive-Setup.exe">Installateur Windows (37,24 MB)</a>
+          <a class="btn" href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/download/v0.1.0/FlashArchive-Portable.zip">Version portable (52,98 MB)</a>
+          <a class="btn" href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/download/v0.1.0/SHA256SUMS.txt">Empreintes SHA-256</a>
+          <a class="btn" href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/download/v0.1.0/BUILD_REPORT.txt">Rapport de build</a>
+        </div>
         </div>
       </article>
       <article class="project cat-guides" data-category="guides">
@@ -405,6 +423,90 @@
           <a class="card-link" href="https://github.com/RufusTheDwarf/verified-by-default" aria-label="Code source de Verified by Default sur GitHub">Code source</a>
         </div>
       </article>
+      <article class="project cat-guides" data-category="guides">
+        <div class="project-name">
+          <h2><a href="/projets/obsidian-ai-setup/">Obsidian AI Setup</a></h2>
+          <p class="project-category"><span class="cat-dot" aria-hidden="true"></span>Guides</p>
+        </div>
+        <div class="project-description">
+          <p>Guide de configuration d’une base de connaissances locale assistée par IA.</p>
+          <p class="stack">Obsidian · Ollama · RAG</p>
+        </div>
+        <div class="project-meta">
+          <span class="status status-doc">Guide technique</span>
+          <a class="card-link" href="https://github.com/RufusTheDwarf/obsidian-ai-setup" aria-label="Code source de Obsidian AI Setup sur GitHub">Code source</a>
+        </div>
+      </article>
+      <article class="project cat-guides" data-category="guides">
+        <div class="project-name">
+          <h2><a href="/projets/outside-the-store/">Outside the Store</a></h2>
+          <p class="project-category"><span class="cat-dot" aria-hidden="true"></span>Guides</p>
+        </div>
+        <div class="project-description">
+          <p>Série éducative sur l’indépendance numérique et les applications Android.</p>
+          <p class="stack">Android · Documentation</p>
+        </div>
+        <div class="project-meta">
+          <span class="status status-wip">En préparation</span>
+          <a class="card-link" href="https://github.com/RufusTheDwarf/OutsideTheStore" aria-label="Code source de Outside the Store sur GitHub">Code source</a>
+        </div>
+      </article>
+      <article class="project cat-guides" data-category="guides">
+        <div class="project-name">
+          <h2><a href="/projets/unknown-sources/">UnknownSources</a></h2>
+          <p class="project-category"><span class="cat-dot" aria-hidden="true"></span>Guides</p>
+        </div>
+        <div class="project-description">
+          <p>Chapitre 01 : comprendre ce que signifie une source inconnue sur Android.</p>
+          <p class="stack">Android · Documentation</p>
+        </div>
+        <div class="project-meta">
+          <span class="status status-wip">En préparation</span>
+          <a class="card-link" href="https://github.com/RufusTheDwarf/UnknownSources" aria-label="Code source de UnknownSources sur GitHub">Code source</a>
+        </div>
+      </article>
+      <article class="project cat-guides" data-category="guides">
+        <div class="project-name">
+          <h2><a href="/projets/google-detox/">GoogleDetox</a></h2>
+          <p class="project-category"><span class="cat-dot" aria-hidden="true"></span>Guides</p>
+        </div>
+        <div class="project-description">
+          <p>Chapitre 02 : comprendre les réglages de confidentialité Android sans root.</p>
+          <p class="stack">Android · Python · ADB</p>
+        </div>
+        <div class="project-meta">
+          <span class="status status-doc">Guide technique</span>
+          <a class="card-link" href="https://github.com/RufusTheDwarf/GoogleDetox" aria-label="Code source de GoogleDetox sur GitHub">Code source</a>
+        </div>
+      </article>
+      <article class="project cat-guides" data-category="guides">
+        <div class="project-name">
+          <h2><a href="/projets/first-apk/">FirstAPK</a></h2>
+          <p class="project-category"><span class="cat-dot" aria-hidden="true"></span>Guides</p>
+        </div>
+        <div class="project-description">
+          <p>Chapitre 03 : apprendre à trouver, vérifier et installer un APK officiel.</p>
+          <p class="stack">Android · APK</p>
+        </div>
+        <div class="project-meta">
+          <span class="status status-wip">En préparation</span>
+          <a class="card-link" href="https://github.com/RufusTheDwarf/FirstAPK" aria-label="Code source de FirstAPK sur GitHub">Code source</a>
+        </div>
+      </article>
+      <article class="project cat-infra" data-category="infra">
+        <div class="project-name">
+          <h2><a href="/projets/vagrant-learning/">Vagrant Learning</a></h2>
+          <p class="project-category"><span class="cat-dot" aria-hidden="true"></span>Infrastructure</p>
+        </div>
+        <div class="project-description">
+          <p>Dépôt d’apprentissage de Vagrant et de la virtualisation reproductible.</p>
+          <p class="stack">Vagrant · Virtualisation</p>
+        </div>
+        <div class="project-meta">
+          <span class="status status-wip">En préparation</span>
+          <a class="card-link" href="https://github.com/RufusTheDwarf/vagrant-leaning" aria-label="Code source de Vagrant Learning sur GitHub">Code source</a>
+        </div>
+      </article>
     </div>
   </main>
   <footer class="footer">
@@ -420,7 +522,7 @@
         <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues">Signaler un problème</a></li>
         <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/blob/main/LICENSE">Licence</a></li>
       </ul>
-      <p class="footer-meta">© 2026 RufusTheDwarf · v0.8.0</p>
+      <p class="footer-meta">© 2026 RufusTheDwarf · v0.9.0-dev</p>
     </div>
   </footer>
 </body>

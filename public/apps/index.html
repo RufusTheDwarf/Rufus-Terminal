@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#131915">
+  <meta name="theme-color" content="#e9e9e9">
   <meta name="color-scheme" content="dark light">
   <meta name="author" content="RufusTheDwarf">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <title>Applications | /&gt;Terminal</title>
-  <meta name="description" content="Applications de RufusTheDwarf : téléchargement de RUX NetMap, inventaire réseau IPv4 et documentation.">
+  <meta name="description" content="Répertoire des logiciels et jeux téléchargeables de Rufus : Flash Archive, RUX NetMap, Code Quest et Couteau Suisse.">
   <link rel="canonical" href="https://terminal.rutsumello.workers.dev/apps/">
   <meta property="og:url" content="https://terminal.rutsumello.workers.dev/apps/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_CH">
   <meta property="og:site_name" content="Terminal">
   <meta property="og:title" content="Applications | Terminal">
-  <meta property="og:description" content="Applications de RufusTheDwarf : téléchargement de RUX NetMap, inventaire réseau IPv4 et documentation.">
+  <meta property="og:description" content="Répertoire des logiciels et jeux téléchargeables de Rufus : Flash Archive, RUX NetMap, Code Quest et Couteau Suisse.">
   <meta property="og:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Terminal : portfolio informatique de RufusTheDwarf">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Applications | Terminal">
-  <meta name="twitter:description" content="Applications de RufusTheDwarf : téléchargement de RUX NetMap, inventaire réseau IPv4 et documentation.">
+  <meta name="twitter:description" content="Répertoire des logiciels et jeux téléchargeables de Rufus : Flash Archive, RUX NetMap, Code Quest et Couteau Suisse.">
   <meta name="twitter:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
   <meta name="twitter:image:alt" content="Identité visuelle Terminal">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/assets/classic-computer.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -84,9 +84,9 @@
       <div class="theme-control" hidden>
         <label class="visually-hidden" for="theme-select">Thème</label>
         <select id="theme-select" aria-label="Thème du site">
-          <option value="auto">Auto</option>
-          <option value="dark">Nuit</option>
-          <option value="light">Jour</option>
+          <option value="auto">Classique</option>
+          <option value="dark">Night Forest</option>
+          <option value="light">Daylight Paper</option>
         </select>
         <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false" hidden>Pause décor</button>
       </div>
@@ -95,37 +95,14 @@
   <main id="contenu" class="wrap">
     <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Applications</span></nav>
     <header class="page-heading">
-      <p class="hand-note">à installer chez soi</p>
+      <p class="hand-note">répertoire logiciel</p>
       <h1>Applications</h1>
       <p class="lead">
-        Les logiciels que je publie en version téléchargeable. RUX est le premier, d’autres suivront
-        quand ils seront prêts.
+        Les logiciels et jeux que je publie en version téléchargeable. Les versions alpha restent
+        indiquées séparément.
       </p>
     </header>
-      <article class="app-showcase">
-        <figure class="app-visual">
-          <img src="/assets/rux-diagram.svg" width="600" height="290" alt="Illustration schématique d’un inventaire IPv4, pas une capture de RUX" loading="lazy">
-          <figcaption>Schéma d’illustration, données fictives.</figcaption>
-        </figure>
-        <div class="app-copy">
-          <p class="app-platform">Windows x64 · v1.1.0 · <span class="status status-live">Application Windows publiée</span></p>
-          <h2><a href="/apps/rux-netmap/">RUX NetMap</a></h2>
-          <p class="lead">
-            Inventaire et cartographie des appareils IPv4 sur un réseau local, avec historique et
-            exports CSV et JSON.
-          </p>
-          <p class="app-why">
-            Mon premier outil distribué en version téléchargeable : on lance un scan, on retrouve
-            l’historique, on exporte.
-          </p>
-          <div class="chips"><span class="chip">Python</span><span class="chip">Qt</span><span class="chip">SQLite</span></div>
-        <div class="actions">
-          <a class="btn primary" href="https://github.com/RufusTheDwarf/Rux-NetMap/releases/latest/download/RUX.exe">Télécharger RUX.exe (Windows x64)</a>
-          <a class="btn" href="https://github.com/RufusTheDwarf/Rux-NetMap/releases/latest/download/RUX.exe.sha256">SHA-256 du téléchargement</a>
-        </div>
-          <a class="text-link" href="/apps/rux-netmap/">Lire la fiche complète</a>
-        </div>
-      </article>
+    <div class="classic-table-wrap"><table class="classic-table"><thead><tr><th scope="col">Logiciel</th><th scope="col">Version</th><th scope="col">Plateforme</th><th scope="col">État</th><th scope="col">Accès</th></tr></thead><tbody><tr><td><a href="/projets/flash-archive/">Flash Archive</a></td><td>v0.1.0</td><td>Windows 10/11 x64</td><td>Publié</td><td><a href="https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/download/v0.1.0/FlashArchive-Setup.exe">Télécharger</a></td></tr><tr><td><a href="/apps/rux-netmap/">RUX NetMap</a></td><td>v1.1.0</td><td>Windows 10/11 x64</td><td>Publié</td><td><a href="https://github.com/RufusTheDwarf/Rux-NetMap/releases/download/v1.1.0/RUX.exe">Télécharger</a></td></tr><tr><td><a href="/projets/couteau-suisse/">Couteau Suisse</a></td><td>v1.0.0</td><td>Windows</td><td>Publié</td><td><a href="https://github.com/RufusTheDwarf/CouteauSuisse/releases/download/v1.0.0/couteausuisse.exe">Télécharger</a></td></tr><tr><td><a href="/projets/sql-server-project/">Mission SQL Cinéma</a></td><td>alpha</td><td>Python / ZIP</td><td>Alpha</td><td><a href="https://github.com/RufusTheDwarf/SQL_Server_project/releases/download/alpha/SQL_Server_project-main.zip">Télécharger</a></td></tr><tr><td><a href="/projets/code-quest/">Code Quest</a></td><td>v1.0</td><td>Windows</td><td>Publié</td><td><a href="https://github.com/RufusTheDwarf/Code_Quest/releases/download/v1.0/CodeQuest.exe">Télécharger</a></td></tr></tbody></table></div>
   </main>
   <footer class="footer">
     <div class="wrap">
@@ -140,7 +117,7 @@
         <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues">Signaler un problème</a></li>
         <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/blob/main/LICENSE">Licence</a></li>
       </ul>
-      <p class="footer-meta">© 2026 RufusTheDwarf · v0.8.0</p>
+      <p class="footer-meta">© 2026 RufusTheDwarf · v0.9.0-dev</p>
     </div>
   </footer>
 </body>
