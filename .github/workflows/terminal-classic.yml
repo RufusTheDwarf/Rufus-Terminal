@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: terminal-classic-build
@@ -24,6 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: terminal-classic
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -32,14 +33,8 @@ jobs:
           python tools/build.py
           python tools/check.py
           python tools/test_sync_github.py
-      - name: Commit generated public files to the review branch only
-        run: |
-          git add -- public
-          if git diff --cached --quiet; then exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "build: regenerate Terminal Classic static pages"
-          git push origin HEAD:refs/heads/terminal-classic
+      - name: Check generated files are up to date
+        run: git diff --exit-code -- public
       - name: Install browser test tooling
         run: |
           python -m pip install playwright
