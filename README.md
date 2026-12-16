@@ -10,7 +10,7 @@
 
 [**Explore the website**](https://terminal.rutsumello.workers.dev/) · [**Project catalogue**](https://terminal.rutsumello.workers.dev/projets/) · [**Developer profile**](https://github.com/RufusTheDwarf)
 
-<img src="https://img.shields.io/badge/Version-0.8.0-238636?style=flat&logoColor=white" alt="Version: 0.8.0"/>
+<img src="https://img.shields.io/badge/Version-0.9.0--dev-238636?style=flat&logoColor=white" alt="Version: 0.9.0-dev"/>
 <img src="https://img.shields.io/badge/Status-Active%20development-238636?style=flat&logoColor=white" alt="Status: Active development"/>
 <img src="https://img.shields.io/badge/License-MIT-2563eb?style=flat&logoColor=white" alt="License: MIT"/>
 <img src="https://img.shields.io/badge/Hosting-Cloudflare%20Workers-f38020?style=flat&logoColor=white&logo=cloudflare" alt="Hosting: Cloudflare Workers"/>
@@ -18,12 +18,16 @@
 <img src="https://img.shields.io/badge/CSS-Responsive-1572b6?style=flat&logoColor=white&logo=css" alt="CSS: Responsive"/>
 <img src="https://img.shields.io/badge/JavaScript-Vanilla-f7df1e?style=flat&logoColor=white&logo=javascript" alt="JavaScript: Vanilla"/>
 <img src="https://img.shields.io/badge/Python-SSG-3776ab?style=flat&logoColor=white&logo=python" alt="Python: SSG"/>
-<img src="https://img.shields.io/badge/Pages-27%20indexable-238636?style=flat&logoColor=white" alt="Pages: 27 indexable"/>
-<img src="https://img.shields.io/badge/Projects-18-238636?style=flat&logoColor=white" alt="Projects: 18"/>
+<img src="https://img.shields.io/badge/Pages-33%20indexable-238636?style=flat&logoColor=white" alt="Pages: 33 indexable"/>
+<img src="https://img.shields.io/badge/Projects-24-238636?style=flat&logoColor=white" alt="Projects: 24"/>
 <img src="https://img.shields.io/badge/Runtime%20deps-0-238636?style=flat&logoColor=white" alt="Runtime deps: 0"/>
 <img src="https://img.shields.io/badge/Language-fr-CH-555555?style=flat&logoColor=white" alt="Language: fr-CH"/>
 
 </div>
+
+## Terminal Classic (development branch)
+
+The next version uses a white 2000s-style personal portal, with a compact software directory and release pages. Night Forest and Daylight Paper remain optional. This branch is not a production release. See [Terminal Classic](docs/TERMINAL-CLASSIC.md).
 
 ## Contents
 
@@ -53,7 +57,7 @@ The website is written in French (`fr-CH`); the repository documentation is in E
 | Catalogue | Search, category filters and dedicated project pages |
 | Terminal | Simulated commands, navigation, session history and clear command |
 | Knowledge | Guides, game-development resources and development logs |
-| Design | Night forest and daylight paper themes, Fraunces + IBM Plex typography (self-hosted), per-domain colours, readable status pills, a dark CRT terminal and one optional homepage animation |
+| Design | Classic white default, optional Night Forest and Daylight Paper themes, compact panels, blue links and a simulated CRT terminal |
 | Delivery | Pre-generated HTML, shared local CSS/JS and Cloudflare static assets |
 | Discoverability | Per-page metadata, sitemap, canonical URLs and internal navigation |
 
@@ -74,7 +78,7 @@ The interactive terminal is a browser UI, **not** a real shell or remote command
 
 <img src="docs/readme/section-03.svg" width="100%" alt=""/>
 
-The 18 entries below are a curated snapshot, not a live GitHub API feed. Status labels describe the documented projects and are not independent production-readiness certifications.
+The 24 entries below are a curated snapshot, not a live GitHub API feed. Status labels describe the documented projects and are not independent production-readiness certifications.
 
 | Project | Description | Status | GitHub |
 |---|---|---|---|
@@ -85,17 +89,23 @@ The 18 entries below are a curated snapshot, not a live GitHub API feed. Status 
 | [SkyConnect-DB](https://terminal.rutsumello.workers.dev/projets/skyconnect-db/) | Airport relational database engineering with MySQL and MERISE | In development | [Source](https://github.com/RufusTheDwarf/SkyConnect-DB) |
 | [NetRecon Lab](https://terminal.rutsumello.workers.dev/projets/netrecon-lab/) | Authorized network audit and infrastructure preparation | In preparation | [Source](https://github.com/RufusTheDwarf/NetRecon-Lab) |
 | [Mission SQL Cinéma](https://terminal.rutsumello.workers.dev/projets/sql-server-project/) | Cinema-themed relational database exercises and Flask interface | Educational project | [Source](https://github.com/RufusTheDwarf/SQL_Server_project) |
-| [Couteau Suisse](https://terminal.rutsumello.workers.dev/projets/couteau-suisse/) | Windows console toolkit for Morse, base conversion and Unicode steganography | Console utility | [Source](https://github.com/RufusTheDwarf/CouteauSuisse) |
+| [Couteau Suisse](https://terminal.rutsumello.workers.dev/projets/couteau-suisse/) | Windows console toolkit for Morse, base conversion and Unicode steganography | v1.0.0 published | [Source](https://github.com/RufusTheDwarf/CouteauSuisse) |
 | [Chococoa Web](https://terminal.rutsumello.workers.dev/projets/chococoa-web/) | French multi-page chocolate-themed website | Web project | [Source](https://github.com/RufusTheDwarf/chococoa-web) |
-| [Rufus Terminal](https://terminal.rutsumello.workers.dev/projets/rufus-terminal/) | Static developer portfolio and technical project catalogue | v0.8.0 | [Source](https://github.com/RufusTheDwarf/Rufus-Terminal) |
+| [Rufus Terminal](https://terminal.rutsumello.workers.dev/projets/rufus-terminal/) | Static developer portfolio and technical project catalogue | v0.9.0-dev | [Source](https://github.com/RufusTheDwarf/Rufus-Terminal) |
 | [Parfum Empire](https://terminal.rutsumello.workers.dev/projets/parfum-empire/) | 2D perfume tycoon with crafting, automation and progression | Evolving game | [Source](https://github.com/RufusTheDwarf/parfum-empire) |
-| [Code Quest](https://terminal.rutsumello.workers.dev/projets/code-quest/) | Educational terminal RPG with technical questions and progression | Game project | [Source](https://github.com/RufusTheDwarf/Code_Quest) |
-| [Flash Archive](https://terminal.rutsumello.workers.dev/projets/flash-archive/) | Flash preservation project using archived SWF files and Ruffle | Archive | [Source](https://github.com/RufusTheDwarf/Play-old-Flash-games) |
+| [Code Quest](https://terminal.rutsumello.workers.dev/projets/code-quest/) | Educational terminal RPG with technical questions and progression | v1.0 published | [Source](https://github.com/RufusTheDwarf/Code_Quest) |
+| [Flash Archive](https://terminal.rutsumello.workers.dev/projets/flash-archive/) | Windows launcher with 298 titles, Ruffle and on-demand downloads | v0.1.0 published | [Source](https://github.com/RufusTheDwarf/Play-old-Flash-games) |
 | [Roblox Tycoon Blueprint](https://terminal.rutsumello.workers.dev/projets/roblox-tycoon-blueprint/) | Documentation of tycoon systems, economy and development practices | Knowledge base | [Source](https://github.com/RufusTheDwarf/Roblox-Tycoon-Blueprint) |
 | [Minecraft Server Template](https://terminal.rutsumello.workers.dev/projets/minecraft-server-template/) | Reusable Codespaces template for Minecraft server setup | Template | [Source](https://github.com/RufusTheDwarf/mc-server-template) |
 | [Minecraft Server](https://terminal.rutsumello.workers.dev/projets/minecraft-server/) | Guide to Minecraft Java hosting and management | Guide | [Source](https://github.com/RufusTheDwarf/Minecraft-Server) |
 | [Git Signed Commits Windows](https://terminal.rutsumello.workers.dev/projets/git-signed-commits-windows/) | SSH commit-signing guide for Windows | Guide | [Source](https://github.com/RufusTheDwarf/git-signed-commits-windows) |
 | [Verified by Default](https://terminal.rutsumello.workers.dev/projets/verified-by-default/) | Trust and signature verification workflow for AI-assisted development | Policy guide | [Source](https://github.com/RufusTheDwarf/verified-by-default) |
+| [Obsidian AI Setup](https://terminal.rutsumello.workers.dev/projets/obsidian-ai-setup/) | Guide de configuration d’une base de connaissances locale assistée par IA. | Guide technique | [Source](https://github.com/RufusTheDwarf/obsidian-ai-setup) |
+| [Outside the Store](https://terminal.rutsumello.workers.dev/projets/outside-the-store/) | Série éducative sur l’indépendance numérique et les applications Android. | En préparation | [Source](https://github.com/RufusTheDwarf/OutsideTheStore) |
+| [UnknownSources](https://terminal.rutsumello.workers.dev/projets/unknown-sources/) | Chapitre 01 : comprendre ce que signifie une source inconnue sur Android. | En préparation | [Source](https://github.com/RufusTheDwarf/UnknownSources) |
+| [GoogleDetox](https://terminal.rutsumello.workers.dev/projets/google-detox/) | Chapitre 02 : comprendre les réglages de confidentialité Android sans root. | Guide technique | [Source](https://github.com/RufusTheDwarf/GoogleDetox) |
+| [FirstAPK](https://terminal.rutsumello.workers.dev/projets/first-apk/) | Chapitre 03 : apprendre à trouver, vérifier et installer un APK officiel. | En préparation | [Source](https://github.com/RufusTheDwarf/FirstAPK) |
+| [Vagrant Learning](https://terminal.rutsumello.workers.dev/projets/vagrant-learning/) | Dépôt d’apprentissage de Vagrant et de la virtualisation reproductible. | En préparation | [Source](https://github.com/RufusTheDwarf/vagrant-leaning) |
 
 <a id="04--site-map"></a>
 <h2 align="center">Site map // Navigation and routes</h2>

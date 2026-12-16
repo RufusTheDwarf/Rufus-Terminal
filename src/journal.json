@@ -1,5 +1,13 @@
 [
   {
+    "title": "Flash Archive v0.1.0",
+    "category": "Publication / 16 décembre 2026",
+    "paragraphs": [
+      "La première version publique Windows de Flash Archive est disponible. Le launcher propose 298 titres distincts et 312 versions, avec Ruffle intégré, téléchargements à la demande et sauvegardes persistantes.",
+      "L’installateur, l’édition portable et les fichiers SHA-256 sont publiés sur GitHub. La compatibilité des jeux reste variable et les exécutables ne sont pas signés Authenticode."
+    ]
+  },
+  {
     "title": "Un espace à moi",
     "category": "À propos du site",
     "paragraphs": [

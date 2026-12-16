@@ -144,7 +144,7 @@ def layout(path, title, description, content, *, schema=None, index=True, nav_pa
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#131915">
+  <meta name="theme-color" content="#e9e9e9">
   <meta name="color-scheme" content="dark light">
   <meta name="author" content="{e(SITE['author'])}">
   <meta name="robots" content="{'index, follow, max-image-preview:large' if index else 'noindex, follow'}">
@@ -165,7 +165,7 @@ def layout(path, title, description, content, *, schema=None, index=True, nav_pa
   <meta name="twitter:image" content="{e(BASE)}/assets/social-card.png">
   <meta name="twitter:image:alt" content="Identité visuelle Terminal">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/assets/classic-computer.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {preloads}
   <script src="/assets/theme.js"></script>
@@ -191,9 +191,9 @@ def layout(path, title, description, content, *, schema=None, index=True, nav_pa
       <div class="theme-control" hidden>
         <label class="visually-hidden" for="theme-select">Thème</label>
         <select id="theme-select" aria-label="Thème du site">
-          <option value="auto">Auto</option>
-          <option value="dark">Nuit</option>
-          <option value="light">Jour</option>
+          <option value="auto">Classique</option>
+          <option value="dark">Night Forest</option>
+          <option value="light">Daylight Paper</option>
         </select>
         <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false" hidden>Pause décor</button>
       </div>
@@ -236,7 +236,10 @@ def download_anchors(project, indent='          '):
         filename = asset["asset"]
         if not re.fullmatch(r"[A-Za-z0-9_.-]+", filename) or filename in (".", ".."):
             raise ValueError(f"Invalid release asset: {filename}")
-        url = f"{repo(project)}/releases/latest/download/{filename}"
+        tag = project.get("release", {}).get("tag")
+        if tag and not re.fullmatch(r"[A-Za-z0-9_.-]+", tag):
+            raise ValueError(f"Invalid release tag: {tag}")
+        url = f"{repo(project)}/releases/download/{tag}/{filename}" if tag else f"{repo(project)}/releases/latest/download/{filename}"
         classes = "btn primary" if asset.get("primary") else "btn"
         links.append(f'{indent}<a class="{classes}" href="{e(url)}">{e(asset["label"])}</a>')
     return links
@@ -317,6 +320,74 @@ SKILLS = [
 ]
 
 
+
+def release_url(p):
+    return f"{repo(p)}/releases/tag/{p['release']['tag']}"
+
+
+def software_table():
+    """A compact directory of curated public releases, including a clearly labelled alpha."""
+    rows = []
+    for p in sorted((p for p in PROJECTS if p.get('release')), key=lambda p: p['release']['date'], reverse=True):
+        r = p['release']
+        primary = next((a for a in p.get('downloads', []) if a.get('primary')), None)
+        link = (f'<a href="{e(repo(p))}/releases/download/{e(r["tag"])}/{e(primary["asset"])}">Télécharger</a>' if primary else f'<a href="{e(release_url(p))}">Release</a>')
+        state = 'Alpha' if r.get('prerelease') else 'Publié'
+        rows.append(f'<tr><td><a href="{href(p)}">{e(p["name"])}</a></td><td>{e(r["tag"])}</td><td>{e(r["platform"])}</td><td>{state}</td><td>{link}</td></tr>')
+    return '<div class="classic-table-wrap"><table class="classic-table"><thead><tr><th scope="col">Logiciel</th><th scope="col">Version</th><th scope="col">Plateforme</th><th scope="col">État</th><th scope="col">Accès</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
+
+
+def release_panel(p):
+    r = p.get('release')
+    if not r:
+        return ''
+    logo = f'<img src="/assets/{e(r["logo"])}" alt="{e(p["name"])}" loading="lazy">' if r.get('logo') else ''
+    images = ''.join(f'<figure><img src="/assets/{e(s["file"])}" alt="{e(s["alt"])}" loading="lazy"><figcaption>{e(s["alt"])}</figcaption></figure>' for s in r.get('screenshots', []))
+    doc = f' · <a href="{e(repo(p))}/blob/{e(r["tag"])}/{e(r["documentation"])}">Documentation</a>' if r.get('documentation') else ''
+    return f'''    <section class="classic-panel classic-downloads">
+      <h2>Version et téléchargements</h2>
+      <div class="classic-panel-body">
+        {logo}
+        <p><strong>{e(r['tag'])}</strong> · <time datetime="{e(r['date'])}">{e(r['date'])}</time> · {e(r['platform'])} · {e(r['license'])}</p>
+        <p><a href="{e(release_url(p))}">Notes de version officielles</a>{doc}</p>
+        <div class="actions">
+{chr(10).join(download_anchors(p))}
+        </div>
+        <p class="note">{e(p['limits'])}</p>
+        {images}
+      </div>
+    </section>'''
+
+
+def classic_intro():
+    p = BY_SLUG['flash-archive']
+    r = p['release']
+    sidebar = (ROOT / 'src/classic-sidebar.html').read_text(encoding='utf-8')
+    return f'''    <div class="classic-home" id="accueil">
+{sidebar}
+      <div>
+        <h1 id="hero-title">Terminal, le site personnel de Rufus</h1>
+        <p>Étudiant en informatique et développeur indépendant. Logiciels, laboratoires, jeux, guides et notes de développement.</p>
+        <section class="classic-panel">
+          <h2>Dernières actualités</h2>
+          <div class="classic-panel-body classic-release">
+            <img src="/assets/classic-computer.svg" alt="" width="90" height="90">
+            <div>
+              <p class="classic-date"><time datetime="{e(r['date'])}">16 décembre 2026</time> / Publication</p>
+              <h3><a href="{href(p)}">{e(p['name'])} {e(r['tag'])}</a></h3>
+              <p>Première version Windows. 298 titres et 312 versions, Ruffle intégré.</p>
+              <p><a class="btn primary" href="{href(p)}">Télécharger</a> <a href="{e(release_url(p))}">Notes de version</a></p>
+            </div>
+          </div>
+        </section>
+        <section class="classic-panel">
+          <h2>Répertoire des logiciels</h2>
+          <div class="classic-panel-body">{software_table()}<p><a href="/apps/">Toutes les applications</a> · <a href="/projets/">Catalogue complet</a></p></div>
+        </section>
+      </div>
+    </div>'''
+
+
 def app_showcase(heading="h3"):
     """Featured application, with download links from the curated catalogue."""
     p = BY_SLUG['rux-netmap']
@@ -338,12 +409,9 @@ def app_showcase(heading="h3"):
 
 def apps_page():
     items = [('/', 'Accueil'), ('/apps/', 'Applications')]
-    body = page_heading(items, 'à installer chez soi', 'Applications', 'Les logiciels que je publie en version téléchargeable. RUX est le premier, d’autres suivront quand ils seront prêts.')
-    body += '\n' + app_showcase('h2')
-    extra = [p for p in APPS if p['slug'] != 'rux-netmap']
-    if extra:
-        body += '\n' + grid(extra, 2)
-    emit('/apps/', 'Applications | Rufus Terminal', 'Applications de RufusTheDwarf : téléchargement de RUX NetMap, inventaire réseau IPv4 et documentation.', body, schema=[breadcrumb_schema(items)])
+    body = page_heading(items, 'répertoire logiciel', 'Applications', 'Les logiciels et jeux que je publie en version téléchargeable. Les versions alpha restent indiquées séparément.')
+    body += '\n    ' + software_table()
+    emit('/apps/', 'Applications | Rufus Terminal', 'Répertoire des logiciels et jeux téléchargeables de Rufus : Flash Archive, RUX NetMap, Code Quest et Couteau Suisse.', body, schema=[breadcrumb_schema(items)])
 
 
 def home():
@@ -359,23 +427,7 @@ def home():
             <h3>{e(name)}</h3>
             <ul>{''.join(f'<li>{e(t.strip())}</li>' for t in tools.split(','))}</ul>
           </div>''' for name, tools in SKILLS)
-    body = f'''    <section class="hero home-hero" id="accueil" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="hand-note">Salut, et bienvenue chez moi.</p>
-        <h1 id="hero-title">Je m’appelle Rufus. J’apprends l’informatique en <em>démontant</em> des choses.</h1>
-        <p class="lead">Étudiant, développeur indépendant à mes heures. Je monte des labos réseau, je déploie des services sur un mini-cluster pour comprendre ce qui tient quand un Pod tombe, et je code des petits jeux. Ce site, c’est l’endroit où je range tout ça : ce qui marche, et ce qui coince encore.</p>
-        <div class="actions">
-          <a class="btn primary" href="/projets/">Voir ce que je construis</a>
-          <a class="btn" href="/lab/">Ouvrir l’atelier</a>
-          <a class="text-link" href="/a-propos/">Qui je suis</a>
-        </div>
-      </div>
-      <figure class="hero-art">
-        <img class="art-dark" src="/assets/forest-terminal.svg" alt="" width="560" height="330" fetchpriority="low">
-        <img class="art-light" src="/assets/day-terminal.svg" alt="" width="560" height="330" fetchpriority="low">
-        <figcaption>L’illustration change avec le thème : forêt la nuit, sauge le jour.</figcaption>
-      </figure>
-    </section>
+    body = f'''{classic_intro()}
     <section class="desk" aria-label="En ce moment et terminal">
       <div class="now" id="maintenant">
         <h2>En ce moment sur l’établi</h2>
@@ -416,10 +468,10 @@ def home():
     </section>
     <section class="section app-section" id="applications" aria-labelledby="apps-title">
       <div class="section-heading">
-        <h2 id="apps-title">Un outil à télécharger</h2>
+        <h2 id="apps-title">Applications et téléchargements</h2>
         <a class="text-link" href="/apps/">Toutes les applications</a>
       </div>
-{app_showcase()}
+{software_table()}
     </section>
     <section class="section personal-index" aria-labelledby="personal-title">
       <div class="personal-intro">
@@ -488,7 +540,7 @@ def project_pages():
         items = [('/', 'Accueil'), (parent, parent_label), (path, p['name'])]
         bullets = '\n'.join(f'          <li>{e(text)}</li>' for text in p['details'])
         chips = '\n'.join(f'            <span class="chip">{e(t)}</span>' for t in p['stack'])
-        actions = [f'          <a class="btn primary" href="{e(repo(p))}">{icon("github", 18)} Voir le code sur GitHub</a>'] + download_anchors(p)
+        actions = [f'          <a class="btn primary" href="{e(repo(p))}">{icon("github", 18)} Voir le code sur GitHub</a>'] + ([] if p.get('release') else download_anchors(p))
         if p.get('downloads'):
             actions[0] = actions[0].replace('btn primary', 'btn')
         pos = ordered.index(p)
@@ -502,6 +554,7 @@ def project_pages():
 {chr(10).join(actions)}
       </div>
     </header>
+{release_panel(p)}
     <article class="detail-layout">
       <div class="prose">
         <h2>Pourquoi ce projet</h2>
@@ -587,6 +640,7 @@ def about():
 
 
 DEVLOG = [
+    ("v0.9.0-dev", "Terminal Classic (branche de travail)", ["Portail personnel blanc, navigation compacte, annuaire logiciel et fiches de téléchargement. Night Forest et Daylight Paper restent disponibles. Cette version n’est pas déployée."]),
     ("v0.8.0", "Une interface plus humaine", ["Nouvelle typographie (Fraunces, IBM Plex) hébergée localement, couleurs par domaine, statuts lisibles d’un coup d’œil et textes réécrits à la première personne. L’accueil met en avant les projets en cours, les fiches ont une navigation précédent / suivant. Les adresses et le contenu des projets ne changent pas."]),
     ("v0.7.0", "Espace personnel et atelier", ["Nouvelle ambiance de jour, accueil plus personnel et bureau expérimental avec fichiers temporaires, éditeur, shell virtuel et exécution de code dans le navigateur."]),
     ("v0.6.0", "Répertoire personnel", ["Catalogue en liste, accueil condensé, verre réservé au terminal, décor réduit à une seule animation et textes plus directs. Le contenu et les adresses des projets restent les mêmes."]),
@@ -650,7 +704,7 @@ def main():
     (PUBLIC / 'assets').mkdir(exist_ok=True)
     # Update generated pages in place. The checker detects obsolete project pages;
     # remove them explicitly when deleting an entry from the catalogue.
-    for name in ('style.css', 'site.js', 'theme.js', 'forest-terminal.svg', 'day-terminal.svg', 'ambient-map.svg', 'rux-diagram.svg', 'lab.css', 'lab.js'):
+    for name in ('style.css', 'site.js', 'theme.js', 'forest-terminal.svg', 'day-terminal.svg', 'ambient-map.svg', 'rux-diagram.svg', 'lab.css', 'lab.js', 'classic-computer.svg', 'flash-header.svg', 'flash-launcher.png', 'flash-setup.png'):
         shutil.copyfile(ROOT / 'src' / name, PUBLIC / 'assets' / name)
     # Self-hosted fonts (SIL OFL): the CSP only allows font-src 'self'.
     (PUBLIC / 'assets/fonts').mkdir(exist_ok=True)

@@ -22,9 +22,9 @@ def render(page, file, javascript=True):
     html = html.replace('<link rel="stylesheet" href="/assets/style.css">', f'<style>{CSS}</style>')
     html = html.replace('<script src="/assets/site.js" defer></script>', '')
     html = html.replace('<script src="/assets/theme.js"></script>', '')
-    for name in ('forest-terminal.svg', 'day-terminal.svg', 'rux-diagram.svg'):
+    for name in ('forest-terminal.svg', 'day-terminal.svg', 'rux-diagram.svg', 'classic-computer.svg', 'flash-header.svg', 'flash-launcher.png', 'flash-setup.png'):
         data = base64.b64encode((PUBLIC / 'assets' / name).read_bytes()).decode('ascii')
-        html = html.replace(f'/assets/{name}', f'data:image/svg+xml;base64,{data}')
+        html = html.replace(f'/assets/{name}', f'data:image/{"png" if name.endswith(".png") else "svg+xml"};base64,{data}')
     if javascript:
         html = html.replace('</head>', f'<script>{THEME}</script></head>')
     if javascript:
@@ -58,7 +58,8 @@ def main():
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (theme, width, file)
                     assert page.locator('#theme-select').input_value() == 'auto'
                     if file == PUBLIC / 'index.html':
-                        assert page.locator(f'.art-{theme}').is_visible()
+                        assert page.locator('.classic-home').is_visible()
+                        assert page.locator('html').evaluate('(el) => getComputedStyle(el).getPropertyValue("--surface").trim()') == '#fff'
                 page.close()
                 count += len(list(PUBLIC.rglob('*.html')))
         page = browser.new_page()
@@ -91,10 +92,7 @@ def main():
         # Isolated rendering exercises theme switching even when storage is blocked.
         page.select_option('#theme-select', 'light')
         assert page.locator('html').get_attribute('data-theme') == 'light'
-        assert page.locator('.art-light').is_visible()
-        assert not page.locator('.art-dark').is_visible()
         page.select_option('#theme-select', 'dark')
-        assert page.locator('.art-dark').is_visible()
         page.select_option('#theme-select', 'auto')
         assert page.locator('html').get_attribute('data-theme') is None
         page.locator('#motion-toggle').click()
@@ -105,6 +103,9 @@ def main():
         render(page, PUBLIC / 'apps/index.html')
         assert page.locator('a[href$="/RUX.exe"]').count() == 1
         assert page.locator('a[href="/apps/rux-netmap/"]').count() >= 1
+        assert page.locator('a[href$="/FlashArchive-Setup.exe"]').count() == 1
+        render(page, PUBLIC / 'projets/flash-archive/index.html')
+        assert page.locator('a[href$="/SHA256SUMS.txt"]').count() == 1
         render(page, PUBLIC / 'index.html')
         assert page.title() == '/>Terminal'
         if args.screenshot:

@@ -3,3 +3,15 @@
 A visual refresh inspired by personal websites and software directories from the 2000s. The default appearance is white, with neutral grey panels, blue links and an original retro computer icon. Night Forest remains available as an optional theme.
 
 The existing static Python generator, public routes, catalogue, browser terminal and lab are preserved. Downloads point to official GitHub releases. Changes are reviewed on `terminal-classic` before any merge or deployment.
+
+## Implementation
+
+- White Classic appearance by default, with two optional historical themes.
+- Original CRT computer SVG; compact navigation, sidebar, tables and panels.
+- Curated release metadata in `src/projects.json`, pinned GitHub release assets and original routes retained.
+- Six public educational and documentation entries added; unrelated forks excluded.
+- Authentic Flash Archive v0.1.0 screenshots sourced from its tagged repository.
+- Build with `python tools/build.py`; validate with `python tools/check.py`, `python tools/test_sync_github.py`, `python tools/browser_check.py` and `python tools/lab_check.py`.
+- Version `0.9.0-dev` is a development label, not a published release.
+
+The browser terminal remains simulated. No hosting or CSP change is required. The release page distinguishes software licensing from third-party game rights and checksums from executable signatures.

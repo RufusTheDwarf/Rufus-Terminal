@@ -112,7 +112,7 @@
       "Distribution Windows x64 avec fichier SHA-256 pour vérifier l’intégrité du téléchargement."
     ],
     "learning": "Concevoir un outil de diagnostic local avec une interface graphique, des observations reproductibles et une distinction entre présence observée et topologie physique.",
-    "limits": "Utilisation limitée aux réseaux autorisés et directement connectés. Une absence de réponse ne prouve pas qu’un appareil est absent. Le SHA-256 vérifie l’intégrité du fichier, pas l’identité de son éditeur. La release v1.1.0 ne dispose pas de signature Authenticode confirmée.",
+    "limits": "Utilisation limitée aux réseaux autorisés et directement connectés. Une absence de réponse ne prouve pas qu’un appareil est absent. Le SHA-256 vérifie l’intégrité du fichier, pas l’identité de son éditeur. La release v1.1.0 ne dispose pas de signature Authenticode confirmée. Un problème de détection d’autres appareils a été signalé ; sa résolution n’est pas confirmée.",
     "related": [
       "netrecon-lab",
       "docker-network-toolkit",
@@ -129,7 +129,14 @@
         "asset": "RUX.exe.sha256"
       }
     ],
-    "section": "apps"
+    "section": "apps",
+    "release": {
+      "tag": "v1.1.0",
+      "date": "2026-11-25",
+      "platform": "Windows 10/11 x64",
+      "license": "MIT",
+      "documentation": "docs/TECHNIQUE.md"
+    }
   },
   {
     "slug": "netrecon-lab",
@@ -163,7 +170,7 @@
     "name": "Mission SQL Cinéma",
     "repo": "SQL_Server_project",
     "category": "dev",
-    "status": "Projet pédagogique",
+    "status": "Projet pédagogique (alpha)",
     "featured": true,
     "stack": [
       "SQL Server",
@@ -187,6 +194,20 @@
       "couteau-suisse",
       "chococoa-web",
       "skyconnect-db"
+    ],
+    "release": {
+      "tag": "alpha",
+      "date": "2026-10-02",
+      "platform": "Python / ZIP",
+      "license": "MIT",
+      "prerelease": true
+    },
+    "downloads": [
+      {
+        "label": "Télécharger l’archive alpha",
+        "asset": "SQL_Server_project-main.zip",
+        "primary": true
+      }
     ]
   },
   {
@@ -223,7 +244,7 @@
     "name": "Couteau Suisse",
     "repo": "CouteauSuisse",
     "category": "dev",
-    "status": "Utilitaire console",
+    "status": "Utilitaire Windows publié",
     "stack": [
       "C#",
       ".NET 9",
@@ -241,6 +262,19 @@
     "related": [
       "code-quest",
       "sql-server-project"
+    ],
+    "release": {
+      "tag": "v1.0.0",
+      "date": "2026-10-26",
+      "platform": "Windows",
+      "license": "MIT"
+    },
+    "downloads": [
+      {
+        "label": "Télécharger couteausuisse.exe",
+        "asset": "couteausuisse.exe",
+        "primary": true
+      }
     ]
   },
   {
@@ -273,7 +307,7 @@
     "name": "Terminal",
     "repo": "Rufus-Terminal",
     "category": "dev",
-    "status": "v0.8.0",
+    "status": "v0.9.0 (Terminal Classic en préparation)",
     "stack": [
       "HTML",
       "CSS",
@@ -332,11 +366,11 @@
     "name": "Code Quest",
     "repo": "Code_Quest",
     "category": "games",
-    "status": "RPG éducatif",
+    "status": "Jeu Windows publié",
     "stack": [
+      "C#",
       "Terminal",
-      "ASCII",
-      "Game design"
+      "ASCII"
     ],
     "summary": "RPG en terminal où les connaissances informatiques deviennent une mécanique de combat et de progression.",
     "context": "Code Quest associe questions techniques et affrontements contre des ennemis inspirés des erreurs de programmation et des concepts de cybersécurité. Les bonnes réponses permettent d’avancer, de gagner de l’expérience et d’accéder aux défis suivants.",
@@ -346,11 +380,24 @@
       "Sprites ASCII, défis bonus et progression de difficulté persistante."
     ],
     "learning": "Explorer la pédagogie par le jeu : associer les objectifs d’apprentissage à des choix, des retours immédiats et une progression lisible.",
-    "limits": "Le jeu ne remplace pas une formation complète en informatique. Les téléchargements et versions disponibles sont à vérifier sur le dépôt.",
+    "limits": "Le jeu ne remplace pas une formation complète en informatique. La signature du binaire et sa compatibilité détaillée n’ont pas été vérifiées.",
     "related": [
       "parfum-empire",
       "couteau-suisse",
       "roblox-tycoon-blueprint"
+    ],
+    "release": {
+      "tag": "v1.0",
+      "date": "2026-09-29",
+      "platform": "Windows",
+      "license": "MIT"
+    },
+    "downloads": [
+      {
+        "label": "Télécharger CodeQuest.exe",
+        "asset": "CodeQuest.exe",
+        "primary": true
+      }
     ]
   },
   {
@@ -358,24 +405,64 @@
     "name": "Flash Archive",
     "repo": "Play-old-Flash-games",
     "category": "games",
-    "status": "Préservation numérique",
+    "status": "Logiciel Windows publié",
     "stack": [
+      "Windows x64",
+      "Ruffle 0.8.0",
       "SWF",
-      "Ruffle",
-      "Archives"
+      "SHA-256"
     ],
-    "summary": "Préservation de jeux Flash historiques et découverte de l’émulation avec Ruffle.",
-    "context": "Les jeux Flash ont marqué une époque du web. Ce dépôt explore leur conservation après l’abandon du lecteur Adobe Flash, notamment à travers des fichiers SWF archivés et l’émulateur libre Ruffle. La collection documentée est centrée sur la série Road of Fury et des fichiers associés.",
+    "summary": "Launcher Windows pour retrouver, télécharger et lancer les jeux Flash historiques compatibles avec Ruffle.",
+    "context": "Flash Archive préserve la mémoire des jeux Flash après la fin d’Adobe Flash Player. La version publique v0.1.0 propose un catalogue de 298 titres et 312 versions, avec téléchargement à la demande.",
     "details": [
-      "Organisation de fichiers de jeux et de métadonnées d’archives.",
-      "Présentation d’une solution d’émulation moderne pour Windows.",
-      "Documentation des copies, références, auteurs et licences applicables."
+      "Catalogue GitHub actualisé automatiquement, miniatures, captures et prise en charge des jeux multifichiers.",
+      "Téléchargements individuels vérifiés par SHA-256 et cache hors ligne pour les jeux installés compatibles.",
+      "Ruffle intégré, sauvegardes persistantes, export et restauration de progression, interface française et anglaise.",
+      "Installateur et archive portable Windows 10/11 x64. La release annonce 107 tests automatisés réussis."
     ],
     "learning": "Comprendre les enjeux de compatibilité, de provenance, d’émulation et de préservation de logiciels historiques.",
-    "limits": "Les jeux d’origine restent la propriété de leurs ayants droit. Leur présence dans un dépôt public ne signifie pas qu’ils peuvent être redistribués librement.",
+    "limits": "Exécutables non signés Authenticode. Internet nécessaire au premier rafraîchissement du catalogue. La compatibilité varie selon les jeux et n’a pas été vérifiée individuellement pour tous les titres. La licence GPL du launcher ne couvre pas les jeux tiers ; leurs droits de redistribution restent à vérifier.",
     "related": [
       "code-quest",
       "parfum-empire"
+    ],
+    "featured": true,
+    "release": {
+      "tag": "v0.1.0",
+      "date": "2026-12-16",
+      "platform": "Windows 10/11 x64",
+      "license": "GPL-3.0-or-later",
+      "documentation": "docs/INSTALLATION_FR.md",
+      "screenshots": [
+        {
+          "file": "flash-launcher.png",
+          "alt": "Interface de Flash Archive sous Windows 11"
+        },
+        {
+          "file": "flash-setup.png",
+          "alt": "Écran d’accueil de l’installateur Flash Archive"
+        }
+      ],
+      "logo": "flash-header.svg"
+    },
+    "downloads": [
+      {
+        "label": "Installateur Windows (37,24 MB)",
+        "asset": "FlashArchive-Setup.exe",
+        "primary": true
+      },
+      {
+        "label": "Version portable (52,98 MB)",
+        "asset": "FlashArchive-Portable.zip"
+      },
+      {
+        "label": "Empreintes SHA-256",
+        "asset": "SHA256SUMS.txt"
+      },
+      {
+        "label": "Rapport de build",
+        "asset": "BUILD_REPORT.txt"
+      }
     ]
   },
   {
@@ -514,6 +601,147 @@
       "git-signed-commits-windows",
       "openssh-security-lab",
       "rufus-terminal"
+    ]
+  },
+  {
+    "slug": "obsidian-ai-setup",
+    "name": "Obsidian AI Setup",
+    "repo": "obsidian-ai-setup",
+    "category": "guides",
+    "status": "Guide technique",
+    "stack": [
+      "Obsidian",
+      "Ollama",
+      "RAG"
+    ],
+    "summary": "Guide de configuration d’une base de connaissances locale assistée par IA.",
+    "context": "Documentation pour relier des notes Markdown à des modèles locaux et à une recherche sémantique.",
+    "details": [
+      "Configuration de modèles et embeddings locaux.",
+      "Indexation et recherche documentaire RAG.",
+      "Conseils de confidentialité et organisation des notes."
+    ],
+    "learning": "Comprendre le lien entre stockage Markdown, indexation et assistance IA.",
+    "limits": "Ce dépôt est un guide, pas un logiciel autonome ni un plugin Obsidian.",
+    "related": [
+      "verified-by-default"
+    ]
+  },
+  {
+    "slug": "outside-the-store",
+    "name": "Outside the Store",
+    "repo": "OutsideTheStore",
+    "category": "guides",
+    "status": "En préparation",
+    "stack": [
+      "Android",
+      "Documentation"
+    ],
+    "summary": "Série éducative sur l’indépendance numérique et les applications Android.",
+    "context": "Un projet distinct de Terminal, qui réunit progressivement les chapitres sur les sources inconnues, la confidentialité et l’installation d’APK.",
+    "details": [
+      "UnknownSources : comprendre les sources inconnues.",
+      "GoogleDetox : configurer les options de confidentialité.",
+      "FirstAPK : apprendre à installer une application depuis sa source officielle."
+    ],
+    "learning": "Rendre les choix techniques Android accessibles aux débutants.",
+    "limits": "Le portail et certains chapitres disposent encore de README minimaux ; la série n’est pas terminée.",
+    "related": [
+      "unknown-sources",
+      "google-detox",
+      "first-apk"
+    ]
+  },
+  {
+    "slug": "unknown-sources",
+    "name": "UnknownSources",
+    "repo": "UnknownSources",
+    "category": "guides",
+    "status": "En préparation",
+    "stack": [
+      "Android",
+      "Documentation"
+    ],
+    "summary": "Chapitre 01 : comprendre ce que signifie une source inconnue sur Android.",
+    "context": "Premier chapitre de Outside the Store.",
+    "details": [
+      "Présentation du sujet et dépôt public."
+    ],
+    "learning": "Comprendre les mécanismes d’autorisation d’installation.",
+    "limits": "Le README de la branche principale est minimal ; aucun guide complet n’est revendiqué.",
+    "related": [
+      "outside-the-store",
+      "google-detox"
+    ]
+  },
+  {
+    "slug": "google-detox",
+    "name": "GoogleDetox",
+    "repo": "GoogleDetox",
+    "category": "guides",
+    "status": "Guide technique",
+    "stack": [
+      "Android",
+      "Python",
+      "ADB"
+    ],
+    "summary": "Chapitre 02 : comprendre les réglages de confidentialité Android sans root.",
+    "context": "Guide bilingue consacré aux réglages Google, avec checklist et outils facultatifs.",
+    "details": [
+      "Documentation française et anglaise.",
+      "Checklist et toolkit téléchargeable depuis le dépôt.",
+      "ADB facultatif ; conservation des fonctions essentielles de sécurité."
+    ],
+    "learning": "Apprendre à distinguer services indispensables et options facultatives.",
+    "limits": "Les réglages varient selon les appareils ; aucune suppression générale de services essentiels n’est recommandée.",
+    "related": [
+      "outside-the-store",
+      "first-apk"
+    ]
+  },
+  {
+    "slug": "first-apk",
+    "name": "FirstAPK",
+    "repo": "FirstAPK",
+    "category": "guides",
+    "status": "En préparation",
+    "stack": [
+      "Android",
+      "APK"
+    ],
+    "summary": "Chapitre 03 : apprendre à trouver, vérifier et installer un APK officiel.",
+    "context": "Le dépôt annonce un guide pour APK, XAPK et paquets fractionnés.",
+    "details": [
+      "Objectif : trouver une source officielle, installer et retirer l’autorisation temporaire."
+    ],
+    "learning": "Comprendre les risques et les contrôles avant installation.",
+    "limits": "README minimal sur main ; le guide complet n’est pas encore confirmé.",
+    "related": [
+      "outside-the-store",
+      "unknown-sources",
+      "google-detox"
+    ]
+  },
+  {
+    "slug": "vagrant-learning",
+    "name": "Vagrant Learning",
+    "repo": "vagrant-leaning",
+    "category": "infra",
+    "status": "En préparation",
+    "stack": [
+      "Vagrant",
+      "Virtualisation"
+    ],
+    "summary": "Dépôt d’apprentissage de Vagrant et de la virtualisation reproductible.",
+    "context": "Expérimentation autour des environnements de développement et des machines virtuelles.",
+    "details": [
+      "Dépôt public consacré à l’apprentissage de Vagrant."
+    ],
+    "learning": "Comprendre le provisionnement reproductible.",
+    "limits": "Le README actuel ne documente pas encore un laboratoire complet.",
+    "related": [
+      "cloud-project-k3s",
+      "docker-network-toolkit"
     ]
   }
 ]
