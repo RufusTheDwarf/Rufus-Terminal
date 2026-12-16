@@ -45,9 +45,31 @@ class CatalogueTests(unittest.TestCase):
                    "downloads": [{"asset": "app.exe"}, {"asset": "SHA256SUMS.txt"}]}
         actual = {"tag_name": "v1.0", "draft": False, "published_at": "2026-12-16T12:00:00Z",
                   "assets": [{"name": "app.exe"}]}
-        with patch("sync_github.fetch_json", return_value=actual):
+        with patch("sync_github.fetch_json", return_value=[actual]):
             report = audit_releases([project], [repository("App")], "RufusTheDwarf")
         self.assertEqual(report[0]["issues"], ["Missing assets: SHA256SUMS.txt"])
+
+    def test_new_release_and_drafts(self):
+        releases = [{"draft": True, "tag_name": "internal"},
+                    {"tag_name": "v2", "published_at": "2026-12-16T12:00:00Z"}]
+        with patch("sync_github.fetch_json", return_value=releases):
+            rows = audit_releases([{"repo": "App"}], [repository("App")], "RufusTheDwarf")
+        self.assertEqual([row["tag"] for row in rows], ["v2"])
+        self.assertTrue(rows[0]["issues"])
+
+    def test_changed_release(self):
+        project = {"repo": "App", "release": {"tag": "v1", "published": "2026-12-16T12:00:00Z"},
+                   "downloads": [{"asset": "file.exe", "size": 1, "sha256": "0" * 64}]}
+        actual = {"tag_name": "v1", "published_at": project["release"]["published"],
+                  "assets": [{"name": "file.exe", "size": 2}]}
+        with patch("sync_github.fetch_json", return_value=[actual]):
+            rows = audit_releases([project], [repository("App")], "RufusTheDwarf")
+        self.assertEqual(rows[0]["issues"], ["Asset metadata changed: file.exe"])
+
+    def test_archived_repository(self):
+        remote = repository("Old")
+        remote["archived"] = True
+        self.assertEqual(compare([{"repo": "Old"}], [remote])["status_changes"], ["Old"])
 
     def test_empty_catalogue(self):
         report = compare([], [])

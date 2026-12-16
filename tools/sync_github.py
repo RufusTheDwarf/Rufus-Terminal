@@ -63,6 +63,9 @@ def compare(projects, repositories):
             "url": repo["html_url"],
             "description": repo.get("description"),
             "language": repo.get("language"),
+            "license": (repo.get("license") or {}).get("spdx_id"),
+            "homepage": repo.get("homepage"),
+            "documentation": repo["html_url"] + "#readme",
             "pushed_at": repo.get("pushed_at"),
             "archived": bool(repo.get("archived")),
             "fork": bool(repo.get("fork")),
@@ -73,7 +76,13 @@ def compare(projects, repositories):
             unlisted_forks.append(entry)
         else:
             missing.append(entry)
+    changes = []
+    for entry in matched:
+        current = catalogue[entry["repo"].casefold()]
+        if entry["fork"] or entry["archived"] != current.get("archived", False):
+            changes.append(entry["repo"])
     return {
+        "status_changes": changes,
         "public_count_excluding_profile": len(public),
         "catalogue_count": len(catalogue),
         "new_public_repositories": missing,
@@ -86,40 +95,74 @@ def compare(projects, repositories):
 
 
 
+def review_release(project, release, actual):
+    """Check names, hashes, exact publication time and download target."""
+    issues = []
+    tag = release["tag"]
+    if actual.get("draft") or not actual.get("published_at"):
+        issues.append("Release is not publicly published")
+    elif (actual["published_at"] != release.get("published") if "published" in release
+          else actual["published_at"][:10] != release.get("date")):
+        issues.append("Publication date changed")
+    if actual.get("tag_name") != tag:
+        issues.append("Release tag mismatch")
+    if bool(actual.get("prerelease")) != bool(release.get("prerelease")):
+        issues.append("Pre-release status changed")
+    assets = {a["name"]: a for a in actual.get("assets", [])}
+    files = project.get("downloads", []) if release is project["release"] else []
+    expected = {a["asset"] for a in files} | set(release.get("assets", []))
+    if expected - assets.keys():
+        issues.append("Missing assets: " + ", ".join(sorted(expected - assets.keys())))
+    if assets.keys() - expected:
+        issues.append("Unreviewed assets: " + ", ".join(sorted(assets.keys() - expected)))
+    for file in files:
+        name = file["asset"]
+        if name in assets and "sha256" in file:
+            row = assets[name]
+            if (row.get("size") != file["size"] or row.get("digest") != "sha256:" + file["sha256"]
+                    or row.get("browser_download_url") !=
+                    f"https://github.com/RufusTheDwarf/{project['repo']}/releases/download/{tag}/{name}"):
+                issues.append(f"Asset metadata changed: {name}")
+    return issues
+
+
 def audit_releases(projects, repositories, owner, token=None):
-    """Check explicitly curated releases and assets without changing the catalogue."""
+    """Include older tags and flag newly published releases even for unlisted software."""
     available = {r["name"].casefold(): r for r in repositories}
     results = []
     for p in projects:
-        release = p.get("release")
-        if not release or p["repo"].casefold() not in available:
+        public = available.get(p["repo"].casefold())
+        if not public or public.get("fork"):
             continue
-        repo_name = available[p["repo"].casefold()]["name"]
-        tag = release["tag"]
-        if not re.fullmatch(r"[A-Za-z0-9_.-]+", repo_name) or not re.fullmatch(r"[A-Za-z0-9_.-]+", tag):
-            raise ValueError("Invalid repository or release tag")
-        url = f"https://api.github.com/repos/{owner}/{repo_name}/releases/tags/{tag}"
-        try:
-            actual = fetch_json(url, token)
-        except HTTPError as error:
-            if error.code != 404:
-                raise
-            results.append({"repo": repo_name, "tag": tag, "issues": ["Release not found"]})
-            continue
-        issues = []
-        if actual.get("draft") or not actual.get("published_at"):
-            issues.append("Release is not publicly published")
-        elif actual["published_at"][:10] != release.get("date"):
-            issues.append("Publication date changed")
-        if actual.get("tag_name") != tag:
-            issues.append("Release tag mismatch")
-        assets = {a["name"] for a in actual.get("assets", [])}
-        missing_assets = sorted({a["asset"] for a in p.get("downloads", [])} - assets)
-        if missing_assets:
-            issues.append("Missing assets: " + ", ".join(missing_assets))
-        results.append({"repo": repo_name, "tag": tag, "issues": issues,
-                        "published_at": actual.get("published_at"),
-                        "assets": sorted(assets)})
+        repo_name = public["name"]
+        if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", repo_name):
+            raise ValueError("Invalid repository")
+        known = {r["tag"]: r for r in [p.get("release"), *p.get("previous", [])] if r}
+        remote = {}
+        page = 1
+        while True:
+            url = f"https://api.github.com/repos/{owner}/{repo_name}/releases?per_page=100&page={page}"
+            batch = fetch_json(url, token)
+            if not isinstance(batch, list):
+                raise ValueError("Unexpected release response")
+            for actual in batch:
+                if not actual.get("draft") and actual.get("published_at"):
+                    remote[actual["tag_name"]] = actual
+            if len(batch) < 100:
+                break
+            page += 1
+        for tag in sorted(known.keys() | remote.keys()):
+            actual = remote.get(tag, {})
+            if tag not in remote:
+                issues = ["Release not found"]
+            elif tag not in known:
+                issues = ["New release for review"]
+            else:
+                issues = review_release(p, known[tag], actual)
+            results.append({"repo": repo_name, "tag": tag, "issues": issues,
+                            "published_at": actual.get("published_at"),
+                            "assets": [{key: a.get(key) for key in ("name", "size", "digest", "browser_download_url")}
+                                       for a in actual.get("assets", [])]})
     return results
 
 
@@ -148,13 +191,15 @@ def main():
     print(f"Public projects: {report['public_count_excluding_profile']}; catalogue: {report['catalogue_count']}")
     for repo in report["new_public_repositories"]:
         print(f"New public repository: {repo['repo']}")
+    for name in report["status_changes"]:
+        print(f"Review archive or fork status: {name}")
     for name in report["catalogue_entries_not_in_public_listing"]:
         print(f"Review availability of catalogue entry: {name}")
     for release in report.get("release_audit", []):
         for issue in release["issues"]:
             print(f'Review {release["repo"]} {release["tag"]}: {issue}')
     print(f"Report: {args.output}")
-    issues = any(r["issues"] for r in report.get("release_audit", []))
+    issues = report["status_changes"] or any(r["issues"] for r in report.get("release_audit", []))
     return 2 if report["new_public_repositories"] or report["catalogue_entries_not_in_public_listing"] or issues else 0
 
 
