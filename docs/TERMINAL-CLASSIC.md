@@ -1,25 +1,25 @@
 # Terminal Classic
 
-A visual refresh inspired by personal websites and software directories from the 2000s. The default appearance is white, with neutral grey panels, blue links and an original retro computer icon. Night Forest remains available as an optional theme.
+The `terminal-classic` branch develops the personal portal under the existing `0.9.0-dev` label. No public release, production configuration change or merge is part of this work.
 
-The existing static Python generator, public routes, catalogue, browser terminal and lab are preserved. Downloads point to official GitHub releases. Changes are reviewed on `terminal-classic` before any merge or deployment.
+## From the previous branch to this one
 
-## Implementation
+The first pass added a compact directory above the existing portfolio layout. Its homepage offered two software tables, large project features and several kinds of headings. A reader had to pass the first directory to find much of the personal site. The new homepage brings dated links, a single file table, the journal and project activity together. Long explanations live on their own pages.
 
-- White Classic appearance by default, with two optional historical themes.
-- Original CRT computer SVG; compact navigation, sidebar, tables and panels.
-- Curated release metadata in `src/projects.json`, pinned GitHub release assets and original routes retained.
-- Six public educational and documentation entries added; unrelated forks excluded.
-- Authentic Flash Archive v0.1.0 screenshots sourced from its tagged repository.
-- Build with `python tools/build.py`; validate with `python tools/check.py`, `python tools/test_sync_github.py`, `python tools/browser_check.py` and `python tools/lab_check.py`.
-- Version `0.9.0-dev` is a development label, not a published release.
+The small CRT, blue floppy and alpine radio mast identify the site. The heading, local search, menu and page directory stay in familiar positions. A journal entry can use a reading column, a file sheet can use a table and the workspace can use the whole frame. Classic starts on white regardless of the device appearance. Night Forest and Daylight Paper retain their own artwork, typography and palette in the footer selector. The old moving background and its pause switch have been retired.
 
-The browser terminal remains simulated. No hosting or CSP change is required. The release page distinguishes software licensing from third-party game rights and checksums from executable signatures.
+## Routes and scope
 
-## Maintenance
+- The primary download index is `/telechargements/`. The old `/apps/` remains a functional, unindexed list by purpose. Neither the RUX nor Flash Archive detail URL changed. The older RUX aliases still have 301 rules.
+- News and both RSS feeds follow reviewed dates. Year headings appear automatically. The archives list the earlier RUX release and historical site notes. No repository marked archived appeared among the 24 reviewed projects.
+- The catalogue now includes RUX alongside the other projects. A project may have a second subject such as networking or Android. The local search page is also a readable index with scripting off.
+- The webmaster's own notes remain separate from the technical log. The existing journal prose was retained. A new worked guide explains how to check a downloaded file.
+- The experimental workspace and the homepage navigation terminal serve different purposes. The workspace worker implementation and CSP were left intact.
 
-`python tools/sync_github.py --check-releases` audits the curated public tags and assets; unlisted forks are reported separately. The review workflow builds the static pages and runs static checks, Chromium tests and the local lab checks. It is scoped to `terminal-classic`; it does not deploy.
+## Personal-web features
 
-## Validation record
+A reusable 88 × 31 button and an HTML example live at `/liens/#bouton`. A visitor can read feeds without signing up. The site has no visitor counter, cookie banner or advertising scripts.
 
-The full review run [49811968770](https://github.com/RufusTheDwarf/Rufus-Terminal/actions/runs/49811968770) succeeded: 34 HTML documents, 33 indexable URLs, 24 projects, 1,074 internal references, five catalogue unit tests, 510 browser page/theme/viewport checks, and lab isolation and functionality tests. The run produced a preview artifact for Classic, Night Forest and Daylight Paper. After generating the checked-in pages, the workflow was reduced to read-only validation; it now fails if the generated `public/` tree differs from the committed output. No deployment was performed.
+A guestbook would require moderation, notifications and a policy for abusive or personal submissions. GitHub Issues would require a GitHub account and would mix visitors' messages with bug reports. A dedicated opt-in venue with a named moderator could be reviewed later. A reciprocal links section should wait for real agreements. No messages, counts or partners are seeded.
+
+See [design decisions](design/DESIGN-GUIDELINES.md), [data maintenance](CONTENT-GUIDE.md) and [validation evidence](VALIDATION.md).
