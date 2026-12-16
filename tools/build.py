@@ -334,7 +334,7 @@ def software_table():
         link = (f'<a href="{e(repo(p))}/releases/download/{e(r["tag"])}/{e(primary["asset"])}">Télécharger</a>' if primary else f'<a href="{e(release_url(p))}">Release</a>')
         state = 'Alpha' if r.get('prerelease') else 'Publié'
         rows.append(f'<tr><td><a href="{href(p)}">{e(p["name"])}</a></td><td>{e(r["tag"])}</td><td>{e(r["platform"])}</td><td>{state}</td><td>{link}</td></tr>')
-    return '<div class="classic-table-wrap"><table class="classic-table"><thead><tr><th scope="col">Logiciel</th><th scope="col">Version</th><th scope="col">Plateforme</th><th scope="col">État</th><th scope="col">Accès</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
+    return '<div class="classic-table-wrap" role="region" aria-label="Répertoire des téléchargements" tabindex="0"><table class="classic-table"><caption class="visually-hidden">Versions publiques et téléchargements</caption><thead><tr><th scope="col">Logiciel</th><th scope="col">Version</th><th scope="col">Plateforme</th><th scope="col">État</th><th scope="col">Accès</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
 
 
 def release_panel(p):
@@ -364,14 +364,13 @@ def classic_intro():
     r = p['release']
     sidebar = (ROOT / 'src/classic-sidebar.html').read_text(encoding='utf-8')
     return f'''    <div class="classic-home" id="accueil">
-{sidebar}
-      <div>
+      <div class="classic-main">
         <h1 id="hero-title">Terminal, le site personnel de Rufus</h1>
         <p>Étudiant en informatique et développeur indépendant. Logiciels, laboratoires, jeux, guides et notes de développement.</p>
         <section class="classic-panel">
           <h2>Dernières actualités</h2>
           <div class="classic-panel-body classic-release">
-            <img src="/assets/classic-computer.svg" alt="" width="90" height="90">
+            <img src="/assets/flash-logo.svg" alt="" width="90" height="90">
             <div>
               <p class="classic-date"><time datetime="{e(r['date'])}">16 décembre 2026</time> / Publication</p>
               <h3><a href="{href(p)}">{e(p['name'])} {e(r['tag'])}</a></h3>
@@ -385,6 +384,7 @@ def classic_intro():
           <div class="classic-panel-body">{software_table()}<p><a href="/apps/">Toutes les applications</a> · <a href="/projets/">Catalogue complet</a></p></div>
         </section>
       </div>
+{sidebar}
     </div>'''
 
 
@@ -704,7 +704,7 @@ def main():
     (PUBLIC / 'assets').mkdir(exist_ok=True)
     # Update generated pages in place. The checker detects obsolete project pages;
     # remove them explicitly when deleting an entry from the catalogue.
-    for name in ('style.css', 'site.js', 'theme.js', 'forest-terminal.svg', 'day-terminal.svg', 'ambient-map.svg', 'rux-diagram.svg', 'lab.css', 'lab.js', 'classic-computer.svg', 'flash-header.svg', 'flash-launcher.png', 'flash-setup.png'):
+    for name in ('style.css', 'site.js', 'theme.js', 'forest-terminal.svg', 'day-terminal.svg', 'ambient-map.svg', 'rux-diagram.svg', 'lab.css', 'lab.js', 'classic-computer.svg', 'flash-header.svg', 'flash-logo.svg', 'flash-launcher.png', 'flash-setup.png'):
         shutil.copyfile(ROOT / 'src' / name, PUBLIC / 'assets' / name)
     # Self-hosted fonts (SIL OFL): the CSP only allows font-src 'self'.
     (PUBLIC / 'assets/fonts').mkdir(exist_ok=True)

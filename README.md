@@ -88,7 +88,7 @@ The 24 entries below are a curated snapshot, not a live GitHub API feed. Status 
 | [RUX NetMap](https://terminal.rutsumello.workers.dev/apps/rux-netmap/) | Windows IPv4 inventory, map and exports | Published Windows application | [Source](https://github.com/RufusTheDwarf/Rux-NetMap) |
 | [SkyConnect-DB](https://terminal.rutsumello.workers.dev/projets/skyconnect-db/) | Airport relational database engineering with MySQL and MERISE | In development | [Source](https://github.com/RufusTheDwarf/SkyConnect-DB) |
 | [NetRecon Lab](https://terminal.rutsumello.workers.dev/projets/netrecon-lab/) | Authorized network audit and infrastructure preparation | In preparation | [Source](https://github.com/RufusTheDwarf/NetRecon-Lab) |
-| [Mission SQL Cinéma](https://terminal.rutsumello.workers.dev/projets/sql-server-project/) | Cinema-themed relational database exercises and Flask interface | Educational project | [Source](https://github.com/RufusTheDwarf/SQL_Server_project) |
+| [Mission SQL Cinéma](https://terminal.rutsumello.workers.dev/projets/sql-server-project/) | Cinema-themed relational database exercises and Flask interface | Alpha archive | [Source](https://github.com/RufusTheDwarf/SQL_Server_project) |
 | [Couteau Suisse](https://terminal.rutsumello.workers.dev/projets/couteau-suisse/) | Windows console toolkit for Morse, base conversion and Unicode steganography | v1.0.0 published | [Source](https://github.com/RufusTheDwarf/CouteauSuisse) |
 | [Chococoa Web](https://terminal.rutsumello.workers.dev/projets/chococoa-web/) | French multi-page chocolate-themed website | Web project | [Source](https://github.com/RufusTheDwarf/chococoa-web) |
 | [Rufus Terminal](https://terminal.rutsumello.workers.dev/projets/rufus-terminal/) | Static developer portfolio and technical project catalogue | v0.9.0-dev | [Source](https://github.com/RufusTheDwarf/Rufus-Terminal) |
@@ -100,12 +100,12 @@ The 24 entries below are a curated snapshot, not a live GitHub API feed. Status 
 | [Minecraft Server](https://terminal.rutsumello.workers.dev/projets/minecraft-server/) | Guide to Minecraft Java hosting and management | Guide | [Source](https://github.com/RufusTheDwarf/Minecraft-Server) |
 | [Git Signed Commits Windows](https://terminal.rutsumello.workers.dev/projets/git-signed-commits-windows/) | SSH commit-signing guide for Windows | Guide | [Source](https://github.com/RufusTheDwarf/git-signed-commits-windows) |
 | [Verified by Default](https://terminal.rutsumello.workers.dev/projets/verified-by-default/) | Trust and signature verification workflow for AI-assisted development | Policy guide | [Source](https://github.com/RufusTheDwarf/verified-by-default) |
-| [Obsidian AI Setup](https://terminal.rutsumello.workers.dev/projets/obsidian-ai-setup/) | Guide de configuration d’une base de connaissances locale assistée par IA. | Guide technique | [Source](https://github.com/RufusTheDwarf/obsidian-ai-setup) |
-| [Outside the Store](https://terminal.rutsumello.workers.dev/projets/outside-the-store/) | Série éducative sur l’indépendance numérique et les applications Android. | En préparation | [Source](https://github.com/RufusTheDwarf/OutsideTheStore) |
-| [UnknownSources](https://terminal.rutsumello.workers.dev/projets/unknown-sources/) | Chapitre 01 : comprendre ce que signifie une source inconnue sur Android. | En préparation | [Source](https://github.com/RufusTheDwarf/UnknownSources) |
-| [GoogleDetox](https://terminal.rutsumello.workers.dev/projets/google-detox/) | Chapitre 02 : comprendre les réglages de confidentialité Android sans root. | Guide technique | [Source](https://github.com/RufusTheDwarf/GoogleDetox) |
-| [FirstAPK](https://terminal.rutsumello.workers.dev/projets/first-apk/) | Chapitre 03 : apprendre à trouver, vérifier et installer un APK officiel. | En préparation | [Source](https://github.com/RufusTheDwarf/FirstAPK) |
-| [Vagrant Learning](https://terminal.rutsumello.workers.dev/projets/vagrant-learning/) | Dépôt d’apprentissage de Vagrant et de la virtualisation reproductible. | En préparation | [Source](https://github.com/RufusTheDwarf/vagrant-leaning) |
+| [Obsidian AI Setup](https://terminal.rutsumello.workers.dev/projets/obsidian-ai-setup/) | Guide to a local-first AI-assisted knowledge base | Technical guide | [Source](https://github.com/RufusTheDwarf/obsidian-ai-setup) |
+| [Outside the Store](https://terminal.rutsumello.workers.dev/projets/outside-the-store/) | Educational series about Android and digital independence | In preparation | [Source](https://github.com/RufusTheDwarf/OutsideTheStore) |
+| [UnknownSources](https://terminal.rutsumello.workers.dev/projets/unknown-sources/) | Chapter 01: understanding unknown sources on Android | In preparation | [Source](https://github.com/RufusTheDwarf/UnknownSources) |
+| [GoogleDetox](https://terminal.rutsumello.workers.dev/projets/google-detox/) | Chapter 02: Android privacy settings without root | Technical guide | [Source](https://github.com/RufusTheDwarf/GoogleDetox) |
+| [FirstAPK](https://terminal.rutsumello.workers.dev/projets/first-apk/) | Chapter 03: finding, verifying and installing an official APK | In preparation | [Source](https://github.com/RufusTheDwarf/FirstAPK) |
+| [Vagrant Learning](https://terminal.rutsumello.workers.dev/projets/vagrant-learning/) | Vagrant and reproducible virtual environments | In preparation | [Source](https://github.com/RufusTheDwarf/vagrant-leaning) |
 
 <a id="04--site-map"></a>
 <h2 align="center">Site map // Navigation and routes</h2>
@@ -127,7 +127,7 @@ The 24 entries below are a curated snapshot, not a live GitHub API feed. Status 
 | [`/lab/`](https://terminal.rutsumello.workers.dev/lab/) | Temporary browser workspace |
 | `404.html` | Custom error page (excluded from sitemap) |
 
-Nine main pages plus eighteen detail pages form the **27 indexable URLs**. The custom error document brings the total to **28 HTML files**.
+Nine main pages plus twenty-four detail pages form **33 indexable URLs**. The custom error document brings the total to **34 HTML files**.
 
 <a id="05--architecture"></a>
 <h2 align="center">Architecture // How the site is built</h2>
@@ -170,7 +170,7 @@ Node.js is used for optional syntax checking and Wrangler tooling, not for servi
 Rufus-Terminal/
 ├── .github/workflows/
 │   ├── quality.yml                # Build and quality checks
-│   └── catalogue.yml              # Public repository audit
+│   └── terminal-classic.yml       # Review-branch validation
 ├── .vscode/settings.json
 ├── docs/readme/                   # README SVG illustrations
 ├── public/                        # Generated, deployable website
@@ -232,7 +232,7 @@ Rufus-Terminal/
 └── README.md
 ```
 
-This tree shows the main files in v0.8.0. The source and published copies of CSS/JS must remain synchronized through the generator.
+This tree shows the main source structure. The source and published copies of CSS/JS must remain synchronized through the generator.
 
 <a id="08--getting-started"></a>
 <h2 align="center">Getting started // Run the site locally</h2>
@@ -298,7 +298,7 @@ VS Code: `Shift+Alt+F` formats the active file and `Alt+Z` toggles word wrap. Ed
 
 ### Catalogue audit
 
-The read-only workflow `catalogue.yml` runs each Monday at 06:25 UTC and can be started manually. It checks public repositories, excluding the profile repository, and produces a JSON report. It does not create commits or publish content. New repositories and entries no longer publicly visible cause exit code 2, so the discrepancy is visible in Actions. Review the report, update the editorial catalogue, regenerate and sign the change locally.
+Run the read-only catalogue audit locally with `python tools/sync_github.py --check-releases`. It excludes the profile repository, reports unlisted forks separately, and checks explicitly curated release tags, dates and assets. New non-fork repositories, missing catalogue entries or release discrepancies cause exit code 2. The report never changes the source catalogue.
 
 ```powershell
 py tools/sync_github.py --output github-catalogue-report.json
@@ -306,7 +306,7 @@ py tools/build.py
 py tools/check.py
 ```
 
-The report also includes the last push timestamp and archived status of matching public repositories. A matching name does not prove that the editorial description is current. Review significant releases and README changes separately.
+The report also includes the last push timestamp and archived status of matching public repositories. A matching name does not prove that the editorial description is current. Review editorial descriptions and new releases separately.
 
 <a id="10--cloudflare-deployment"></a>
 <h2 align="center">Cloudflare deployment // Publish static assets</h2>
@@ -364,9 +364,9 @@ Technical SEO improves discoverability; it does not guarantee crawling, indexing
 | Check | Recorded result |
 |---|---|
 | Static generator | 24 indexable pages + one error page |
-| Static checker | 25 HTML pages, 18 project pages, 598 internal references |
+| Static checker | Run `python tools/check.py` against the generated tree |
 | JavaScript syntax | Passed |
-| Isolated Chromium rendering | 250 page/viewport/theme combinations; no horizontal overflow |
+| Isolated Chromium rendering | Classic, Night Forest and Daylight Paper across five viewport widths |
 | Catalogue and terminal | Search, filters, help, history and safe text rendering passed |
 | No-JS catalogue | Passed |
 

@@ -56,6 +56,7 @@ def compare(projects, repositories):
     public = {repo["name"].casefold(): repo for repo in repositories}
     missing = []
     matched = []
+    unlisted_forks = []
     for key, repo in sorted(public.items()):
         entry = {
             "repo": repo["name"],
@@ -66,11 +67,17 @@ def compare(projects, repositories):
             "archived": bool(repo.get("archived")),
             "fork": bool(repo.get("fork")),
         }
-        (matched if key in catalogue else missing).append(entry)
+        if key in catalogue:
+            matched.append(entry)
+        elif entry["fork"]:
+            unlisted_forks.append(entry)
+        else:
+            missing.append(entry)
     return {
         "public_count_excluding_profile": len(public),
         "catalogue_count": len(catalogue),
         "new_public_repositories": missing,
+        "unlisted_public_forks": unlisted_forks,
         "catalogue_entries_not_in_public_listing": [
             catalogue[key]["repo"] for key in sorted(catalogue.keys() - public.keys())
         ],
@@ -78,9 +85,48 @@ def compare(projects, repositories):
     }
 
 
+
+def audit_releases(projects, repositories, owner, token=None):
+    """Check explicitly curated releases and assets without changing the catalogue."""
+    available = {r["name"].casefold(): r for r in repositories}
+    results = []
+    for p in projects:
+        release = p.get("release")
+        if not release or p["repo"].casefold() not in available:
+            continue
+        repo_name = available[p["repo"].casefold()]["name"]
+        tag = release["tag"]
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+", repo_name) or not re.fullmatch(r"[A-Za-z0-9_.-]+", tag):
+            raise ValueError("Invalid repository or release tag")
+        url = f"https://api.github.com/repos/{owner}/{repo_name}/releases/tags/{tag}"
+        try:
+            actual = fetch_json(url, token)
+        except HTTPError as error:
+            if error.code != 404:
+                raise
+            results.append({"repo": repo_name, "tag": tag, "issues": ["Release not found"]})
+            continue
+        issues = []
+        if actual.get("draft") or not actual.get("published_at"):
+            issues.append("Release is not publicly published")
+        elif actual["published_at"][:10] != release.get("date"):
+            issues.append("Publication date changed")
+        if actual.get("tag_name") != tag:
+            issues.append("Release tag mismatch")
+        assets = {a["name"] for a in actual.get("assets", [])}
+        missing_assets = sorted({a["asset"] for a in p.get("downloads", [])} - assets)
+        if missing_assets:
+            issues.append("Missing assets: " + ", ".join(missing_assets))
+        results.append({"repo": repo_name, "tag": tag, "issues": issues,
+                        "published_at": actual.get("published_at"),
+                        "assets": sorted(assets)})
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "github-catalogue-report.json")
+    parser.add_argument("--check-releases", action="store_true", help="Validate curated release tags, dates and assets")
     args = parser.parse_args()
     site = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
     projects = json.loads((ROOT / "src/projects.json").read_text(encoding="utf-8"))
@@ -90,7 +136,11 @@ def main():
             or not re.fullmatch(r"[A-Za-z0-9-]+", owner)):
         parser.error("site.json github must be a GitHub user profile URL")
     try:
-        report = compare(projects, public_repositories(owner, os.getenv("GITHUB_TOKEN")))
+        token = os.getenv("GITHUB_TOKEN")
+        repositories = public_repositories(owner, token)
+        report = compare(projects, repositories)
+        if args.check_releases:
+            report["release_audit"] = audit_releases(projects, repositories, owner, token)
     except (HTTPError, URLError, TimeoutError, ValueError, KeyError) as error:
         parser.exit(1, f"GitHub catalogue check failed: {error}\n")
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -100,8 +150,12 @@ def main():
         print(f"New public repository: {repo['repo']}")
     for name in report["catalogue_entries_not_in_public_listing"]:
         print(f"Review availability of catalogue entry: {name}")
+    for release in report.get("release_audit", []):
+        for issue in release["issues"]:
+            print(f'Review {release["repo"]} {release["tag"]}: {issue}')
     print(f"Report: {args.output}")
-    return 2 if report["new_public_repositories"] or report["catalogue_entries_not_in_public_listing"] else 0
+    issues = any(r["issues"] for r in report.get("release_audit", []))
+    return 2 if report["new_public_repositories"] or report["catalogue_entries_not_in_public_listing"] or issues else 0
 
 
 if __name__ == "__main__":

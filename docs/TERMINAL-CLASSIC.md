@@ -15,3 +15,7 @@ The existing static Python generator, public routes, catalogue, browser terminal
 - Version `0.9.0-dev` is a development label, not a published release.
 
 The browser terminal remains simulated. No hosting or CSP change is required. The release page distinguishes software licensing from third-party game rights and checksums from executable signatures.
+
+## Maintenance
+
+`python tools/sync_github.py --check-releases` audits the curated public tags and assets; unlisted forks are reported separately. The review workflow builds the static pages and runs static checks, Chromium tests and the local lab checks. It is scoped to `terminal-classic`; it does not deploy.

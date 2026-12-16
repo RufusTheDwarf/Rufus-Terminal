@@ -1,7 +1,7 @@
 """Offline tests for catalogue comparison and API pagination."""
 import unittest
 from unittest.mock import patch
-from sync_github import compare, public_repositories
+from sync_github import audit_releases, compare, public_repositories
 
 
 def repository(name, *, private=False, owner="RufusTheDwarf"):
@@ -32,6 +32,22 @@ class CatalogueTests(unittest.TestCase):
         self.assertEqual(len(result), 98)
         self.assertEqual(fetch.call_count, 2)
         self.assertEqual(result[-1]["name"], "last")
+
+    def test_unlisted_fork_is_separate(self):
+        fork = repository("Fork")
+        fork["fork"] = True
+        report = compare([], [fork, repository("Own")])
+        self.assertEqual([r["repo"] for r in report["unlisted_public_forks"]], ["Fork"])
+        self.assertEqual([r["repo"] for r in report["new_public_repositories"]], ["Own"])
+
+    def test_release_asset_validation(self):
+        project = {"repo": "App", "release": {"tag": "v1.0", "date": "2026-12-16"},
+                   "downloads": [{"asset": "app.exe"}, {"asset": "SHA256SUMS.txt"}]}
+        actual = {"tag_name": "v1.0", "draft": False, "published_at": "2026-12-16T12:00:00Z",
+                  "assets": [{"name": "app.exe"}]}
+        with patch("sync_github.fetch_json", return_value=actual):
+            report = audit_releases([project], [repository("App")], "RufusTheDwarf")
+        self.assertEqual(report[0]["issues"], ["Missing assets: SHA256SUMS.txt"])
 
     def test_empty_catalogue(self):
         report = compare([], [])
