@@ -72,7 +72,7 @@
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 body { margin: 0; background: var(--bg); color: var(--text); font: .8125rem/1.48 var(--font); overflow-wrap: anywhere }
-.site { max-width: 1280px; margin: 9px auto; background: var(--surface); border: 1px solid var(--line) }
+.site { max-width: 1440px; margin: 9px auto; background: var(--surface); border: 1px solid var(--line) }
 a { color: var(--link); text-decoration: underline }
 a:visited { color: var(--visited) }
 a:hover, a:focus { color: var(--hover) }
