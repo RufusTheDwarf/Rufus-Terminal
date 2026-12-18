@@ -4,6 +4,7 @@ on:
     branches: [terminal-classic]
     paths:
       - 'src/**'
+      - 'public/**'
       - 'tools/**'
       - 'site.json'
       - '.github/workflows/terminal-classic.yml'
