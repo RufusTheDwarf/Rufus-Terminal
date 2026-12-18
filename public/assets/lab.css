@@ -4,12 +4,10 @@
 }
 .workspace {
   display: grid;
-  grid-template-columns: minmax(145px, 12rem) minmax(0, 1fr);
+  grid-template-columns: minmax(150px, 12rem) minmax(0, 1fr);
   border: 1px solid var(--line);
   background: var(--surface);
-  min-height: 35rem;
-  border-radius: 14px;
-  box-shadow: var(--shadow);
+  min-height: 27rem;
   overflow: hidden;
   font: .9rem/1.5 var(--mono);
 }
@@ -40,7 +38,7 @@
 .work-dock button {
   width: 100%;
   text-align: left;
-  margin-bottom: .35rem;
+  margin-bottom: .27rem;
   border-color: transparent;
   background: transparent;
 }
@@ -51,9 +49,9 @@
 }
 .work-dock button span {
   display: inline-block;
-  width: 5ch;
+  width: 3ch;
   white-space: nowrap;
-  margin-right: .35rem;
+  margin-right: .27rem;
 }
 .work-area {
   min-width: 0;
@@ -126,7 +124,7 @@
   outline: 2px solid var(--green);
 }
 .shell-screen {
-  min-height: 17rem;
+  min-height: 13rem;
   max-height: 28rem;
   overflow: auto;
   white-space: pre-wrap;

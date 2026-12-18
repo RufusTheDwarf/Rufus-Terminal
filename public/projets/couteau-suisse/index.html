@@ -1,215 +1,85 @@
 <!doctype html>
 <html lang="fr-CH">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#131915">
-  <meta name="color-scheme" content="dark light">
-  <meta name="author" content="RufusTheDwarf">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <title>Couteau Suisse | Terminal</title>
-  <meta name="description" content="Une boîte à outils console regroupant conversion Morse, conversions numériques et stéganographie textuelle Unicode.">
-  <link rel="canonical" href="https://terminal.rutsumello.workers.dev/projets/couteau-suisse/">
-  <meta property="og:url" content="https://terminal.rutsumello.workers.dev/projets/couteau-suisse/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="fr_CH">
-  <meta property="og:site_name" content="Terminal">
-  <meta property="og:title" content="Couteau Suisse | Terminal">
-  <meta property="og:description" content="Une boîte à outils console regroupant conversion Morse, conversions numériques et stéganographie textuelle Unicode.">
-  <meta property="og:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Terminal : portfolio informatique de RufusTheDwarf">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Couteau Suisse | Terminal">
-  <meta name="twitter:description" content="Une boîte à outils console regroupant conversion Morse, conversions numériques et stéganographie textuelle Unicode.">
-  <meta name="twitter:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
-  <meta name="twitter:image:alt" content="Identité visuelle Terminal">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/theme.js"></script>
-  <link rel="stylesheet" href="/assets/style.css">
-  <script src="/assets/site.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9e9e9">
+<title>Couteau Suisse | Terminal</title>
+<meta name="description" content="Une boîte à outils console regroupant conversion Morse, conversions numériques et stéganographie textuelle Unicode.">
+<meta name="author" content="RufusTheDwarf">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://terminal.rutsumello.workers.dev/projets/couteau-suisse/">
+<meta property="og:url" content="https://terminal.rutsumello.workers.dev/projets/couteau-suisse/">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:site_name" content="Terminal">
+<meta property="og:title" content="Couteau Suisse | Terminal">
+<meta property="og:description" content="Une boîte à outils console regroupant conversion Morse, conversions numériques et stéganographie textuelle Unicode.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Terminal, le site personnel de Rufus">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Couteau Suisse | Terminal">
+<meta name="twitter:description" content="Une boîte à outils console regroupant conversion Morse, conversions numériques et stéganographie textuelle Unicode.">
+<meta name="twitter:image" content="https://terminal.rutsumello.workers.dev/assets/social-card.png">
+<meta name="twitter:image:alt" content="Terminal, le site personnel de Rufus">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://terminal.rutsumello.workers.dev/#website", "url": "https://terminal.rutsumello.workers.dev/", "name": "Terminal", "inLanguage": "fr-CH"}, {"@type": "WebPage", "url": "https://terminal.rutsumello.workers.dev/projets/couteau-suisse/", "name": "Couteau Suisse | Terminal", "description": "Une boîte à outils console regroupant conversion Morse, conversions numériques et stéganographie textuelle Unicode.", "isPartOf": {"@id": "https://terminal.rutsumello.workers.dev/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": "https://terminal.rutsumello.workers.dev/", "name": "Accueil"}, {"@type": "ListItem", "position": 2, "item": "https://terminal.rutsumello.workers.dev/telechargements/", "name": "Téléchargements"}, {"@type": "ListItem", "position": 3, "item": "https://terminal.rutsumello.workers.dev/projets/couteau-suisse/", "name": "Couteau Suisse"}]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="Terminal, actualités et journal" href="/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="Versions des logiciels" href="/logiciels.xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/site.js" defer></script>
 
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Accueil",
-          "item": "https://terminal.rutsumello.workers.dev/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Projets",
-          "item": "https://terminal.rutsumello.workers.dev/projets/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Couteau Suisse",
-          "item": "https://terminal.rutsumello.workers.dev/projets/couteau-suisse/"
-        }
-      ]
-    },
-    {
-      "@type": "WebPage",
-      "name": "Couteau Suisse",
-      "url": "https://terminal.rutsumello.workers.dev/projets/couteau-suisse/",
-      "description": "Une boîte à outils console regroupant conversion Morse, conversions numériques et stéganographie textuelle Unicode.",
-      "inLanguage": "fr-CH",
-      "isPartOf": {
-        "@id": "https://terminal.rutsumello.workers.dev/#website"
-      }
-    }
-  ]
-}
-  </script>
 </head>
-<body class="inner-page">
-  <a class="skip" href="#contenu">Aller au contenu</a>
-  <div class="ambient" aria-hidden="true">
-    <div class="ambient-map"></div>
-    <div class="ambient-grain"></div>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="site" id="haut">
+<header class="mast">
+  <a class="brand" href="/"><img src="/assets/classic-computer.svg" alt="" width="64" height="60">
+    <span>Terminal<small>Le site personnel de Rufus</small></span></a>
+  <div class="utilities">
+    <div><a class="jump" href="#rubriques">Rubriques</a> <a href="/a-propos/">Webmaster</a> · <a href="/plan-du-site/">Plan du site</a> · <a href="/aide/">Aide</a> · <a href="/rss.xml" class="feed">RSS</a></div>
+    <form action="/recherche/" role="search"><label for="portal-search">Recherche</label>
+      <input type="search" id="portal-search" name="q" maxlength="100" size="17" required>
+      <button type="submit">OK</button></form>
   </div>
-  <header class="topbar">
-    <div class="wrap">
-      <a class="brand" href="/" aria-label="Terminal, accueil"><b>/&gt;</b>Terminal<span class="brand-cursor" aria-hidden="true">_</span></a>
-      <nav class="mainnav" aria-label="Navigation principale">
-        <ul>
-          <li><a href="/">Accueil</a></li>
-          <li><a href="/a-propos/">À propos</a></li>
-          <li><a href="/projets/" aria-current="page">Projets</a></li>
-          <li><a href="/apps/">Apps</a></li>
-          <li><a href="/jeux/">Jeux</a></li>
-          <li><a href="/guides/">Guides</a></li>
-          <li><a href="/journal/">Journal</a></li>
-          <li><a href="/lab/">Atelier</a></li>
-          <li><a class="nav-external" href="https://github.com/RufusTheDwarf">GitHub</a></li>
-        </ul>
-      </nav>
-      <div class="theme-control" hidden>
-        <label class="visually-hidden" for="theme-select">Thème</label>
-        <select id="theme-select" aria-label="Thème du site">
-          <option value="auto">Auto</option>
-          <option value="dark">Nuit</option>
-          <option value="light">Jour</option>
-        </select>
-        <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false" hidden>Pause décor</button>
-      </div>
-    </div>
-  </header>
-  <main id="contenu" class="wrap">
-    <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <a href="/projets/">Projets</a> <span aria-hidden="true">›</span> <span aria-current="page">Couteau Suisse</span></nav>
-    <header class="page-heading project-hero cat-dev">
-      <p class="project-kicker"><span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Développement</span><span class="status status-live">Utilitaire console</span></p>
-      <h1>Couteau Suisse</h1>
-      <p class="lead">
-        Une boîte à outils console regroupant conversion Morse, conversions numériques et
-        stéganographie textuelle Unicode.
-      </p>
-      <div class="actions">
-          <a class="btn primary" href="https://github.com/RufusTheDwarf/CouteauSuisse"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4 1.3-4-2-5.5-2.5M14.5 21v-3.2a2.8 2.8 0 0 0-.8-2.2c2.6-.3 5.3-1.3 5.3-5.8a4.5 4.5 0 0 0-1.2-3.1 4.2 4.2 0 0 0-.1-3.1s-1-.3-3.2 1.2a11 11 0 0 0-5.8 0C6.5 3.3 5.5 3.6 5.5 3.6a4.2 4.2 0 0 0-.1 3.1 4.5 4.5 0 0 0-1.2 3.1c0 4.5 2.7 5.5 5.3 5.8a2.8 2.8 0 0 0-.8 2.2V21"/></svg> Voir le code sur GitHub</a>
-      </div>
-    </header>
-    <article class="detail-layout">
-      <div class="prose">
-        <h2>Pourquoi ce projet</h2>
-        <p>
-          Couteau Suisse réunit trois petits utilitaires dans un programme Windows en français. Un
-          menu permet de choisir une opération, de saisir les données et de revenir au menu
-          principal.
-        </p>
-        <h2>Ce qu’il y a dedans</h2>
-        <ul class="checklist">
-          <li>Conversion de texte en Morse international avec restitution sonore.</li>
-          <li>Conversions entre les bases binaire, décimale et octale.</li>
-          <li>Expérimentation de la dissimulation de texte à l’aide de caractères Unicode invisibles.</li>
-        </ul>
-        <h2>Ce que j’y apprends</h2>
-        <blockquote class="learning"><p>Concevoir des modules simples avec validation de saisie, représentation des données et interactions en ligne de commande.</p></blockquote>
-        <h2>Où ça en est</h2>
-        <p class="note">
-          La dissimulation de caractères n’est pas un chiffrement et peut être détruite par les
-          normalisations ou filtres de texte. Le Morse ne prend pas en charge tous les caractères
-          accentués.
-        </p>
-        <p class="repo-hint">La doc, les versions et la licence propres au projet sont dans <a href="https://github.com/RufusTheDwarf/CouteauSuisse">le dépôt GitHub de Couteau Suisse</a>.</p>
-      </div>
-      <aside class="sidebar" aria-label="Fiche technique">
-        <h2>En bref</h2>
-        <dl>
-          <dt>Domaine</dt><dd>Développement</dd>
-          <dt>Statut</dt><dd><span class="status status-live">Utilitaire console</span></dd>
-          <dt>Technologies</dt>
-          <dd class="chips">
-            <span class="chip">C#</span>
-            <span class="chip">.NET 9</span>
-            <span class="chip">Windows</span>
-          </dd>
-          <dt>Source</dt><dd><a href="https://github.com/RufusTheDwarf/CouteauSuisse">CouteauSuisse</a></dd>
-        </dl>
-        <a class="text-link back-link" href="/projets/">Retour au catalogue</a>
-      </aside>
-    </article>
-    <nav class="pager" aria-label="Autres projets">
-      <a class="pager-prev" href="/projets/skyconnect-db/"><small>Précédent</small><span>SkyConnect-DB</span></a>
-      <a class="pager-next" href="/projets/chococoa-web/"><small>Suivant</small><span>Chococoa Web</span></a>
-    </nav>
-    <section class="related">
-      <h2>Dans la même veine</h2>
-    <div class="feature-grid">
-      <article class="feature cat-games">
-        <div class="feature-top">
-          <span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Jeux &amp; préservation</span>
-          <span class="status status-live">RPG éducatif</span>
-        </div>
-        <h3><a href="/projets/code-quest/">Code Quest</a></h3>
-        <p class="feature-summary">
-          RPG en terminal où les connaissances informatiques deviennent une mécanique de combat et
-          de progression.
-        </p>
-        <p class="stack">Terminal · ASCII · Game design</p>
-      </article>
-      <article class="feature cat-dev">
-        <div class="feature-top">
-          <span class="cat-tag"><span class="cat-dot" aria-hidden="true"></span>Développement</span>
-          <span class="status status-live">Projet pédagogique</span>
-        </div>
-        <h3><a href="/projets/sql-server-project/">Mission SQL Cinéma</a></h3>
-        <p class="feature-summary">
-          Application pédagogique et modèle relationnel de cinéma pour pratiquer les jointures,
-          agrégations et analyses de données.
-        </p>
-        <p class="stack">SQL Server · Python · Flask · pyodbc · PowerShell</p>
-      </article>
-    </div>
-    </section>
-  </main>
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-sign">
-        <p class="footer-brand"><b>/&gt;</b>Terminal</p>
-        <p>Fait main par Rufus. Du HTML statique, un peu de Python pour le générer, aucun framework.</p>
-      </div>
-      <ul class="footer-links">
-        <li><a href="/journal/">Journal</a></li>
-        <li><a href="/devlog/">Versions du site</a></li>
-        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal">Code source</a></li>
-        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues">Signaler un problème</a></li>
-        <li><a href="https://github.com/RufusTheDwarf/Rufus-Terminal/blob/main/LICENSE">Licence</a></li>
-      </ul>
-      <p class="footer-meta">© 2026 RufusTheDwarf · v0.8.0</p>
-    </div>
-  </footer>
+</header>
+<nav class="bar" aria-label="Navigation principale"><a href="/">Accueil</a><a href="/actualites/">Actualités</a><a href="/telechargements/" aria-current="location">Téléchargements</a><a href="/projets/">Projets</a><a href="/guides/">Guides</a><a href="/jeux/">Jeux</a><a href="/journal/">Journal</a><a href="/archives/">Archives</a><a href="/lab/">Atelier</a></nav>
+<nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> &gt; <a href="/telechargements/">Téléchargements</a> &gt; Couteau Suisse</nav>
+<div class="columns">
+  <main id="contenu" tabindex="-1"><h1 id="couteau-suisse-v1.0.0">Couteau Suisse <small>v1.0.0</small></h1>
+<p class="meta">26.10.2026 · Windows · Français · MIT · Utilitaire Windows publié</p>
+<p>Une boîte à outils console regroupant conversion Morse, conversions numériques et stéganographie textuelle Unicode.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Fichiers publiés">
+<table><thead><tr><th scope="col">Édition</th><th scope="col">Télécharger sur GitHub</th><th scope="col">Taille</th></tr></thead><tbody><tr><th scope="row">couteausuisse.exe</th>
+<td><a href="https://github.com/RufusTheDwarf/CouteauSuisse/releases/download/v1.0.0/couteausuisse.exe"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>couteausuisse.exe</a></td><td>20,96 ko</td></tr></tbody></table></div>
+<p><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#warning"></use></svg> Signature Authenticode non vérifiée.</p>
+<details><summary>Empreintes SHA-256 publiées par GitHub</summary><dl class="hashes"><dt>couteausuisse.exe</dt><dd><code>c76e04b674422d6be093d355a4d3e573d104bad10b3eab79506439a1a8aa107b</code></dd></dl></details>
+<p><a href="/guides/verifier-un-fichier/">Vérifier un fichier</a> · <a href="https://github.com/RufusTheDwarf/CouteauSuisse/tree/v1.0.0">Sources de la version</a> · <a href="https://github.com/RufusTheDwarf/CouteauSuisse/releases/tag/v1.0.0">Notes de version</a> · <a href="https://github.com/RufusTheDwarf/CouteauSuisse/releases">Historique</a></p>
+<h2>Fonctionnalités</h2><p>Couteau Suisse réunit trois petits utilitaires dans un programme Windows en français. Un menu permet de choisir une opération, de saisir les données et de revenir au menu principal.</p><ul><li>Conversion de texte en Morse international avec restitution sonore.</li><li>Conversions entre les bases binaire, décimale et octale.</li><li>Expérimentation de la dissimulation de texte à l’aide de caractères Unicode invisibles.</li></ul>
+<h2>Installation</h2><p>Conservez le fichier exécutable dans le dossier de votre choix. Après vérification, ouvrez-le pour afficher le menu de la console.</p>
+<h2>Limites</h2><p>La dissimulation de caractères n’est pas un chiffrement et peut être détruite par les normalisations ou filtres de texte. Le Morse ne prend pas en charge tous les caractères accentués.</p>
+<h2>Ce que j’apprends</h2><p>Concevoir des modules simples avec validation de saisie, représentation des données et interactions en ligne de commande.</p>
+<p class="meta">Dernière mise à jour relevée sur GitHub le 07.11.2026 · <a href="https://github.com/RufusTheDwarf/CouteauSuisse">CouteauSuisse</a></p>
+<h2>À voir aussi</h2><p><a href="/projets/code-quest/">Code Quest</a> · <a href="/projets/sql-server-project/">Mission SQL Cinéma</a></p>
+<nav class="pager" aria-label="Fiches du catalogue"><a href="/projets/skyconnect-db/">‹ SkyConnect-DB</a> <a href="/projets/chococoa-web/">Chococoa Web ›</a></nav></main>
+<nav id="rubriques" aria-label="Répertoire"><div class="menu"><strong>Rubriques</strong><ul><li><a href="/telechargements/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>Logiciels</a></li><li><a href="/projets/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#folder"></use></svg>Tous les projets</a></li><li><a href="/laboratoires/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#pc"></use></svg>Laboratoires</a></li><li><a href="/guides/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#book"></use></svg>Guides pratiques</a></li><li><a href="/jeux/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#game"></use></svg>Jeux et prototypes</a></li><li><a href="/ressources/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#file"></use></svg>Ressources</a></li><li><a href="/liens/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg>Mes liens</a></li></ul></div>
+<div class="menu"><strong>Par sujet</strong><ul><li><a href="/projets/?category=network"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#network"></use></svg>Réseaux</a></li><li><a href="/projets/?category=infra"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#pc"></use></svg>Infrastructure</a></li><li><a href="/projets/?category=security"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#lock"></use></svg>Cybersécurité</a></li><li><a href="/projets/?category=dev"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#disk"></use></svg>Développement</a></li><li><a href="/projets/?category=android"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#phone"></use></svg>Android</a></li></ul></div>
+<div class="menu"><strong>Chez Rufus</strong><ul><li><a href="/a-propos/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#info"></use></svg>Le webmaster</a></li><li><a href="/journal/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#book"></use></svg>Journal personnel</a></li><li><a href="/devlog/"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#file"></use></svg>Historique du site</a></li><li><a href="/#terminal"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#pc"></use></svg>Terminal interactif</a></li><li><a href="https://github.com/RufusTheDwarf"><svg width="16" height="16" class="ico" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg>Profil GitHub</a></li></ul></div></nav>
+</div>
+<footer id="streams">
+  <div class="footlinks"><a href="/technique/">Fiche technique</a> · <a href="/credits/">Crédits</a> · <a href="https://github.com/RufusTheDwarf/Rufus-Terminal/issues">Signaler un problème</a> · <a href="#haut">Haut de page</a></div>
+  <div class="footline"><span>RufusTheDwarf · Terminal 0.9.0-dev · <a href="https://github.com/RufusTheDwarf/Rufus-Terminal/blob/main/LICENSE">Licence MIT</a></span>
+    <label class="theme-control" hidden>Thème <select id="theme-select">
+      <option value="auto">Classic</option><option value="dark">Night Forest</option><option value="light">Daylight Paper</option>
+    </select></label>
+    <div class="badges"><a href="/liens/#bouton"><img src="/assets/button-terminal.png" width="88" height="31" alt="Bouton de Terminal"></a> <a href="https://github.com/RufusTheDwarf/Rufus-Terminal"><img src="/assets/button-source.png" width="88" height="31" alt="Code source sur GitHub"></a> <a href="/rss.xml"><img src="/assets/button-rss.png" width="88" height="31" alt="Flux RSS 2.0"></a></div>
+  </div>
+</footer>
+</div>
 </body>
 </html>

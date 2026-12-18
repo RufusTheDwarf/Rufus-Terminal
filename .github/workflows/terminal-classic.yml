@@ -1,0 +1,54 @@
+name: Terminal Classic validation
+on:
+  push:
+    branches: [terminal-classic]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'tools/**'
+      - 'site.json'
+      - '.github/workflows/terminal-classic.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terminal-classic-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/terminal-classic'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: terminal-classic
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build static pages and validate links
+        run: |
+          python tools/build.py
+          python tools/check.py
+          python tools/test_sync_github.py
+          python tools/test_portal.py
+      - name: Check generated files are up to date
+        run: git diff --exit-code -- public
+      - name: Install browser test tooling
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Browser smoke tests
+        run: python tools/browser_check.py --screenshot terminal-classic.png
+      - name: Lab smoke tests
+        if: always()
+        run: python tools/lab_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: terminal-classic-preview
+          path: terminal-classic*.png
+          if-no-files-found: ignore

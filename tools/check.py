@@ -6,6 +6,8 @@ from xml.etree import ElementTree as ET
 import json
 import re
 
+from catalogue import PROJECTS, SOFTWARE, DIRECTORY, asset, href, events, safe_url
+
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public'
 SITE = json.loads((ROOT / 'site.json').read_text(encoding='utf-8'))
@@ -17,6 +19,11 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids = []
         self.links = []
+        self.feeds = []
+        self.icons = []
+        self.main = False
+        self.destinations = []
+
         self.meta = {}
         self.canonicals = []
         self.h1 = 0
@@ -30,6 +37,19 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "main":
+            self.main = True
+        if tag == "a" and self.main:
+            self.destinations.append(attrs["href"])
+        if tag == "form" and "action" in attrs:
+            self.links.append(attrs["action"])
+        if tag == "use":
+            self.icons.append(attrs["href"])
+        if tag == "link" and attrs.get("type") == "application/rss+xml":
+            self.feeds.append(attrs["href"])
+        assert not any(k.startswith("on") for k in attrs), tag
+        if attrs.get("target") == "_blank":
+            assert "noopener" in attrs.get("rel", "").split()
         if 'id' in attrs:
             self.ids.append(attrs['id'])
         if tag == 'html':
@@ -63,6 +83,8 @@ class Page(HTMLParser):
             self.ld_text += data
 
     def handle_endtag(self, tag):
+        if tag == 'main':
+            self.main = False
         if tag == 'title':
             self.in_title = False
         if tag == 'script' and self.in_ld:
@@ -79,6 +101,48 @@ def page_url(file):
     return '/' + rel
 
 
+def check_portal(pages):
+    expected = "actualites telechargements projets guides laboratoires ressources jeux journal archives liens a-propos devlog plan-du-site aide credits technique recherche apps lab".split()
+    assert {f"/{s}/" for s in expected} <= pages.keys()
+    index = pages["/plan-du-site/"].destinations
+    assert set(pages) - {"/404.html", "/plan-du-site/"} <= set(index)
+    assert "/telechargements/" in pages["/apps/"].destinations
+    search = pages["/recherche/"].destinations
+    assert len(set(search)) == len(search)
+    assert set(pages) - {"/404.html", "/apps/", "/recherche/"} <= set(search)
+    assert all(f"/{route}/#{slug}" in search for route, groups in DIRECTORY.items()
+               for _, _, links in groups for slug, *_ in links)
+    icons = {"/assets/icons.svg#" + node.attrib["id"]
+             for node in ET.parse(PUBLIC / "assets/icons.svg").getroot()}
+    for page in pages.values():
+        assert set(page.icons) <= icons
+    for p in PROJECTS:
+        assert p["public"] and href(p) in pages["/projets/"].destinations
+        if p.get("archived"):
+            assert href(p) in pages["/archives/"].destinations
+    for p in SOFTWARE:
+        for item in p["downloads"]:
+            url = asset(p, item["asset"])
+            assert pages[href(p)].destinations.count(url) == 1
+            if item.get("primary") and not p.get("archived"):
+                assert pages["/telechargements/"].destinations.count(url) == 1
+    for name in ("rss.xml", "logiciels.xml"):
+        root = ET.parse(PUBLIC / name).getroot()
+        assert root.tag == "rss" and root.attrib["version"] == "2.0"
+        items = root.findall("channel/item")
+        rows = [row for row in events() if name == "rss.xml" or row[1] == "Logiciel"]
+        assert len({item.findtext("guid") for item in items}) == len(items) == len(rows) > 0
+        for item, (when, _, title, url, _) in zip(items, rows):
+            assert item.findtext("link") == BASE + url and item.findtext("title") == title
+            dest = urlsplit(url)
+            assert dest.fragment in pages[dest.path].ids
+            if len(when) > 10:
+                from email.utils import parsedate_to_datetime
+                assert parsedate_to_datetime(item.findtext("pubDate")).isoformat() == when.replace("Z", "+00:00")
+            else:
+                assert item.find("pubDate") is None
+
+
 def main():
     pages = {}
     for file in sorted(PUBLIC.rglob('*.html')):
@@ -93,7 +157,8 @@ def main():
         assert p.title and p.meta.get('description'), path
         assert 'contenu' in p.ids, path
         assert all(b <= a + 1 for a, b in zip(p.heading_levels, p.heading_levels[1:])), f'Heading jump: {path}'
-        if path == '/404.html':
+        assert p.feeds == ["/rss.xml", "/logiciels.xml"], path
+        if path in ("/404.html", "/apps/"):
             assert 'noindex' in p.meta['robots'] and not p.canonicals
         else:
             assert p.canonicals == [BASE + path], path
@@ -105,10 +170,12 @@ def main():
             urls.add(BASE + path)
         for link in p.links + [p.meta['og:image'], p.meta['twitter:image']]:
             dest = urlsplit(link)
-            if dest.netloc and dest.netloc != urlsplit(BASE).netloc:
-                continue
-            if dest.scheme and dest.scheme not in ('http', 'https'):
-                continue
+            if dest.scheme or dest.netloc:
+                safe_url(link)
+                if dest.netloc != urlsplit(BASE).netloc:
+                    continue
+            else:
+                assert link.startswith(("/", "#")) and ".." not in dest.path, link
             target = unquote(dest.path) or path
             if target in pages:
                 if dest.fragment:
@@ -116,6 +183,7 @@ def main():
             else:
                 assert (PUBLIC / target.lstrip('/')).is_file(), f'Broken link {path}: {link}'
             link_count += 1
+    check_portal(pages)
     ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
     sitemap = [entry.text for entry in ET.parse(PUBLIC / 'sitemap.xml').findall('s:url/s:loc', ns)]
     assert set(sitemap) == urls and len(sitemap) == len(urls), 'Sitemap mismatch'

@@ -1,49 +1,62 @@
 (() => {
   "use strict";
 
+  const params = new URLSearchParams(location.search);
+  const normalize = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  function matches(row, query) {
+    const text = normalize(row.textContent + " " + row.dataset.terms);
+    return normalize(query.trim()).split(/\s+/).every(term => text.includes(term));
+  }
+
+  const results = document.querySelector("#results");
+  if (results) {
+    const query = (params.get("q") || "").slice(0, 100);
+    document.querySelector("#portal-search").value = query;
+    let total = 0;
+    for (const row of results.children) {
+      row.hidden = !matches(row, query);
+      if (!row.hidden) total++;
+    }
+    document.querySelector("#hits").textContent = query
+      ? total + " résultat" + (total > 1 ? "s" : "") + " pour « " + query + " »."
+      : "Index complet. Utilisez le champ de recherche en haut de page.";
+  }
+
   const search = document.querySelector("#project-search");
-  const filters = [...document.querySelectorAll("[data-filter]")];
-  const cards = [...document.querySelectorAll(".project[data-category]")];
-  const count = document.querySelector("#result-count");
-  const empty = document.querySelector("#empty");
-  const controls = document.querySelector("#project-controls");
-  let category = "all";
-
-  function normalize(value) {
-    return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  }
-
-  function filterProjects() {
-    if (!search || !count || !empty) return;
-    const query = normalize(search.value.trim());
-    let visible = 0;
-    for (const card of cards) {
-      const match = (category === "all" || card.dataset.category === category)
-        && normalize(card.textContent).includes(query);
-      card.hidden = !match;
-      if (match) visible += 1;
+  if (search) {
+    const buttons = [...document.querySelectorAll("[data-filter]")];
+    const rows = [...document.querySelectorAll(".project")];
+    let category = params.get("category");
+    if (!buttons.some(b => b.dataset.filter === category)) category = "all";
+    function update(changeURL) {
+      let count = 0;
+      for (const row of rows) {
+        row.hidden = !(category === "all" || row.dataset.category === category || row.dataset.topic === category)
+          || !matches(row, search.value);
+        if (!row.hidden) count++;
+      }
+      for (const button of buttons) {
+        button.setAttribute("aria-pressed", String(category === button.dataset.filter));
+      }
+      document.querySelector("#result-count").textContent = count + " / " + rows.length;
+      document.querySelector("#empty").hidden = count !== 0;
+      if (changeURL) {
+        const url = new URL(location.href);
+        if (category === "all") url.searchParams.delete("category");
+        else url.searchParams.set("category", category);
+        if (search.value) url.searchParams.set("q", search.value);
+        else url.searchParams.delete("q");
+        try { history.replaceState(null, "", url); } catch (_) { /* Local files or blocked history. */ }
+      }
     }
-    count.textContent = `${visible} / ${cards.length} projets et ressources`;
-    empty.hidden = visible !== 0;
-  }
-
-  function selectCategory(value) {
-    category = filters.some(button => button.dataset.filter === value) ? value : "all";
-    for (const button of filters) {
-      button.setAttribute("aria-pressed", String(button.dataset.filter === category));
-    }
-    filterProjects();
-  }
-
-  if (controls && search) {
-    const params = new URLSearchParams(location.search);
     search.value = (params.get("q") || "").slice(0, 100);
-    controls.hidden = false;
-    search.addEventListener("input", filterProjects);
-    for (const button of filters) {
-      button.addEventListener("click", () => selectCategory(button.dataset.filter));
-    }
-    selectCategory(params.get("category") || "all");
+    search.addEventListener("input", () => update(true));
+    buttons.forEach(button => button.addEventListener("click", () => {
+      category = button.dataset.filter;
+      update(true);
+    }));
+    document.querySelector("#project-controls").hidden = false;
+    update(false);
   }
 
   const terminal = document.querySelector("#terminal-form");
@@ -64,7 +77,7 @@
       ["home", "/"], ["accueil", "/"], ["about", "/a-propos/"],
       ["apropos", "/a-propos/"], ["skills", "/#competences"],
       ["competences", "/#competences"], ["projects", "/projets/"],
-      ["projets", "/projets/"], ["apps", "/apps/"], ["applications", "/apps/"], ["games", "/jeux/"], ["jeux", "/jeux/"],
+      ["projets", "/projets/"], ["apps", "/apps/"], ["telechargements", "/telechargements/"], ["archives", "/archives/"], ["actualites", "/actualites/"], ["liens", "/liens/"], ["ressources", "/ressources/"], ["laboratoires", "/laboratoires/"], ["applications", "/apps/"], ["games", "/jeux/"], ["jeux", "/jeux/"],
       ["guides", "/guides/"], ["devlog", "/devlog/"], ["lab", "/lab/"], ["atelier", "/lab/"], ["journal", "/journal/"],
       ["contact", "/#streams"], ["stream", "/#streams"], ["streams", "/#streams"]
     ]);
@@ -84,11 +97,11 @@
       }
       append(`guest:~$ ${raw}`, true);
       if (command === "help") {
-        append("Navigation : ls · cd <dossier> · projects · apps · games · guides · journal · devlog · atelier · about\nRecherche  : search <mot> · filter <all|infra|security|dev|games|guides>\nAutre      : whoami · now · fortune · date · github · contact · clear\n↑ / ↓ pour l’historique.");
+        append("Navigation : ls · cd <dossier> · projects · apps · games · guides · journal · devlog · atelier · about\nRecherche  : search <mot> · filter <all|infra|security|dev|games|guides|network|android>\nAutre      : whoami · now · fortune · date · github · contact · clear\n↑ / ↓ pour l’historique.");
       } else if (["whoami", "cat about.txt"].includes(command)) {
         append("RufusTheDwarf : étudiant en informatique et développeur indépendant.\nRéseau, systèmes, sécurité, et des petits jeux quand il reste du temps.");
       } else if (["ls", "ls -l", "ls -la"].includes(command)) {
-        append("a-propos/  projets/  apps/  jeux/  guides/  devlog/  journal/  atelier/");
+        append("a-propos/  projets/  apps/  jeux/  guides/  devlog/  journal/  atelier/  archives/  actualites/  telechargements/  ressources/  liens/  laboratoires/");
       } else if (command === "pwd") {
         append("/home/rufus/terminal");
       } else if (["now", "encemoment", "en ce moment"].includes(command)) {
@@ -97,7 +110,7 @@
           const state = li.querySelector(".status");
           return `· ${name ? name.textContent : ""}${state ? " (" + state.textContent.toLowerCase() + ")" : ""}`;
         });
-        append(items.length ? `Sur l’établi en ce moment :\n${items.join("\n")}` : "Rien en cours. Ça n’arrive jamais.");
+        append(items.length ? `Sur l’établi en ce moment :\n${items.join("\n")}` : "Aucun projet en cours dans le catalogue.");
       } else if (command === "fortune") {
         append(fortunes[Math.floor(Math.random() * fortunes.length)]);
       } else if (command === "date") {
@@ -105,7 +118,7 @@
       } else if (["hello", "bonjour", "salut", "hi"].includes(command)) {
         append("Salut ! Content que tu sois passé. Tape help si tu cherches quelque chose.");
       } else if (command === "sudo" || command.startsWith("sudo ")) {
-        append("Pas besoin de root pour lire ce portfolio.");
+        append("Pas besoin de root pour lire ce site.");
       } else if (command.startsWith("rm ")) {
         append("Bien essayé. Rien n’a été supprimé.");
       } else if (["exit", "logout", "quit"].includes(command)) {
@@ -126,7 +139,7 @@
         location.assign(`/projets/?${new URLSearchParams({ q: raw.slice(7).trim() })}`);
       } else if (command.startsWith("filter ")) {
         const value = command.slice(7).trim();
-        if (!["all", "infra", "security", "dev", "games", "guides"].includes(value)) {
+        if (!["all", "infra", "security", "dev", "games", "guides", "network", "android"].includes(value)) {
           append("Catégorie inconnue. Tape help.");
           return;
         }
@@ -163,61 +176,16 @@
         input.focus({ preventScroll: true });
       });
     }
-
-    // A short greeting, typed once. Static text stays for no-JS and reduced motion.
-    const welcome = document.querySelector("#terminal-welcome");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (welcome && !reduce) {
-      const message = "Salut. Ici, c’est le terminal du site : tape help pour voir ce qu’il sait faire.";
-      const caret = document.createElement("span");
-      caret.className = "caret";
-      caret.setAttribute("aria-hidden", "true");
-      let i = 0;
-      let timer = 0;
-      welcome.textContent = "";
-      welcome.append(document.createTextNode(""), caret);
-      const finish = () => { clearTimeout(timer); welcome.firstChild.textContent = message; };
-      const tick = () => {
-        welcome.firstChild.textContent = message.slice(0, ++i);
-        if (i < message.length) timer = setTimeout(tick, message[i - 1] === "." || message[i - 1] === ":" ? 260 : 24 + Math.random() * 30);
-      };
-      timer = setTimeout(tick, 500);
-      input.addEventListener("keydown", finish, { once: true });
-    }
-  }
-
-  // Pause the decorative background without affecting navigation or the terminal.
-  const motionToggle = document.querySelector("#motion-toggle");
-  if (motionToggle) {
-    const root = document.documentElement;
-    let paused = false;
-    try {
-      paused = localStorage.getItem("terminal-motion") === "paused";
-    } catch (_) { /* Storage may be disabled. */ }
-    function updateMotion() {
-      root.toggleAttribute("data-motion-paused", paused);
-      motionToggle.setAttribute("aria-pressed", String(paused));
-      motionToggle.textContent = paused ? "Animer décor" : "Pause décor";
-    }
-    updateMotion();
-    motionToggle.hidden = !document.body.classList.contains("home-page");
-    motionToggle.addEventListener("click", () => {
-      paused = !paused;
-      try { localStorage.setItem("terminal-motion", paused ? "paused" : "active"); }
-      catch (_) { /* Keep the current page preference. */ }
-      updateMotion();
-    });
   }
 
   // The same preference applies to all pages on this origin.
   const themeSelect = document.querySelector("#theme-select");
   if (themeSelect) {
     const root = document.documentElement;
-    const systemTheme = window.matchMedia("(prefers-color-scheme: light)");
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const syncThemeColor = () => {
-      const light = root.dataset.theme === "light" || (!root.dataset.theme && systemTheme.matches);
-      if (themeMeta) themeMeta.content = light ? "#f1ebdc" : "#131915";
+      const light = root.dataset.theme === "light";
+      if (themeMeta) themeMeta.content = light ? "#f1ebdc" : root.dataset.theme === "dark" ? "#131915" : "#e9e9e9";
     };
     themeSelect.value = root.dataset.theme || "auto";
     themeSelect.closest(".theme-control").hidden = false;
@@ -231,7 +199,6 @@
       } catch (_) { /* The theme still works for this page. */ }
       syncThemeColor();
     });
-    systemTheme.addEventListener("change", syncThemeColor);
     syncThemeColor();
   }
 })();

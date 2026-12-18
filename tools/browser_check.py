@@ -1,128 +1,209 @@
-"""Browser smoke tests of rendered documents, with local CSS/JS inlined for tests only.
-Install with: pip install playwright; playwright install chromium.
-HTTP routing, deployment headers and crawler behavior require a deployed-site test.
-"""
+"""Chromium regression tests against the generated files and their local CSP."""
 import argparse
-import base64
-import json
+from contextlib import contextmanager
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
+
 from playwright.sync_api import sync_playwright
 
-PUBLIC = Path(__file__).resolve().parents[1] / 'public'
-PROJECTS = json.loads((PUBLIC.parent / "src/projects.json").read_text(encoding="utf-8"))
-CSS = (PUBLIC / 'assets/style.css').read_text(encoding='utf-8')
-MAP = base64.b64encode((PUBLIC / 'assets/ambient-map.svg').read_bytes()).decode('ascii')
-CSS = CSS.replace('./ambient-map.svg', f'data:image/svg+xml;base64,{MAP}')
-JS = (PUBLIC / 'assets/site.js').read_text(encoding='utf-8')
-THEME = (PUBLIC / 'assets/theme.js').read_text(encoding='utf-8')
+from catalogue import PROJECTS, PUBLIC, SOFTWARE, asset, href
+from check import page_url
+
+SIZES = [(320, 568), (375, 812), (768, 1024), (800, 600), (1024, 768),
+         (1280, 1024), (1440, 900), (1920, 1080)]
 
 
-def render(page, file, javascript=True):
-    html = file.read_text(encoding='utf-8')
-    html = html.replace('<link rel="stylesheet" href="/assets/style.css">', f'<style>{CSS}</style>')
-    html = html.replace('<script src="/assets/site.js" defer></script>', '')
-    html = html.replace('<script src="/assets/theme.js"></script>', '')
-    for name in ('forest-terminal.svg', 'day-terminal.svg', 'rux-diagram.svg'):
-        data = base64.b64encode((PUBLIC / 'assets' / name).read_bytes()).decode('ascii')
-        html = html.replace(f'/assets/{name}', f'data:image/svg+xml;base64,{data}')
-    if javascript:
-        html = html.replace('</head>', f'<script>{THEME}</script></head>')
-    if javascript:
-        html = html.replace('</body>', f'<script>{JS}</script></body>')
-    if file == PUBLIC / 'lab/index.html':
-        lab_css = (PUBLIC / 'assets/lab.css').read_text(encoding='utf-8')
-        lab_js = (PUBLIC / 'assets/lab.js').read_text(encoding='utf-8')
-        html = html.replace('<link rel="stylesheet" href="/assets/lab.css">', f'<style>{lab_css}</style>')
-        html = html.replace('<script src="/assets/lab.js" defer></script>', '')
-        if javascript:
-            html = html.replace('</body>', f'<script>{lab_js}</script></body>')
-    page.set_content(html)
+class Preview(SimpleHTTPRequestHandler):
+    policies = [line.split(": ", 1)[1] for line in (PUBLIC / "_headers").read_text().splitlines()
+                if line.strip().startswith("Content-Security-Policy:")]
+
+    def end_headers(self):
+        self.send_header("Content-Security-Policy", self.policies[int(self.path.startswith("/lab/"))])
+        self.send_header("X-Content-Type-Options", "nosniff")
+        super().end_headers()
+
+    def copyfile(self, source, outputfile):
+        # A viewport change or navigation can cancel an in-flight image request.
+        # The matrix separately forces every image to decode on each page.
+        try:
+            super().copyfile(source, outputfile)
+        except (ConnectionAbortedError, ConnectionResetError, BrokenPipeError):
+            pass
+
+    def log_message(self, *_):
+        pass
+
+
+@contextmanager
+def preview():
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(Preview, directory=str(PUBLIC))) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}"
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+def overflow(page, context):
+    if not page.evaluate("document.documentElement.scrollWidth <= innerWidth"):
+        wide = page.evaluate("""() => Array.from(document.querySelectorAll('body *'))
+            .filter(e => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.scroll'))
+            .slice(0,8).map(e => [e.tagName, String(e.className), e.getBoundingClientRect().right])""")
+        raise AssertionError((context, wide))
+
+
+def listen(page, errors):
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+    page.on("response", lambda res: errors.append((res.url, res.status)) if res.status >= 400 else None)
+
+
+def matrix(browser, base, errors, screenshot):
+    count = 0
+    files = sorted(PUBLIC.rglob("*.html"))
+    for mode in ("auto", "light", "dark"):
+        page = browser.new_page(color_scheme="dark", reduced_motion="reduce")
+        listen(page, errors)
+        page.goto(base + "/")
+        if mode != "auto":
+            page.select_option("#theme-select", mode)
+        else:
+            assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--surface').trim()") == "#fff"
+        if screenshot:
+            name = Path(screenshot)
+            path = name if mode == "auto" else name.with_name(f"{name.stem}-{mode}{name.suffix}")
+            page.screenshot(path=path, full_page=True)
+        for file in files:
+            page.goto(base + page_url(file))
+            assert page.locator("h1").count() == 1, file
+            assert page.input_value("#theme-select") == mode
+            assert page.locator("html").get_attribute("data-theme") == (None if mode == "auto" else mode)
+            assert page.evaluate("""async () => {
+              await document.fonts.ready;
+              await Promise.all(Array.from(document.images, i => { i.loading = "eager"; return i.decode() }));
+              return [...document.querySelectorAll('use')].every(x => x.getBBox().width > 0);
+            }"""), file
+            for width, height in SIZES:
+                page.set_viewport_size({"width": width, "height": height})
+                overflow(page, (mode, width, file))
+                count += 1
+            page.set_viewport_size({"width": 768, "height": 1024})
+            page.evaluate("document.documentElement.style.fontSize='200%'")
+            overflow(page, (mode, "200%", file))
+        page.close()
+    print(f"OK: {count} page/theme/viewport combinations, plus {len(files)*3} at 200% text.", flush=True)
+
+
+def interactions(browser, base, errors):
+    page = browser.new_page()
+    listen(page, errors)
+    page.goto(base + "/")
+    assert page.title() == "Terminal | Le site personnel de Rufus"
+    assert page.locator(".home").is_visible()
+    page.keyboard.press("Tab")
+    assert page.locator(".skip").evaluate("e => e === document.activeElement")
+    page.keyboard.press("Enter")
+    assert page.locator("main").evaluate("e => e === document.activeElement")
+    query = page.locator("#portal-search")
+    query.focus()
+    assert query.evaluate("e => e === document.activeElement")
+    query.fill("sECURITé")
+    query.press("Enter")
+    page.wait_for_url("**/recherche/?q=*")
+    assert page.locator("#results li:visible").count() > 0
+    page.goto(base + "/recherche/?q=DOCKER")
+    assert page.locator('#results a[href="/projets/docker-network-toolkit/"]').is_visible()
+    page.goto(base + "/recherche/?q=%3Cimg%20src=x%3E")
+    assert page.locator("#hits img").count() == 0 and page.locator("#hits").inner_text().startswith("0 ")
+    page.goto(base + "/projets/")
+    rows = page.locator(".project:visible")
+    assert rows.count() == len(PROJECTS)
+    for key in ("security", "android", "network", "infra"):
+        page.locator(f'[data-filter="{key}"]').click()
+        assert rows.count() == sum(key in (p["category"], p.get("topic")) for p in PROJECTS)
+        assert "?category=" + key in page.url
+    page.reload()
+    assert rows.count() == sum(p["category"] == "infra" for p in PROJECTS)
+    page.locator('[data-filter="all"]').click()
+    page.fill("#project-search", "cinema")
+    assert rows.count() == 1
+    page.fill("#project-search", "parfum")
+    assert rows.count() == 1
+    page.fill("#project-search", "no-match-zzzz")
+    assert page.locator("#empty").is_visible()
+    page.goto(base + "/")
+    command = page.locator("#terminal-input")
+    for value in ("help", "whoami", "now", "<img src=x onerror=alert(1)>"):
+        command.fill(value)
+        command.press("Enter")
+    output = page.locator("#terminal-output")
+    assert all(word in output.inner_text() for word in ("whoami", "RufusTheDwarf", "Cloud Project"))
+    assert output.locator("img").count() == 0
+    command.press("ArrowUp")
+    assert command.input_value() == "<img src=x onerror=alert(1)>"
+    command.fill("clear")
+    command.press("Enter")
+    assert output.inner_text() == ""
+    page.select_option("#theme-select", "light")
+    page.reload()
+    assert page.input_value("#theme-select") == "light"
+    page.select_option("#theme-select", "auto")
+    command.fill("cd archives")
+    command.press("Enter")
+    page.wait_for_url(base + "/archives/")
+    assert page.locator("html").get_attribute("data-theme") is None
+    page.goto(base + "/apps/")
+    for name in ("FlashArchive-Setup.exe", "RUX.exe"):
+        assert page.locator(f'a[href$="/{name}"]').count() == 1
+    page.goto(base + "/telechargements/")
+    for p in SOFTWARE:
+        primary = next(d["asset"] for d in p["downloads"] if d.get("primary"))
+        assert page.locator(f'a[href="{asset(p,primary)}"]').count() == 1
+    page.goto(base + "/projets/flash-archive/")
+    assert page.locator('a[href$="/SHA256SUMS.txt"]').count() == 1
+    page.close()
+    page = browser.new_page(viewport={"width": 320, "height": 568})
+    listen(page, errors)
+    page.goto(base + "/")
+    assert page.locator(".news .scroll").evaluate("e => e.scrollWidth <= e.clientWidth")
+    page.locator(".jump").click()
+    assert page.url.endswith("#rubriques")
+    page.close()
+    page = browser.new_page(java_script_enabled=False, viewport={"width": 320, "height": 568})
+    listen(page, errors)
+    for file in sorted(PUBLIC.rglob("*.html")):
+        page.goto(base + page_url(file))
+        assert page.locator("h1").is_visible()
+        overflow(page, ("no-js", file))
+    page.goto(base + "/projets/")
+    assert page.locator(".project:visible").count() == len(PROJECTS)
+    assert not page.locator("#project-controls").is_visible()
+    page.goto(base + "/plan-du-site/")
+    for project in PROJECTS:
+        assert page.locator(f'main a[href="{href(project)}"]').is_visible()
+    page.goto(base + "/recherche/?q=docker")
+    assert page.locator("#results li:visible").count() > len(PROJECTS)
+    page.close()
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--chromium', help='Optional Chromium executable path')
-    parser.add_argument('--screenshot', help='Optional home screenshot output path')
+    parser.add_argument("--chromium")
+    parser.add_argument("--screenshot")
     args = parser.parse_args()
-    with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=args.chromium)
+    with sync_playwright() as pw, preview() as base:
+        browser = pw.chromium.launch(executable_path=args.chromium)
         errors = []
-        count = 0
-        for theme in ('dark', 'light'):
-            for width in (320, 375, 768, 1024, 1440):
-                page = browser.new_page(viewport={'width': width, 'height': 900}, color_scheme=theme)
-                page.on('pageerror', lambda error: errors.append(str(error)))
-                for file in sorted(PUBLIC.rglob('*.html')):
-                    render(page, file)
-                    assert page.locator('h1').count() == 1, file
-                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (theme, width, file)
-                    assert page.locator('#theme-select').input_value() == 'auto'
-                    if file == PUBLIC / 'index.html':
-                        assert page.locator(f'.art-{theme}').is_visible()
-                page.close()
-                count += len(list(PUBLIC.rglob('*.html')))
-        page = browser.new_page()
-        page.on('pageerror', lambda error: errors.append(str(error)))
-        render(page, PUBLIC / 'projets/index.html')
-        assert page.locator('.project:visible').count() == sum(p.get("section") != "apps" for p in PROJECTS)
-        page.locator('[data-filter="security"]').click()
-        assert page.locator('.project:visible').count() == sum(p["category"] == "security" and p.get("section") != "apps" for p in PROJECTS)
-        page.locator('[data-filter="all"]').click()
-        page.locator('#project-search').fill('parfum')
-        assert page.locator('.project:visible').count() == 1
-        page.locator('#project-search').fill('no-match-zzzz')
-        assert page.locator('#empty').is_visible()
-        page.close()
-        page = browser.new_page(viewport={'width': 1440, 'height': 1250})
-        page.on('pageerror', lambda error: errors.append(str(error)))
-        render(page, PUBLIC / 'index.html')
-        input_ = page.locator('#terminal-input')
-        for command in ('help', 'whoami', '<img src=x onerror=alert(1)>'):
-            input_.fill(command)
-            input_.press('Enter')
-        assert 'whoami' in page.locator('#terminal-output').inner_text()
-        assert 'RufusTheDwarf' in page.locator('#terminal-output').inner_text()
-        assert page.locator('#terminal-output img').count() == 0
-        input_.press('ArrowUp')
-        assert input_.input_value() == '<img src=x onerror=alert(1)>'
-        input_.fill('clear')
-        input_.press('Enter')
-        assert page.locator('#terminal-output').inner_text() == ''
-        # Isolated rendering exercises theme switching even when storage is blocked.
-        page.select_option('#theme-select', 'light')
-        assert page.locator('html').get_attribute('data-theme') == 'light'
-        assert page.locator('.art-light').is_visible()
-        assert not page.locator('.art-dark').is_visible()
-        page.select_option('#theme-select', 'dark')
-        assert page.locator('.art-dark').is_visible()
-        page.select_option('#theme-select', 'auto')
-        assert page.locator('html').get_attribute('data-theme') is None
-        page.locator('#motion-toggle').click()
-        assert page.locator('html').get_attribute('data-motion-paused') is not None
-        assert page.locator('#motion-toggle').get_attribute('aria-pressed') == 'true'
-        page.locator('#motion-toggle').click()
-        assert page.locator('html').get_attribute('data-motion-paused') is None
-        render(page, PUBLIC / 'apps/index.html')
-        assert page.locator('a[href$="/RUX.exe"]').count() == 1
-        assert page.locator('a[href="/apps/rux-netmap/"]').count() >= 1
-        render(page, PUBLIC / 'index.html')
-        assert page.title() == '/>Terminal'
-        if args.screenshot:
-            page.select_option('#theme-select', 'dark')
-            page.locator('#theme-select').blur()
-            page.screenshot(path=args.screenshot)
-            page.select_option('#theme-select', 'light')
-            target = Path(args.screenshot)
-            page.locator('#theme-select').blur()
-            page.screenshot(path=str(target.with_name(target.stem + '-light' + target.suffix)))
-        nojs = browser.new_page(java_script_enabled=False)
-        render(nojs, PUBLIC / 'projets/index.html', javascript=False)
-        assert nojs.locator('.project:visible').count() == sum(p.get("section") != "apps" for p in PROJECTS)
-        assert not nojs.locator('#project-controls').is_visible()
-        assert not errors, errors
+        matrix(browser, base, errors, args.screenshot)
+        interactions(browser, base, errors)
+        assert not errors, errors[:5]
         browser.close()
-        print(f'OK: {count} isolated page/viewport checks; search, filters, theme switching, terminal, history, safe text and catalogue without JS.')
+        print("OK: images, keyboard, terminal, filters, storage, search, downloads and no-JS.")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

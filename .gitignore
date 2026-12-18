@@ -1,3 +1,7 @@
+# Local Python tooling
+__pycache__/
+github-catalogue-report.json
+
 # Logs
 logs
 *.log

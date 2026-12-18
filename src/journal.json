@@ -1,10 +1,23 @@
 [
   {
+    "title": "Flash Archive v0.1.0",
+    "category": "Publication",
+    "paragraphs": [
+      "La première version publique Windows de Flash Archive est disponible. Le launcher propose 298 titres distincts et 312 versions, avec Ruffle intégré, téléchargements à la demande et sauvegardes persistantes.",
+      "L’installateur, l’édition portable et les fichiers SHA-256 sont publiés sur GitHub. La compatibilité des jeux reste variable et les exécutables ne sont pas signés Authenticode."
+    ],
+    "id": "flash-archive-010",
+    "date": "2026-12-16",
+    "project": "flash-archive"
+  },
+  {
     "title": "Un espace à moi",
     "category": "À propos du site",
     "paragraphs": [
       "Terminal n'est pas seulement un portfolio informatique. Je veux y réunir ce que je fais, ce que je découvre et ce qui m'intéresse, même en dehors du code.",
       "Les projets et leurs documentations restent accessibles. Le journal est prévu pour des sujets plus personnels, des découvertes et des activités, au fur et à mesure que j'en publie."
-    ]
+    ],
+    "id": "un-espace-a-moi",
+    "date": "2026-11-25"
   }
 ]
